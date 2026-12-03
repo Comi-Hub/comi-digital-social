@@ -1,12 +1,57 @@
 {
   "slug": "01-impiantisti-5-cose",
   "slides": [
-    {"type": "cover", "kicker": "Impiantisti", "title": "Il tuo sito ti porta <em>richieste di preventivo</em> o solo visite?", "visual": "cover_impiantisti"},
-    {"type": "point", "num": "01", "title": "Le foto dei lavori veri", "body": "Il cliente vuole vedere impianti finiti, non foto di catalogo.", "visual": "lavori"},
-    {"type": "point", "num": "02", "title": "Un modulo preventivo corto", "body": "Poche domande: chi trova un modulo lungo, chiude.", "visual": "form"},
-    {"type": "point", "num": "03", "title": "Le zone in cui lavori", "body": "Chi cerca “elettricista Legnano” deve trovare te.", "visual": "zone"},
-    {"type": "point", "num": "04", "title": "Recensioni e abilitazioni", "body": "Fanno la differenza tra te e il preventivo più basso.", "visual": "recensioni"},
-    {"type": "point", "num": "05", "title": "Contatto rapido da telefono", "body": "Chiamata o WhatsApp con un tocco.", "visual": "contatto_imp"},
-    {"type": "cta", "layout": "split", "kicker": "Parliamone", "title": "Vuoi un sito che ti porta <em>richieste vere?</em>", "body": "Scrivici: ti mostriamo come lo faremmo per la tua azienda.", "ctas": ["Scrivici in DM"], "visual": "cta_impiantisti"}
+    {
+      "type": "cover",
+      "kicker": "Impiantisti",
+      "title": "Il tuo sito porta <em>richieste di preventivo</em> o solo visite?",
+      "visual": "cover_impiantisti"
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "title": "Le foto dei lavori veri",
+      "body": "Il cliente vuole vedere impianti finiti, non foto di catalogo.",
+      "visual": "lavori"
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "title": "Un modulo preventivo corto",
+      "body": "Poche domande: chi trova un modulo lungo, chiude.",
+      "visual": "form"
+    },
+    {
+      "type": "point",
+      "num": "03",
+      "title": "Le zone in cui lavori",
+      "body": "Chi cerca “elettricista Legnano” deve trovare te.",
+      "visual": "zone"
+    },
+    {
+      "type": "point",
+      "num": "04",
+      "title": "Recensioni e abilitazioni",
+      "body": "Fanno la differenza tra te e il preventivo più basso.",
+      "visual": "recensioni"
+    },
+    {
+      "type": "point",
+      "num": "05",
+      "title": "Contatto rapido da telefono",
+      "body": "Chiamata o WhatsApp con un tocco.",
+      "visual": "contatto_imp"
+    },
+    {
+      "type": "cta",
+      "layout": "split",
+      "kicker": "Parliamone",
+      "title": "Vuoi un sito che porti <em>richieste vere?</em>",
+      "body": "Scrivici: ti mostriamo come lo faremmo per la tua azienda.",
+      "ctas": [
+        "Scrivici in DM"
+      ],
+      "visual": "cta_impiantisti"
+    }
   ]
 }
