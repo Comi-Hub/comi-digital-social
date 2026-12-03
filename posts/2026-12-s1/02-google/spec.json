@@ -1,0 +1,46 @@
+{
+  "slug": "02-google-4-controlli",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Aziende e professionisti",
+      "title": "Hai un sito, ma <em>su Google non ti trova</em> nessuno?",
+      "visual": "cover_google"
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "title": "Cerca il tuo nome e la tua città",
+      "body": "Se non sei tra i primi, i clienti trovano un altro.",
+      "visual": "nome_citta"
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "title": "Controlla la tua scheda Google",
+      "body": "Orari, foto e link al sito: è la prima cosa che vedono.",
+      "visual": "scheda"
+    },
+    {
+      "type": "point",
+      "num": "03",
+      "title": "Apri il sito dal telefono",
+      "body": "Chi ti cerca, molto spesso lo fa da lì.",
+      "visual": "telefono"
+    },
+    {
+      "type": "point",
+      "num": "04",
+      "title": "Leggi il titolo della pagina",
+      "body": "Deve dire cosa fai e dove.",
+      "visual": "titolo"
+    },
+    {
+      "type": "cta",
+      "kicker": "Parliamone",
+      "title": "Anche solo un controllo <em>è andato male?</em>",
+      "ctas": ["Scrivici in DM", "info@comidigital.com"],
+      "visual": "checklist"
+    }
+  ]
+}

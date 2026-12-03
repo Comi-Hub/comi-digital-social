@@ -1,0 +1,55 @@
+{
+  "slug": "01-ristoranti-5-errori",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Ristoranti",
+      "title": "5 errori che fanno <em>scappare i clienti</em> dal sito del tuo ristorante",
+      "visual": "cover_ristorante"
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "title": "Il menù è un PDF",
+      "body": "Da telefono va ingrandito e Google non lo legge.",
+      "visual": "pdf"
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "title": "Orari e indirizzo introvabili",
+      "body": "Sono la prima cosa che cerca chi ha fame.",
+      "visual": "orari"
+    },
+    {
+      "type": "point",
+      "num": "03",
+      "title": "Nessun modo veloce per prenotare",
+      "body": "Ogni passaggio in più è un cliente che rinuncia.",
+      "visual": "prenota"
+    },
+    {
+      "type": "point",
+      "num": "04",
+      "title": "Foto vecchie o prese dal web",
+      "body": "Il cliente sceglie con gli occhi.",
+      "visual": "foto"
+    },
+    {
+      "type": "point",
+      "num": "05",
+      "title": "Lento da telefono",
+      "body": "Se ci mette troppo, il cliente torna su Google.",
+      "visual": "lento"
+    },
+    {
+      "type": "cta",
+      "layout": "split",
+      "kicker": "Anteprima gratuita",
+      "title": "Il tuo ristorante ha <em>uno di questi problemi?</em>",
+      "body": "Ti prepariamo un’anteprima gratuita del nuovo sito.",
+      "ctas": ["Scrivici in DM"],
+      "visual": "cta_ristorante"
+    }
+  ]
+}
