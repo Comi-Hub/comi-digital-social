@@ -129,6 +129,35 @@ VCSS = """
 .cic { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; flex: none; }
 .cic.ok { background: rgba(0,195,154,0.18); color: #3BE0B4; } .cic.ko { background: rgba(255,92,122,0.18); color: #FF7A93; }
 .crow.ko { color: #FFB3C1; }
+
+/* impiantisti */
+.hero.imp { background: linear-gradient(135deg, #0c4a6e, #0369a1 55%, #0ea5e9); }
+.hero.imp svg { position: absolute; right: 6px; top: 8px; width: 104px; height: 76px; }
+.hero.imp span { max-width: 62%; font-size: 17px; line-height: 1.15; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 12px; }
+.tile { border-radius: 12px; overflow: hidden; background: #f3f4f6; }
+.tile .art { height: 96px; display: flex; align-items: center; justify-content: center; }
+.tile .cap { font-size: 11.5px; padding: 7px 8px 8px; color: #111827; font-weight: 600; line-height: 1.2; }
+.tile .cap small { display: block; font-weight: 400; color: #6b7280; font-size: 10.5px; margin-top: 2px; }
+.form { padding: 4px 16px; display: flex; flex-direction: column; gap: 9px; }
+.form .lbl { font-size: 12.5px; color: #374151; font-weight: 600; }
+.form .inp { height: 34px; border: 1.5px solid #e5e7eb; border-radius: 10px; background: #fff; }
+.form .inp.s { height: 22px; border-radius: 6px; }
+.form .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.form .opts span { font-size: 12px; padding: 7px 10px; border-radius: 999px; border: 1.5px solid #e5e7eb; color: #374151; }
+.form .opts span.on { border-color: #0369a1; background: #e0f2fe; color: #0369a1; font-weight: 600; }
+.form .send { margin-top: 4px; text-align: center; padding: 13px 0; border-radius: 12px; background: #0369a1; color: #fff; font-weight: 600; font-size: 14px; }
+.zones { width: 860px; background: #fff; border-radius: 30px; overflow: hidden; color: #1f2937; box-shadow: 0 40px 90px rgba(0,0,0,0.55), 0 0 0 1.5px rgba(232,240,255,0.14); position: relative; }
+.zones .zt { padding: 24px 32px 8px; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }
+.zones .zs { padding: 0 32px 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+.zones .zs span { font-size: 20px; padding: 9px 16px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-weight: 600; }
+.rev { width: 840px; background: #fff; border-radius: 30px; padding: 30px 36px; color: #1f2937; box-shadow: 0 40px 90px rgba(0,0,0,0.55), 0 0 0 1.5px rgba(232,240,255,0.14); position: relative; display: flex; flex-direction: column; gap: 18px; }
+.rev .big { display: flex; align-items: baseline; gap: 18px; } .rev .big b { font-size: 64px; font-weight: 600; letter-spacing: -0.03em; } .rev .big span { font-size: 34px; color: #f59e0b; letter-spacing: 3px; } .rev .big small { font-size: 21px; color: #6b7280; }
+.rrow { display: flex; gap: 16px; align-items: center; padding-top: 14px; border-top: 1px solid #f1f1f1; }
+.av { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #cbd5e1, #94a3b8); flex: none; }
+.rrow .rl { flex: 1; display: flex; flex-direction: column; gap: 8px; } .rrow .rl i { display: block; height: 10px; border-radius: 5px; background: #eef0f3; } .rrow .st { color: #f59e0b; font-size: 20px; letter-spacing: 2px; }
+.badges { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 6px; }
+.badges span { font-size: 20px; font-weight: 600; padding: 10px 16px; border-radius: 12px; background: #ecfdf5; color: #047857; border: 1.5px solid #a7f3d0; }
 """
 
 
@@ -324,6 +353,116 @@ def v_checklist():
             ("ko", "Sito leggibile da telefono"), ("ok", "Titolo della pagina chiaro")]
     html_rows = "".join(f'<div class="crow {k}"><span class="cic {k}">{"✓" if k == "ok" else "✕"}</span>{t}</div>' for k, t in rows)
     return f'<div class="check">{html_rows}</div>'
+
+
+# ---------- impiantisti ----------
+
+def panels_svg(w=150, h=110):
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 150 110"><circle cx="122" cy="22" r="13" fill="#fde047"/>
+<polygon points="10,100 75,40 140,100" fill="#7c2d12" opacity=".85"/>
+<g transform="translate(40,58) skewX(-20)" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.5">
+<rect x="0" y="0" width="22" height="14"/><rect x="24" y="0" width="22" height="14"/><rect x="48" y="0" width="22" height="14"/>
+<rect x="0" y="16" width="22" height="14"/><rect x="24" y="16" width="22" height="14"/><rect x="48" y="16" width="22" height="14"/></g></svg>"""
+
+
+def art(kind):
+    if kind == "solar":
+        return f'<div class="art" style="background:linear-gradient(#bae6fd,#e0f2fe)">{panels_svg(120, 88)}</div>'
+    if kind == "quadro":
+        rows = "".join(f'<rect x="22" y="{18 + i * 20}" width="56" height="12" rx="2" fill="#e5e7eb"/>' +
+                       "".join(f'<rect x="{25 + j * 9}" y="{19 + i * 20}" width="6" height="10" fill="{c}"/>' for j, c in enumerate(["#111", "#111", "#ef4444", "#111", "#111", "#111"]))
+                       for i in range(3))
+        return f'<div class="art" style="background:#e2e8f0"><svg width="100" height="88" viewBox="0 0 100 88"><rect x="12" y="6" width="76" height="78" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>{rows}</svg></div>'
+    if kind == "pompa":
+        return ('<div class="art" style="background:#dcfce7"><svg width="110" height="80" viewBox="0 0 110 80"><rect x="8" y="10" width="94" height="60" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>'
+                '<circle cx="40" cy="40" r="22" fill="none" stroke="#64748b" stroke-width="3"/><path d="M40 18v44M18 40h44M25 25l30 30M55 25L25 55" stroke="#94a3b8" stroke-width="2"/>'
+                '<rect x="72" y="22" width="20" height="36" rx="3" fill="#e2e8f0"/></svg></div>')
+    if kind == "wallbox":
+        return ('<div class="art" style="background:#fef3c7"><svg width="90" height="84" viewBox="0 0 90 84"><rect x="22" y="6" width="44" height="58" rx="10" fill="#1f2937"/>'
+                '<rect x="32" y="16" width="24" height="12" rx="3" fill="#22d3ee"/><path d="M44 64 C44 74, 70 70, 70 80" fill="none" stroke="#1f2937" stroke-width="5"/></svg></div>')
+    return '<div class="art"></div>'
+
+
+def imp_header():
+    return site_header("La tua azienda impianti")
+
+
+def imp_hero(text, h=150):
+    return f'<div class="hero imp" style="height:{h}px">{panels_svg()}<span>{text}</span></div>'
+
+
+def bad_imp_site():
+    return (imp_header() + '<div class="hero" style="height:150px;background:linear-gradient(135deg,#9ca3af,#6b7280)"><span>Benvenuti nel nostro sito</span></div>'
+            + lines([94, 86, 92, 78, 90, 66, 88, 74, 92, 60]) + '<div style="padding:4px 18px;font-size:12px;color:#6b7280">Tel. 0331 000000</div>' + lines([80, 70]))
+
+
+def good_imp_site():
+    return (imp_header() + imp_hero("Fotovoltaico e impianti elettrici")
+            + '<div class="infocard"><div class="open">Rispondiamo entro 24 ore</div><div>Legnano, Busto Arsizio e dintorni</div>'
+            + '<div class="btnrow"><span style="background:#0369a1">Preventivo</span><span class="alt">Lavori</span></div></div>' + lines([90, 80, 86]))
+
+
+def v_cover_impiantisti():
+    return (f'<div style="position:relative">{phone(bad_imp_site(), 300, 580)}'
+            + chip("Nessuna foto dei lavori", "bad", "left:-330px; top:130px", True)
+            + chip("Modulo con 15 campi", "bad", "right:-300px; top:300px", True)
+            + chip("Solo un numero fisso", "bad", "left:-300px; top:450px", True) + '</div>')
+
+
+def v_lavori():
+    tiles = [("solar", "Fotovoltaico 6 kW", "Villetta · Legnano"), ("quadro", "Quadro elettrico", "Capannone · Busto A."),
+             ("pompa", "Pompa di calore", "Condominio · Castellanza"), ("wallbox", "Wallbox 7 kW", "Box auto · Magenta")]
+    grid = "".join(f'<div class="tile">{art(k)}<div class="cap">{a}<small>{b}</small></div></div>' for k, a, b in tiles)
+    inner = imp_header() + '<div class="mtitle">Lavori realizzati</div><div class="tiles">' + grid + '</div>'
+    return (f'<div style="position:relative">{phone(inner, 310, 580)}'
+            + chip("La prova che sai farlo", "good", "left:-350px; top:160px", True) + '</div>')
+
+
+def v_form():
+    long_form = imp_header() + '<div class="mtitle" style="font-size:17px">Richiesta informazioni</div><div class="form">' + \
+        "".join('<div class="inp s"></div>' for _ in range(13)) + '</div>'
+    short_form = (imp_header() + '<div class="mtitle" style="font-size:19px">Preventivo gratuito</div><div class="form">'
+                  '<div class="lbl">Che lavoro ti serve?</div><div class="opts"><span class="on">Fotovoltaico</span><span>Elettrico</span><span>Clima</span><span>Wallbox</span></div>'
+                  '<div class="lbl">Comune</div><div class="inp"></div><div class="lbl">Telefono</div><div class="inp"></div>'
+                  '<div class="send">Richiedi preventivo</div></div>')
+    return ('<div class="pair">'
+            f'<div class="col">{chip("15 campi: si arrende", "bad")}{phone(long_form, 290, 560)}</div>'
+            f'<div class="col">{chip("3 domande e via", "good")}{phone(short_form, 290, 560)}</div></div>')
+
+
+def v_zone():
+    pins = [(180, 120, "Legnano"), (420, 70, "Busto Arsizio"), (560, 150, "Castellanza"), (300, 215, "Vanzaghello"), (650, 250, "Parabiago"), (110, 255, "Magenta")]
+    svg_pins = "".join(f'<g><circle cx="{x}" cy="{y}" r="11" fill="#0369a1"/><circle cx="{x}" cy="{y}" r="4" fill="#fff"/>'
+                       f'<text x="{x + 18}" y="{y + 7}" font-size="21" font-family="Instrument Sans" font-weight="600" fill="#0f172a">{n}</text></g>' for x, y, n in pins)
+    svg = (f'<svg width="860" height="300" viewBox="0 0 860 300"><rect width="860" height="300" fill="#eef4ec"/>'
+           '<path d="M0 200 C200 160, 400 260, 860 180" stroke="#fde68a" stroke-width="14" fill="none"/>'
+           '<path d="M300 0 C320 120, 260 200, 330 300" stroke="#fff" stroke-width="10" fill="none"/>'
+           '<ellipse cx="400" cy="165" rx="360" ry="130" fill="rgba(3,105,161,0.10)" stroke="#0369a1" stroke-width="3" stroke-dasharray="10 8"/>'
+           f'{svg_pins}</svg>')
+    return (f'<div style="position:relative"><div class="zones">{svg}<div class="zt">Dove lavoriamo</div>'
+            '<div class="zs"><span>Legnano</span><span>Busto Arsizio</span><span>Castellanza</span><span>Vanzaghello</span><span>Parabiago</span><span>Magenta</span></div></div>'
+            + chip("Così Google sa dove trovarti", "good", "right:-20px; top:-26px", True) + '</div>')
+
+
+def v_recensioni():
+    rows = "".join('<div class="rrow"><span class="av"></span><div class="rl"><span class="st">★★★★★</span><i style="width:%d%%"></i><i style="width:%d%%"></i></div></div>' % (a, b)
+                   for a, b in [(92, 70), (85, 60), (95, 76)])
+    return (f'<div style="position:relative"><div class="rev"><div class="big"><b>4,9</b><span>★★★★★</span><small>47 recensioni Google</small></div>{rows}'
+            '<div class="badges"><span>Abilitati DM 37/08</span><span>Certificazione F-Gas</span><span>Assicurazione RC</span></div></div>'
+            + chip("Fiducia prima della chiamata", "good", "right:-20px; top:-26px", True) + '</div>')
+
+
+def v_contatto_imp():
+    inner = good_imp_site() + lines([80, 70]) + \
+        '<div class="actionbar"><span>Chiama</span><span class="wa">WhatsApp</span><span class="go" style="background:#0369a1">Preventivo</span></div>'
+    return (f'<div style="position:relative">{phone(inner, 290, 540)}'
+            '<div class="ripple" style="right:-24px; bottom:-26px; width:120px; height:120px"></div>'
+            + chip("Un tocco dal cantiere", "good", "right:-330px; top:170px", True) + '</div>')
+
+
+def v_cta_impiantisti():
+    inner = good_imp_site() + '<div class="tiles">' + "".join(f'<div class="tile">{art(k)}</div>' for k in ["solar", "pompa"]) + '</div>'
+    return f'<div style="position:relative">{phone(inner, 320, 620)}</div>'
 
 
 VISUALS = {name[2:]: fn for name, fn in globals().items() if name.startswith("v_") and callable(fn)}
