@@ -1,0 +1,49 @@
+{
+  "slug": "02-ai-su-misura",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "AI e automazioni",
+      "title": "Quanto tempo perdi a <em>copiare dati</em> a mano?",
+      "visual": "cover_ai"
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "title": "Preventivi pronti dal modulo",
+      "body": "Il cliente compila, il PDF è già impaginato.",
+      "visual": "preventivi"
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "title": "Documenti letti in automatico",
+      "body": "Bollette, ordini e DDT finiscono nel gestionale.",
+      "visual": "documenti"
+    },
+    {
+      "type": "point",
+      "num": "03",
+      "title": "Richieste smistate subito",
+      "body": "Su Telegram o WhatsApp, a chi deve rispondere.",
+      "visual": "richieste"
+    },
+    {
+      "type": "point",
+      "num": "04",
+      "title": "Report che arrivano da soli",
+      "body": "Ogni lunedì in mail, senza aprire Excel.",
+      "visual": "report"
+    },
+    {
+      "type": "cta",
+      "kicker": "Su misura per te",
+      "title": "Quale lavoro ripetitivo <em>vuoi eliminare?</em>",
+      "ctas": [
+        "Scrivici in DM",
+        "info@comidigital.com"
+      ],
+      "visual": "cta_ai"
+    }
+  ]
+}

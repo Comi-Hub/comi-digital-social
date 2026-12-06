@@ -1,0 +1,47 @@
+{
+  "slug": "03-sito-chiuso-subito",
+  "reel": true,
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Il tuo sito",
+      "title": "Aprono il tuo sito e <em>lo chiudono subito?</em>",
+      "visual": "cover_reel"
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "title": "È lento a caricarsi",
+      "body": "Foto enormi e plugin inutili: nessuno aspetta.",
+      "visual": "lento_reel"
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "title": "Il browser dice “Non sicuro”",
+      "body": "Senza HTTPS, nessuno ti lascia i suoi dati.",
+      "visual": "non_sicuro"
+    },
+    {
+      "type": "point",
+      "num": "03",
+      "title": "Popup ovunque",
+      "body": "Cookie, newsletter, chat: troppe finestre da chiudere.",
+      "visual": "popup"
+    },
+    {
+      "type": "point",
+      "num": "04",
+      "title": "Sembra abbandonato",
+      "body": "Ultima notizia del 2019: sei ancora aperto?",
+      "visual": "abbandonato"
+    },
+    {
+      "type": "cta",
+      "kicker": "Parliamone",
+      "title": "Il tuo sito ha <em>uno di questi problemi?</em>",
+      "ctas": ["Scrivici in DM", "info@comidigital.com"],
+      "visual": "cta_reel"
+    }
+  ]
+}

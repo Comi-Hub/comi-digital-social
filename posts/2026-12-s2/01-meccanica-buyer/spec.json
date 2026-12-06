@@ -1,0 +1,53 @@
+{
+  "slug": "01-meccanica-buyer",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Meccanica di precisione",
+      "title": "Un buyer ha visto il tuo sito. <em>Sei ancora in lista?</em>",
+      "visual": "cover_meccanica"
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "title": "Mostra il parco macchine",
+      "body": "Il buyer deve capire subito cosa puoi lavorare.",
+      "visual": "parco_macchine"
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "title": "Certificazioni e settori in vista",
+      "body": "ISO da scaricare e i settori che servi già.",
+      "visual": "certificazioni"
+    },
+    {
+      "type": "point",
+      "num": "03",
+      "title": "Foto vere dell'officina",
+      "body": "Reparti, macchine e pezzi: niente immagini di repertorio.",
+      "visual": "foto_officina"
+    },
+    {
+      "type": "point",
+      "num": "04",
+      "title": "Richiesta d'offerta con i disegni",
+      "body": "Materiale, quantità e file STEP o PDF in un solo invio.",
+      "visual": "rdo"
+    },
+    {
+      "type": "point",
+      "num": "05",
+      "title": "Il sito anche in inglese",
+      "body": "Per i buyer esteri, con le stesse informazioni.",
+      "visual": "inglese"
+    },
+    {
+      "type": "cta",
+      "kicker": "Parliamone",
+      "title": "Vuoi un sito che <em>convinca i buyer?</em>",
+      "ctas": ["Scrivici in DM", "info@comidigital.com"],
+      "visual": "cta_meccanica"
+    }
+  ]
+}

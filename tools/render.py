@@ -87,7 +87,7 @@ h2 { font-weight: 500; font-size: 80px; line-height: 1.05; letter-spacing: -0.03
 """
 
 
-def slide_html(s, idx, total):
+def slide_html(s, idx, total, reel=False):
     kind = s["type"]
     vis = VISUALS[s["visual"]]() if s.get("visual") else ""
     vblock = f'<div class="visual">{vis}</div>' if vis else ""
@@ -118,7 +118,8 @@ def slide_html(s, idx, total):
                 f'<h2>{s["title"]}</h2><div class="bar"></div><p class="body">{s["body"]}</p><div class="ctas">{"".join(btns)}</div>')
     else:
         raise ValueError(kind)
-    nxt = '<span class="next"><b>/</b>Scorri</span>' if idx < total else '<span class="next"><b>/</b>@comi_digital</span>'
+    # nei reel non si scorre: in basso a destra resta sempre il nome del profilo
+    nxt = '<span class="next"><b>/</b>Scorri</span>' if idx < total and not reel else '<span class="next"><b>/</b>@comi_digital</span>'
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{FONTS}{CSS}{VCSS}</style></head>
 <body class="{'v' if vis else ''}"><div class="bg"></div><div class="frame">
 <header><div class="brand">{LOGO}Comi Digital</div><div class="count">{idx}/{total}</div></header>
@@ -136,7 +137,7 @@ def main(spec_path, out_dir):
         browser = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         page = browser.new_page(viewport={"width": W, "height": H})
         for i, s in enumerate(slides, 1):
-            page.set_content(slide_html(s, i, len(slides)))
+            page.set_content(slide_html(s, i, len(slides), spec.get("reel", False)))
             page.evaluate("document.fonts.ready")
             page.wait_for_timeout(200)
             page.screenshot(path=str(out / f"{spec['slug']}-{i:02d}.png"))
