@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><style>
+{{FONTS}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: 'Instrument Sans', sans-serif; color: #E8F0FF; background: #050714; position: relative; }
+.bg { position: absolute; inset: 0; background:
+  radial-gradient(circle at 100% 0%, rgba(0,229,255,0.09), transparent 40%),
+  radial-gradient(circle at 0% 100%, rgba(0,85,255,0.11), transparent 45%),
+  linear-gradient(rgba(232,240,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px,
+  linear-gradient(90deg, rgba(232,240,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px, #050714; }
+em { font-style: normal; background: linear-gradient(90deg, #5FD98C, #1BC0C9 45%, #0A6CF0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+em.red { background: none; color: #FF7A93; }
+.cap { position: absolute; left: 80px; right: 80px; top: 250px; font-size: 80px; font-weight: 500; line-height: 1.06; letter-spacing: -0.035em; opacity: 0; }
+.pl { position: absolute; left: 80px; right: 80px; font-size: 108px; font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; opacity: 0; }
+.chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 26px; border-radius: 999px; font-size: 34px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; opacity: 0; z-index: 70; box-shadow: 0 14px 34px rgba(0,0,0,0.5); }
+.chip.bad { background: linear-gradient(rgba(255,92,122,0.18), rgba(255,92,122,0.18)), #0B1226; color: #FF7A93; border: 2px solid rgba(255,92,122,0.55); }
+.chip.good { background: linear-gradient(rgba(0,195,154,0.18), rgba(0,195,154,0.18)), #0B1226; color: #3BE0B4; border: 2px solid rgba(0,195,154,0.55); }
+
+/* telefono */
+#phone { position: absolute; left: 300px; top: 570px; width: 480px; height: 980px; border-radius: 64px; padding: 13px;
+  background: linear-gradient(145deg, #222c4a, #0b1122); box-shadow: 0 50px 120px rgba(0,0,0,0.6), 0 0 0 2px rgba(232,240,255,0.14), 0 0 160px rgba(0,229,255,0.12); }
+.scr { position: relative; width: 100%; height: 100%; border-radius: 52px; overflow: hidden; background: #fff; color: #111827; }
+.island { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 120px; height: 34px; border-radius: 20px; background: #0b1122; z-index: 50; }
+.layer { position: absolute; inset: 0; background: #fff; }
+.tap { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 5px solid rgba(0,229,255,0.95);
+  box-shadow: 0 0 0 16px rgba(0,229,255,0.18); opacity: 0; z-index: 60; }
+.finger { position: absolute; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background: rgba(255,255,255,0.9);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35), 0 0 0 3px rgba(15,23,42,0.15); opacity: 0; z-index: 61; }
+
+/* ricerca */
+.g-top { padding: 72px 20px 10px; }
+.g-box { display: flex; align-items: center; gap: 14px; border: 2px solid #e5e7eb; border-radius: 999px; padding: 16px 22px; font-size: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); height: 66px; }
+.mag { width: 24px; height: 24px; border: 4px solid #6b7280; border-radius: 50%; position: relative; flex: none; }
+.mag:after { content: ''; position: absolute; width: 11px; height: 4px; background: #6b7280; right: -10px; bottom: -5px; transform: rotate(45deg); border-radius: 2px; }
+.caret { display: inline-block; width: 2px; height: 28px; background: #1d4ed8; margin-left: 2px; vertical-align: middle; }
+.g-tabs { display: flex; gap: 26px; padding: 14px 30px 0; font-size: 18px; color: #6b7280; border-bottom: 1px solid #eee; }
+.g-tabs span { padding-bottom: 12px; } .g-tabs span.on { color: #1d4ed8; border-bottom: 3px solid #1d4ed8; font-weight: 600; }
+.res { padding: 20px 26px; border-bottom: 1px solid #f3f4f6; opacity: 0; }
+.res .s { display: flex; align-items: center; gap: 10px; font-size: 17px; color: #4b5563; }
+.res .s i { width: 30px; height: 30px; border-radius: 50%; background: #e5e7eb; flex: none; }
+.res .t { font-size: 25px; color: #1a0dab; line-height: 1.2; margin: 8px 0 10px; font-weight: 500; letter-spacing: -0.01em; }
+.res .d { height: 11px; background: #eef0f3; border-radius: 6px; margin-top: 8px; }
+
+/* barra del browser */
+.bbar { padding: 60px 16px 12px; background: #f3f4f6; }
+.url { background: #fff; border-radius: 999px; padding: 12px 18px; font-size: 19px; display: flex; align-items: center; gap: 10px; color: #4b5563; white-space: nowrap; overflow: hidden; }
+.ns { color: #dc2626; font-weight: 700; display: flex; gap: 8px; align-items: center; padding: 4px 12px 4px 6px; border-right: 1.5px solid #e5e7eb; border-radius: 999px; }
+.lbar { height: 6px; background: #e5e7eb; } .lbar i { display: block; height: 100%; background: #2563eb; width: 0; }
+.snav { display: flex; justify-content: space-between; align-items: center; padding: 22px 24px; font-weight: 600; font-size: 22px; }
+.burger { width: 26px; height: 16px; border-top: 3px solid #111; border-bottom: 3px solid #111; position: relative; }
+.burger:after { content: ''; position: absolute; left: 0; right: 0; top: 3.5px; border-top: 3px solid #111; }
+
+/* il tuo sito, lento */
+.shero { margin: 0 18px; height: 250px; border-radius: 22px; background: repeating-linear-gradient(45deg, #eef0f3 0 16px, #e5e7eb 16px 32px); position: relative; overflow: hidden; }
+.shero i { position: absolute; left: 0; right: 0; top: 0; height: 0; background: linear-gradient(135deg, #9ca3af, #6b7280); display: block; }
+.skl { margin: 18px 24px 0; height: 15px; border-radius: 8px; background: #eef0f3; }
+.spin { position: absolute; left: 50%; top: 500px; width: 76px; height: 76px; margin-left: -38px; border-radius: 50%; border: 8px solid #e5e7eb; border-top-color: #6b7280; }
+.spintxt { position: absolute; left: 0; right: 0; top: 596px; text-align: center; font-size: 20px; color: #6b7280; }
+.dim { position: absolute; inset: 0; background: rgba(15,23,42,0.5); opacity: 0; z-index: 20; }
+.modal { position: absolute; left: 30px; right: 30px; top: 250px; background: #fff; border-radius: 26px; padding: 34px 26px 28px; text-align: center; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 50px rgba(0,0,0,0.35); opacity: 0; z-index: 21; }
+.modal .x { position: absolute; right: 18px; top: 10px; font-size: 30px; color: #9ca3af; }
+.modal b { font-size: 27px; letter-spacing: -0.02em; } .modal p { font-size: 17px; color: #6b7280; }
+.modal .in { height: 52px; border: 2px solid #e5e7eb; border-radius: 12px; } .modal .go { height: 54px; border-radius: 12px; background: #111827; color: #fff; font-size: 19px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.cookie { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; padding: 24px 22px 36px; font-size: 16px; color: #374151; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -10px 26px rgba(0,0,0,0.22); transform: translateY(110%); z-index: 22; }
+.cookie b { font-size: 20px; color: #111827; } .cookie .cb { display: flex; gap: 10px; } .cookie .cb span { flex: 1; text-align: center; padding: 14px 0; border-radius: 12px; background: #f3f4f6; font-weight: 600; font-size: 17px; } .cookie .cb span.on { background: #16a34a; color: #fff; }
+.chatb { position: absolute; right: 18px; bottom: 230px; background: #2563eb; color: #fff; font-size: 17px; font-weight: 600; padding: 14px 16px; border-radius: 18px 18px 4px 18px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); opacity: 0; z-index: 23; }
+
+/* il concorrente */
+.lk { display: flex; align-items: center; gap: 8px; color: #111827; }
+.chero { margin: 0 18px; height: 290px; border-radius: 24px; background: radial-gradient(circle at 80% 25%, rgba(255,255,255,0.25), transparent 45%), linear-gradient(135deg, #0c4a6e, #0369a1 55%, #0ea5e9); color: #fff; padding: 26px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+.chero b { font-size: 36px; line-height: 1.08; letter-spacing: -0.025em; } .chero span { font-size: 18px; opacity: 0.9; margin-top: 10px; }
+.chero svg { position: absolute; right: 18px; top: 18px; }
+.copen { margin: 18px 18px 0; padding: 16px 18px; border-radius: 16px; background: #f0fdf4; color: #047857; font-weight: 700; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+.copen:before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: #10b981; }
+.cbtn { margin: 16px 18px 0; padding: 24px; border-radius: 18px; text-align: center; font-size: 26px; font-weight: 700; background: #16a34a; color: #fff; }
+.cbtn.alt { background: #fff; color: #111827; border: 2px solid #e5e7eb; font-size: 22px; padding: 20px; }
+.ctiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 18px; }
+.ctiles i { height: 120px; border-radius: 16px; display: block; background: linear-gradient(#bae6fd, #e0f2fe); }
+.ctiles i + i { background: linear-gradient(#dcfce7, #f0fdf4); }
+
+/* chiamata */
+.call { background: linear-gradient(#1f2937, #0b1122); color: #fff; display: flex; flex-direction: column; align-items: center; padding-top: 170px; }
+.cav { width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, #0369a1, #0ea5e9); font-size: 56px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.cname { font-size: 42px; font-weight: 600; margin-top: 30px; letter-spacing: -0.02em; } .cstat { font-size: 23px; color: #9ca3af; margin-top: 12px; }
+.cbtns { position: absolute; bottom: 100px; left: 0; right: 0; display: flex; justify-content: center; gap: 56px; }
+.cbtns span { width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.15); } .cbtns span.end { background: #ef4444; }
+
+/* chiusura */
+#cta { position: absolute; left: 80px; right: 80px; top: 520px; opacity: 0; }
+#cta .brand { display: flex; align-items: center; gap: 26px; font-size: 52px; font-weight: 500; letter-spacing: -0.01em; }
+#cta .brand img { height: 84px; }
+#cta h2 { margin-top: 90px; font-size: 96px; font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; }
+#cta .bar { width: 150px; height: 10px; border-radius: 10px; background: linear-gradient(90deg, #5FD98C, #1BC0C9, #0A6CF0); margin: 60px 0 56px; }
+#cta .btn { display: inline-flex; padding: 34px 50px; font-size: 46px; font-weight: 500; background: #00E5FF; color: #050714; }
+#cta .mail { margin-top: 36px; font-family: 'Martian Mono', monospace; font-size: 30px; letter-spacing: 0.04em; color: rgba(232,240,255,0.75); }
+#cover { position: absolute; left: 80px; right: 80px; top: 330px; font-size: 80px; font-weight: 500; line-height: 1.06; letter-spacing: -0.035em; display: none; }
+</style></head>
+<body>
+<div class="bg"></div>
+
+<div class="cap" id="c1">Un cliente cerca<br><em>un elettricista.</em></div>
+<div class="cap" id="c2">Trova te e apre<br>il tuo sito.</div>
+<div class="cap" id="c3">Lento, <em class="red">“Non sicuro”</em>,<br>pieno di popup.</div>
+<div class="cap" id="c4">Torna indietro…</div>
+<div class="cap" id="c5">…e chiama il tuo<br><em>concorrente.</em></div>
+<div id="cover">Ti ha trovato su Google.<br><em>Poi ha chiamato un altro.</em></div>
+
+<div class="chip bad" id="wait" style="left:44px; top:880px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FF7A93" stroke-width="2.4"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="waitn">1 s</span></div>
+<div class="chip good" id="fast" style="left:44px; top:880px"><span>✓</span>Si apre subito</div>
+
+<div id="phone"><div class="scr"><div class="island"></div>
+
+  <div class="layer" id="Lg">
+    <div class="g-top"><div class="g-box"><span class="mag"></span><span id="q"></span><span class="caret" id="caret"></span></div></div>
+    <div class="g-tabs"><span class="on">Tutti</span><span>Maps</span><span>Immagini</span><span>Notizie</span></div>
+    <div class="res" id="r1"><div class="s"><i></i>latuaazienda.it</div><div class="t">Impianti elettrici a Legnano | La tua azienda</div><div class="d" style="width:88%"></div><div class="d" style="width:64%"></div></div>
+    <div class="res" id="r2"><div class="s"><i></i>concorrente-a.it</div><div class="t">Elettricista a Legnano | Concorrente A</div><div class="d" style="width:84%"></div><div class="d" style="width:58%"></div></div>
+    <div class="res" id="r3"><div class="s"><i></i>concorrente-b.it</div><div class="t">Pronto intervento elettrico | Concorrente B</div><div class="d" style="width:80%"></div><div class="d" style="width:66%"></div></div>
+  </div>
+
+  <div class="layer" id="Ls">
+    <div class="bbar"><div class="url"><span class="ns" id="ns"><svg width="22" height="20" viewBox="0 0 20 18"><path d="M10 1L19 17H1z" fill="#dc2626"/><rect x="9" y="6" width="2" height="6" fill="#fff"/><rect x="9" y="13.5" width="2" height="2" fill="#fff"/></svg>Non sicuro</span>latuaazienda.it</div></div>
+    <div class="lbar"><i id="lbar"></i></div>
+    <div class="snav"><span>La tua azienda</span><span class="burger"></span></div>
+    <div class="shero"><i id="shero"></i></div>
+    <div class="skl" style="width:86%"></div><div class="skl" style="width:70%"></div><div class="skl" style="width:80%"></div>
+    <div class="skl" style="width:60%"></div><div class="skl" style="width:84%"></div><div class="skl" style="width:66%"></div>
+    <div class="spin" id="spin"></div><div class="spintxt" id="spintxt">Caricamento…</div>
+    <div class="dim" id="dim"></div>
+    <div class="modal" id="modal"><span class="x">×</span><b>Iscriviti alla newsletter!</b><p>Ricevi tutte le nostre novità</p><div class="in"></div><div class="go">Iscriviti</div></div>
+    <div class="chatb" id="chatb">Ciao! Serve aiuto?</div>
+    <div class="cookie" id="cookie"><b>Questo sito usa i cookie</b>Usiamo cookie tecnici e di terze parti per…<div class="cb"><span>Personalizza</span><span class="on">Accetta</span></div></div>
+  </div>
+
+  <div class="layer" id="Lc">
+    <div class="bbar"><div class="url"><span class="lk"><svg width="18" height="20" viewBox="0 0 16 18"><rect x="1" y="8" width="14" height="10" rx="2" fill="#059669"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#059669" stroke-width="2"/></svg></span>concorrente-a.it</div></div>
+    <div class="lbar"><i style="width:100%; background:#e5e7eb"></i></div>
+    <div class="snav"><span>Concorrente A</span><span class="burger"></span></div>
+    <div class="chero"><svg width="120" height="88" viewBox="0 0 150 110"><circle cx="122" cy="22" r="13" fill="#fde047"/><polygon points="10,100 75,40 140,100" fill="#7c2d12" opacity=".85"/><g transform="translate(40,58) skewX(-20)" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.5"><rect x="0" y="0" width="22" height="14"/><rect x="24" y="0" width="22" height="14"/><rect x="48" y="0" width="22" height="14"/><rect x="0" y="16" width="22" height="14"/><rect x="24" y="16" width="22" height="14"/><rect x="48" y="16" width="22" height="14"/></g></svg>
+      <b>Elettricista a Legnano</b><span>Impianti, guasti e manutenzione</span></div>
+    <div class="copen">Aperto ora · Legnano e dintorni</div>
+    <div class="cbtn" id="callbtn">Chiama ora</div>
+    <div class="cbtn alt">Richiedi un preventivo</div>
+    <div class="ctiles"><i></i><i></i></div>
+  </div>
+
+  <div class="layer call" id="Lk"><div class="cav">CA</div><div class="cname">Concorrente A</div><div class="cstat" id="cstat">Chiamata in corso…</div>
+    <div class="cbtns"><span></span><span class="end"></span><span></span></div></div>
+
+  <div class="finger" id="finger"></div><div class="tap" id="tap"></div>
+</div></div>
+
+<div class="pl" id="pl1" style="top:720px">Hai perso un cliente.</div>
+<div class="pl" id="pl2" style="top:960px"><em>E non lo saprai mai.</em></div>
+
+<div id="cta">
+  <div class="brand"><img src="{{LOGO}}">Comi Digital</div>
+  <h2>Il tuo sito lavora per te <em>o per i concorrenti?</em></h2>
+  <div class="bar"></div>
+  <div class="btn">Scrivici in DM →</div>
+  <div class="mail">info@comidigital.com</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const out3 = x => 1 - Math.pow(1 - clamp(x), 3);
+const io = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+// visibilità con entrata e uscita morbide
+function vis(t, a, b, fi = 0.28, fo = 0.22) {
+  if (t < a || t > b) return 0;
+  const i = fi ? clamp((t - a) / fi) : 1, o = fo ? clamp((b - t) / fo) : 1;
+  return Math.min(i, o);
+}
+function show(el, v, dy = 36) { el.style.opacity = v; el.style.transform = `translateY(${(1 - out3(v)) * dy}px)`; }
+const CAPS = [["c1", -1, 2.92], ["c2", 3.0, 5.3], ["c3", 5.4, 7.55], ["c4", 7.62, 9.3], ["c5", 9.4, 11.95]];
+const QUERY = "elettricista legnano";
+
+function tap(t, t0, target) {
+  const f = $("finger"), r = $("tap");
+  const scr = document.querySelector(".scr").getBoundingClientRect();
+  const b = $(target).getBoundingClientRect();
+  const x = b.left + b.width / 2 - scr.left, y = b.top + b.height / 2 - scr.top;
+  f.style.left = r.style.left = x + "px"; f.style.top = r.style.top = y + "px";
+  const fv = vis(t, t0 - 0.25, t0 + 0.35, 0.15, 0.15);
+  f.style.opacity = fv; f.style.transform = `scale(${t < t0 ? 1 : 0.85})`;
+  const p = clamp((t - t0) / 0.45);
+  r.style.opacity = t >= t0 && t <= t0 + 0.45 ? 1 - p : 0;
+  r.style.transform = `scale(${0.4 + p * 0.9})`;
+}
+
+window.SCENES = [[0, 3], [3, 7.6], [7.6, 9.4], [9.4, 12], [12, 15], [15, 18]];
+
+window.setT = function (t) {
+  $("cover").style.display = "none";
+  CAPS.forEach(([id, a, b]) => show($(id), vis(t, a, b)));
+
+  // ricerca: digitazione e risultati
+  const n = Math.floor(clamp((t - 0.25) / 1.25) * QUERY.length);
+  $("q").textContent = QUERY.slice(0, n);
+  $("caret").style.opacity = (t < 1.8 && Math.floor(t * 3) % 2 === 0) || t < 1.5 ? 1 : 0;
+  ["r1", "r2", "r3"].forEach((id, i) => show($(id), clamp((t - 1.65 - i * 0.12) / 0.3), 16));
+
+  // livelli del telefono
+  $("Lg").style.opacity = t < 3.0 || (t >= 7.6 && t < 9.4) ? 1 : 0;
+  const Ls = $("Ls");
+  Ls.style.opacity = t >= 3.0 && t < 8.1 ? 1 : 0;
+  Ls.style.transform = `translateX(${io((t - 7.65) / 0.45) * 105}%)`;
+  Ls.style.boxShadow = t > 7.65 ? "-20px 0 40px rgba(0,0,0,.25)" : "none";
+  $("Lc").style.opacity = t >= 9.4 && t < 11.0 ? 1 : 0;
+  $("Lk").style.opacity = t >= 11.0 && t < 12.6 ? 1 : 0;
+
+  // il tuo sito che non si carica
+  $("lbar").style.width = (8 + out3((t - 3.0) / 4.6) * 30) + "%";
+  $("spin").style.transform = `rotate(${t * 300}deg)`;
+  $("shero").style.height = clamp((t - 4.2) / 1.6) * 45 + "%";
+  const pulse = t > 5.4 && t < 7.6 ? 0.5 + 0.5 * Math.sin((t - 5.4) * 9) : 0;
+  $("ns").style.background = `rgba(254,202,202,${pulse})`;
+  $("cookie").style.transform = `translateY(${(1 - out3((t - 5.45) / 0.35)) * 110}%)`;
+  $("dim").style.opacity = clamp((t - 6.0) / 0.25);
+  const m = clamp((t - 6.0) / 0.3);
+  $("modal").style.opacity = m; $("modal").style.transform = `scale(${0.85 + 0.15 * out3(m)})`;
+  show($("chatb"), clamp((t - 6.6) / 0.25), 20);
+
+  // contatore dell'attesa e conferma del concorrente
+  show($("wait"), vis(t, 3.5, 7.55), 20);
+  $("waitn").textContent = Math.min(5, Math.floor(t - 3.0) + 1) + " s";
+  show($("fast"), vis(t, 9.65, 10.9), 20);
+
+  // tocchi
+  if (t < 3.0) tap(t, 2.55, "r1");
+  else if (t < 9.4) tap(t, 8.75, "r2");
+  else tap(t, 10.6, "callbtn");
+  const secs = Math.max(0, Math.floor((t - 11.2) * 1));
+  $("cstat").textContent = t < 11.4 ? "Chiamata in corso…" : "00:0" + Math.min(9, secs + 1);
+
+  // uscita del telefono, frase finale e chiusura
+  const ph = $("phone"), pv = 1 - clamp((t - 12.0) / 0.45);
+  ph.style.opacity = pv; ph.style.transform = `translateY(${(1 - pv) * 120}px) scale(${0.94 + 0.06 * pv})`;
+  show($("pl1"), vis(t, 12.35, 14.85, 0.35, 0.25), 40);
+  show($("pl2"), vis(t, 13.2, 14.85, 0.35, 0.25), 40);
+  show($("cta"), vis(t, 15.05, 99, 0.4, 0), 50);
+};
+
+window.setCover = function () {
+  window.setT(7.2);
+  CAPS.forEach(([id]) => { $(id).style.opacity = 0; });
+  $("wait").style.opacity = 0;
+  $("cover").style.display = "block";
+};
+window.setT(0);
+</script>
+</body></html>
