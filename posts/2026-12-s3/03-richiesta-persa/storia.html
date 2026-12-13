@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><style>
+{{FONTS}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: 'Instrument Sans', sans-serif; color: #E8F0FF; background: #050714; position: relative; }
+.bg { position: absolute; inset: 0; background:
+  radial-gradient(circle at 100% 0%, rgba(0,229,255,0.09), transparent 40%),
+  radial-gradient(circle at 0% 100%, rgba(0,85,255,0.11), transparent 45%),
+  linear-gradient(rgba(232,240,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px,
+  linear-gradient(90deg, rgba(232,240,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px, #050714; }
+em { font-style: normal; background: linear-gradient(90deg, #5FD98C, #1BC0C9 45%, #0A6CF0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+em.red { background: none; color: #FF7A93; }
+.cap { position: absolute; left: 80px; right: 120px; top: 250px; font-size: 80px; font-weight: 500; line-height: 1.06; letter-spacing: -0.035em; opacity: 0; }
+.pl { position: absolute; left: 80px; right: 140px; font-size: 104px; font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; opacity: 0; }
+.chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 26px; border-radius: 999px; font-size: 34px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; opacity: 0; z-index: 70; box-shadow: 0 14px 34px rgba(0,0,0,0.5); }
+.chip.bad { background: linear-gradient(rgba(255,92,122,0.18), rgba(255,92,122,0.18)), #0B1226; color: #FF7A93; border: 2px solid rgba(255,92,122,0.55); }
+.chip.good { background: linear-gradient(rgba(0,195,154,0.18), rgba(0,195,154,0.18)), #0B1226; color: #3BE0B4; border: 2px solid rgba(0,195,154,0.55); }
+.who { position: absolute; left: 300px; width: 480px; top: 505px; text-align: center; font-family: 'Martian Mono', monospace; font-size: 22px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(232,240,255,0.55); opacity: 0; }
+
+/* telefono */
+#phone { position: absolute; left: 300px; top: 570px; width: 480px; height: 980px; border-radius: 64px; padding: 13px;
+  background: linear-gradient(145deg, #222c4a, #0b1122); box-shadow: 0 50px 120px rgba(0,0,0,0.6), 0 0 0 2px rgba(232,240,255,0.14), 0 0 160px rgba(0,229,255,0.12); }
+.scr { position: relative; width: 100%; height: 100%; border-radius: 52px; overflow: hidden; background: #fff; color: #111827; }
+.island { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 120px; height: 34px; border-radius: 20px; background: #0b1122; z-index: 50; }
+.layer { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.tap { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 5px solid rgba(0,229,255,0.95);
+  box-shadow: 0 0 0 16px rgba(0,229,255,0.18); opacity: 0; z-index: 60; }
+.finger { position: absolute; width: 50px; height: 50px; margin: -25px 0 0 -25px; border-radius: 50%; background: rgba(255,255,255,0.9);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35), 0 0 0 3px rgba(15,23,42,0.15); opacity: 0; z-index: 61; }
+
+/* 1. modulo sul tuo sito (telefono del cliente) */
+.bbar { padding: 60px 16px 12px; background: #f3f4f6; }
+.url { background: #fff; border-radius: 999px; padding: 12px 18px; font-size: 19px; display: flex; align-items: center; gap: 10px; color: #4b5563; white-space: nowrap; overflow: hidden; }
+.snav { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px 8px; font-weight: 600; font-size: 22px; }
+.burger { width: 26px; height: 16px; border-top: 3px solid #111; border-bottom: 3px solid #111; position: relative; }
+.burger:after { content: ''; position: absolute; left: 0; right: 0; top: 3.5px; border-top: 3px solid #111; }
+.ftitle { padding: 10px 24px 4px; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
+.fsub { padding: 0 24px 14px; font-size: 18px; color: #6b7280; }
+.fl { padding: 8px 24px 0; font-size: 17px; font-weight: 600; color: #374151; }
+.fi { margin: 6px 24px 0; border: 2px solid #e5e7eb; border-radius: 14px; padding: 13px 16px; font-size: 21px; color: #111827; min-height: 56px; }
+.fi.ta { min-height: 170px; line-height: 1.35; }
+.caret { display: inline-block; width: 2px; height: 24px; background: #2563eb; margin-left: 2px; vertical-align: middle; }
+.fcons { margin: 16px 24px 0; display: flex; gap: 12px; align-items: center; font-size: 16px; color: #4b5563; }
+.fcons i { width: 26px; height: 26px; border-radius: 7px; background: #2563eb; color: #fff; font-style: normal; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.ffoot { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 24px 40px; background: #f8fafc; border-top: 1px solid #e5e7eb; font-size: 17px; color: #6b7280; line-height: 1.5; }
+.ffoot b { color: #111827; font-size: 19px; }
+.fsend { margin: 18px 24px 0; padding: 22px; border-radius: 16px; text-align: center; background: #2563eb; color: #fff; font-size: 24px; font-weight: 700; }
+.okov { position: absolute; inset: 0; background: rgba(255,255,255,0.96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; opacity: 0; z-index: 20; }
+.okov .ck { width: 130px; height: 130px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 70px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 18px rgba(22,163,74,0.15); }
+.okov b { font-size: 34px; letter-spacing: -0.02em; } .okov span { font-size: 21px; color: #6b7280; text-align: center; padding: 0 40px; line-height: 1.35; }
+
+/* 2. la tua casella: spam */
+.mtop { padding: 66px 22px 14px; background: #f8fafc; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; gap: 14px; }
+.mtop .fic { width: 50px; height: 50px; border-radius: 14px; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex: none; }
+.mtop b { font-size: 32px; letter-spacing: -0.02em; display: block; } .mtop small { font-size: 16px; color: #6b7280; }
+.mrow { display: flex; gap: 14px; padding: 18px 20px; border-bottom: 1px solid #f1f5f9; align-items: flex-start; }
+.mrow .av { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #e2e8f0, #cbd5e1); flex: none; }
+.mrow .mc { flex: 1; min-width: 0; }
+.mrow .mc b { display: block; font-size: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #0f172a; }
+.mrow .mc span { display: block; font-size: 17px; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+.mrow .tm { font-size: 14px; color: #9ca3af; white-space: nowrap; }
+.mrow.hit { background: #fff1f2; box-shadow: inset 6px 0 0 #f43f5e; }
+.mrow.hit .mc b { color: #be123c; } .mrow.hit .mc span { color: #9f1239; } .mrow.hit .tm { color: #e11d48; font-weight: 700; }
+.mrow.junk { opacity: 0.55; }
+
+/* 3. blocco schermo del cliente */
+.lock { background: radial-gradient(circle at 30% 20%, #3b4f86, transparent 55%), radial-gradient(circle at 80% 85%, #0e7490, transparent 50%), linear-gradient(160deg, #1e293b, #0b1122); color: #fff; }
+.lock .ld { text-align: center; margin-top: 130px; font-size: 26px; font-weight: 500; opacity: 0.9; text-transform: capitalize; }
+.lock .lt { text-align: center; font-size: 150px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin-top: 6px; }
+.lock .nn { margin: 80px 34px 0; padding: 22px 24px; border-radius: 24px; background: rgba(255,255,255,0.14); backdrop-filter: blur(10px); font-size: 22px; text-align: center; color: rgba(255,255,255,0.85); }
+.lock .lb { position: absolute; bottom: 30px; left: 50%; width: 150px; height: 6px; margin-left: -75px; border-radius: 4px; background: rgba(255,255,255,0.7); }
+
+/* 4. chat con il concorrente */
+.ch { padding: 62px 18px 14px; background: #0f766e; color: #fff; display: flex; align-items: center; gap: 14px; }
+.ch .ca { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #0369a1, #0ea5e9); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; flex: none; }
+.ch b { display: block; font-size: 22px; } .ch small { font-size: 16px; opacity: 0.85; }
+.cbody { position: absolute; top: 140px; left: 0; right: 0; bottom: 0; background: #ece5dd; padding: 22px 18px; display: flex; flex-direction: column; gap: 14px; }
+.bb { max-width: 84%; padding: 14px 16px 10px; border-radius: 18px; font-size: 23px; line-height: 1.32; box-shadow: 0 1px 1px rgba(0,0,0,0.08); opacity: 0; }
+.bb .tt { display: block; text-align: right; font-size: 13px; color: #6b7280; margin-top: 4px; }
+.bb.me { align-self: flex-end; background: #dcf8c6; border-radius: 18px 4px 18px 18px; }
+.bb.th { align-self: flex-start; background: #fff; border-radius: 4px 18px 18px 18px; }
+.typing { align-self: flex-start; background: #fff; border-radius: 4px 18px 18px 18px; padding: 18px 20px; display: flex; gap: 8px; opacity: 0; }
+.typing i { width: 12px; height: 12px; border-radius: 50%; background: #9ca3af; display: block; }
+
+/* 5. la tua risposta, giorni dopo */
+.th2 { padding: 64px 22px 16px; border-bottom: 1px solid #e5e7eb; background: #f8fafc; }
+.th2 small { font-size: 15px; color: #6b7280; display: block; } .th2 b { font-size: 25px; letter-spacing: -0.01em; display: block; margin-top: 4px; }
+.em { margin: 22px 18px 0; border: 1.5px solid #e5e7eb; border-radius: 18px; padding: 18px 20px; font-size: 23px; line-height: 1.4; color: #374151; opacity: 0; }
+.em .eh { display: flex; justify-content: space-between; font-size: 15px; color: #6b7280; margin-bottom: 8px; } .em .eh b { color: #0f172a; font-size: 17px; }
+.em.sent { background: #eff6ff; border-color: #bfdbfe; }
+.em.ans { background: #fff1f2; border-color: #fecdd3; color: #881337; font-weight: 600; font-size: 29px; line-height: 1.25; }
+
+/* chiusura */
+#cta { position: absolute; left: 80px; right: 120px; top: 520px; opacity: 0; }
+#cta .brand { display: flex; align-items: center; gap: 26px; font-size: 52px; font-weight: 500; letter-spacing: -0.01em; }
+#cta .brand img { height: 84px; }
+#cta h2 { margin-top: 90px; font-size: 92px; font-weight: 500; line-height: 1.04; letter-spacing: -0.04em; }
+#cta .bar { width: 150px; height: 10px; border-radius: 10px; background: linear-gradient(90deg, #5FD98C, #1BC0C9, #0A6CF0); margin: 60px 0 56px; }
+#cta .btn { display: inline-flex; padding: 34px 50px; font-size: 46px; font-weight: 500; background: #00E5FF; color: #050714; }
+#cta .mail { margin-top: 36px; font-family: 'Martian Mono', monospace; font-size: 30px; letter-spacing: 0.04em; color: rgba(232,240,255,0.75); }
+#cover { position: absolute; left: 80px; right: 120px; top: 330px; font-size: 80px; font-weight: 500; line-height: 1.06; letter-spacing: -0.035em; display: none; }
+</style></head>
+<body>
+<div class="bg"></div>
+
+<div class="cap" id="c1">Questo cliente voleva<br><em>darti un lavoro.</em></div>
+<div class="cap" id="c2">Ma la mail finisce<br><em class="red">nello spam.</em></div>
+<div class="cap" id="c3">Lui aspetta.<br>Un giorno. Due. Tre.</div>
+<div class="cap" id="c4">Allora scrive<br><em>a un altro.</em></div>
+<div class="cap" id="c5">Quando la trovi,<br><em class="red">è troppo tardi.</em></div>
+<div id="cover">Un cliente ti ha scritto.<br><em class="red">Non l'hai mai letto.</em></div>
+
+<div class="who" id="w1">Il telefono del cliente</div>
+<div class="who" id="w2">La tua casella di posta</div>
+
+<div class="chip bad" id="nobody" style="left:40px; top:1180px"><span>✕</span>Nessuno la vede</div>
+<div class="chip bad" id="wait" style="left:40px; top:1180px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FF7A93" stroke-width="2.4"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Nessuna risposta</div>
+<div class="chip good" id="fast" style="left:40px; top:1180px"><span>✓</span>Risponde subito</div>
+
+<div id="phone"><div class="scr"><div class="island"></div>
+
+  <div class="layer" id="Lf">
+    <div class="bbar"><div class="url"><svg width="18" height="20" viewBox="0 0 16 18"><rect x="1" y="8" width="14" height="10" rx="2" fill="#6b7280"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#6b7280" stroke-width="2"/></svg>latuaazienda.it/contatti</div></div>
+    <div class="snav"><span>La tua azienda</span><span class="burger"></span></div>
+    <div class="ftitle">Chiedi un preventivo</div>
+    <div class="fsub">Ti rispondiamo al più presto</div>
+    <div class="fl">Nome</div><div class="fi">Marco B.</div>
+    <div class="fl">Telefono</div><div class="fi">333 000 0000</div>
+    <div class="fl">Messaggio</div><div class="fi ta"><span id="msg"></span><span class="caret" id="caret"></span></div>
+    <div class="fcons"><i>✓</i>Ho letto l'informativa sulla privacy</div>
+    <div class="fsend" id="send">Invia richiesta</div>
+    <div class="ffoot"><b>La tua azienda</b><br>Impianti e climatizzazione · Alto Milanese</div>
+    <div class="okov" id="okov"><div class="ck">✓</div><b>Richiesta inviata!</b><span>Grazie, ti contatteremo al più presto.</span></div>
+  </div>
+
+  <div class="layer" id="Lm">
+    <div class="mtop"><span class="fic"><svg width="28" height="28" viewBox="0 0 24 24" fill="#dc2626"><path d="M12 2L1 21h22z"/><rect x="11" y="9" width="2" height="6" fill="#fff"/><rect x="11" y="17" width="2" height="2" fill="#fff"/></svg></span><div><b>Spam</b><small>38 messaggi</small></div></div>
+    <div class="mrow junk" id="m1"><span class="av"></span><div class="mc"><b>Buono regalo in scadenza!!!</b><span>Clicca qui per riscattare subito…</span></div><span class="tm">21:52</span></div>
+    <div class="mrow junk" id="m2"><span class="av"></span><div class="mc"><b>Primo su Google GARANTITO</b><span>Offerta solo per oggi, rispondi…</span></div><span class="tm">21:50</span></div>
+    <div class="mrow hit" id="m3"><span class="av"></span><div class="mc"><b>Richiesta dal sito: preventivo</b><span>Marco B.: Buongiorno, vorrei un preventivo…</span></div><span class="tm">21:47</span></div>
+    <div class="mrow junk" id="m4"><span class="av"></span><div class="mc"><b>La tua casella è quasi piena</b><span>Aggiorna ora il tuo spazio…</span></div><span class="tm">20:15</span></div>
+    <div class="mrow junk" id="m5"><span class="av"></span><div class="mc"><b>Hai vinto uno smartphone!</b><span>Sei il visitatore numero…</span></div><span class="tm">18:03</span></div>
+    <div class="mrow junk" id="m6"><span class="av"></span><div class="mc"><b>Fattura non pagata n. 99</b><span>Apri l'allegato per i dettagli…</span></div><span class="tm">ieri</span></div>
+  </div>
+
+  <div class="layer lock" id="Ll">
+    <div class="ld" id="lday">lunedì 21:48</div>
+    <div class="lt" id="ltime">21:48</div>
+    <div class="nn">Nessuna notifica</div>
+    <div class="lb"></div>
+  </div>
+
+  <div class="layer" id="Lw">
+    <div class="ch"><span class="ca">CA</span><div><b>Concorrente A</b><small id="cst">online</small></div></div>
+    <div class="cbody">
+      <div class="bb me" id="b1">Buongiorno, mi fate un preventivo per due condizionatori?<span class="tt">10:02 ✓✓</span></div>
+      <div class="typing" id="ty"><i></i><i></i><i></i></div>
+      <div class="bb th" id="b2">Buongiorno! Certo, domani mattina passo per il sopralluogo.<span class="tt">10:04</span></div>
+      <div class="bb me" id="b3">Perfetto, grazie!<span class="tt">10:05 ✓✓</span></div>
+    </div>
+  </div>
+
+  <div class="layer" id="Lr">
+    <div class="th2"><small>Richiesta dal sito</small><b>Preventivo condizionatori</b></div>
+    <div class="em sent" id="e1"><div class="eh"><b>Tu</b><span>dopo 4 giorni</span></div>Buongiorno Marco, scusi il ritardo: quando possiamo passare per il sopralluogo?</div>
+    <div class="em ans" id="e2"><div class="eh"><b>Marco B.</b><span>adesso</span></div>Grazie, ma ho già trovato un'altra ditta.</div>
+  </div>
+
+  <div class="finger" id="finger"></div><div class="tap" id="tap"></div>
+</div></div>
+
+<div class="pl" id="pl1" style="top:720px">Il cliente c'era.</div>
+<div class="pl" id="pl2" style="top:960px"><em>La tua risposta no.</em></div>
+
+<div id="cta">
+  <div class="brand"><img src="{{LOGO}}">Comi Digital</div>
+  <h2>Ogni richiesta dal sito <em>ti arriva davvero?</em></h2>
+  <div class="bar"></div>
+  <div class="btn">Scrivici in DM →</div>
+  <div class="mail">info@comidigital.com</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const out3 = x => 1 - Math.pow(1 - clamp(x), 3);
+const io = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+function vis(t, a, b, fi = 0.28, fo = 0.22) {
+  if (t < a || t > b) return 0;
+  const i = fi ? clamp((t - a) / fi) : 1, o = fo ? clamp((b - t) / fo) : 1;
+  return Math.min(i, o);
+}
+function show(el, v, dy = 36) { el.style.opacity = v; el.style.transform = `translateY(${(1 - out3(v)) * dy}px)`; }
+// i livelli entrano da destra
+function layer(id, t, a, b) {
+  const el = $(id);
+  if (t < a || t >= b + 0.35) { el.style.opacity = 0; return; }
+  el.style.opacity = 1;
+  el.style.transform = a <= 0 ? "none" : `translateX(${(1 - io((t - a) / 0.35)) * 100}%)`;
+  el.style.zIndex = 5;
+}
+const CAPS = [["c1", -1, 2.92], ["c2", 3.0, 5.92], ["c3", 6.0, 8.72], ["c4", 8.8, 11.72], ["c5", 11.8, 14.3]];
+const MSG = "Buongiorno, vorrei un preventivo per due condizionatori. Quando potete passare?";
+
+function tap(t, t0, target) {
+  const f = $("finger"), r = $("tap");
+  const scr = document.querySelector(".scr").getBoundingClientRect();
+  const b = $(target).getBoundingClientRect();
+  const x = b.left + b.width / 2 - scr.left, y = b.top + b.height / 2 - scr.top;
+  f.style.left = r.style.left = x + "px"; f.style.top = r.style.top = y + "px";
+  f.style.opacity = vis(t, t0 - 0.3, t0 + 0.3, 0.15, 0.15);
+  f.style.transform = `scale(${t < t0 ? 1 : 0.85})`;
+  const p = clamp((t - t0) / 0.45);
+  r.style.opacity = t >= t0 && t <= t0 + 0.45 ? 1 - p : 0;
+  r.style.transform = `scale(${0.4 + p * 0.9})`;
+}
+
+window.SCENES = [[0, 3], [3, 6], [6, 8.8], [8.8, 11.8], [11.8, 14.4], [14.4, 16.9], [16.9, 20]];
+
+window.setT = function (t) {
+  $("cover").style.display = "none";
+  CAPS.forEach(([id, a, b]) => show($(id), vis(t, a, b)));
+  show($("w1"), Math.max(vis(t, -1, 2.9, 0, 0.2), vis(t, 6.2, 11.7, 0.3, 0.2)), 0);
+  show($("w2"), Math.max(vis(t, 3.2, 5.9, 0.3, 0.2), vis(t, 12.0, 14.3, 0.3, 0.2)), 0);
+
+  // 1. il cliente compila il modulo (il primo fotogramma ha già metà messaggio)
+  const n = Math.floor((0.42 + 0.58 * clamp(t / 1.7)) * MSG.length);
+  $("msg").textContent = MSG.slice(0, n);
+  $("caret").style.opacity = t < 1.8 || Math.floor(t * 3) % 2 === 0 ? 1 : 0;
+  $("send").style.filter = t > 2.05 && t < 2.35 ? "brightness(0.85)" : "none";
+  const ok = clamp((t - 2.3) / 0.25);
+  $("okov").style.opacity = ok; $("okov").querySelector(".ck").style.transform = `scale(${0.6 + 0.4 * out3(ok)})`;
+  layer("Lf", t, 0, 3.0);
+
+  // 2. la mail finisce nello spam
+  layer("Lm", t, 3.0, 6.0);
+  ["m1", "m2", "m3", "m4", "m5", "m6"].forEach((id, i) => show($(id), clamp((t - 3.25 - i * 0.07) / 0.3), 18));
+  const pulse = t > 3.9 && t < 6 ? 0.5 + 0.5 * Math.sin((t - 3.9) * 8) : 0;
+  $("m3").style.boxShadow = `inset 6px 0 0 #f43f5e, 0 0 0 ${3 * pulse}px rgba(244,63,94,${0.6 * pulse})`;
+  show($("nobody"), vis(t, 4.1, 5.9), 20);
+
+  // 3. il cliente aspetta: i giorni passano
+  layer("Ll", t, 6.0, 8.8);
+  const days = [["lunedì", "21:48"], ["martedì", "12:31"], ["mercoledì", "18:06"]];
+  const di = t < 6.95 ? 0 : t < 7.85 ? 1 : 2;
+  $("lday").textContent = days[di][0]; $("ltime").textContent = days[di][1];
+  const flick = Math.min(Math.abs(t - 6.95), Math.abs(t - 7.85));
+  $("ltime").style.opacity = flick < 0.12 ? 0.25 + flick * 6 : 1;
+  show($("wait"), vis(t, 6.3, 8.7), 20);
+
+  // 4. scrive al concorrente, che risponde subito
+  layer("Lw", t, 8.8, 11.8);
+  show($("b1"), clamp((t - 9.15) / 0.3), 20);
+  $("ty").style.opacity = t > 9.6 && t < 10.35 ? 1 : 0;
+  $("ty").querySelectorAll("i").forEach((d, i) => { d.style.transform = `translateY(${-6 * Math.max(0, Math.sin((t * 9) - i * 0.9))}px)`; });
+  $("ty").style.display = t < 10.35 ? "flex" : "none";
+  $("cst").textContent = t > 9.6 && t < 10.35 ? "sta scrivendo…" : "online";
+  show($("b2"), clamp((t - 10.35) / 0.3), 20);
+  show($("b3"), clamp((t - 11.05) / 0.3), 20);
+  show($("fast"), vis(t, 10.5, 11.7), 20);
+
+  // 5. tu rispondi giorni dopo
+  layer("Lr", t, 11.8, 14.6);
+  show($("e1"), clamp((t - 12.05) / 0.3), 20);
+  show($("e2"), clamp((t - 12.9) / 0.3), 20);
+
+  // tocchi
+  if (t < 3.0) tap(t, 2.1, "send");
+  else { $("finger").style.opacity = 0; $("tap").style.opacity = 0; }
+
+  // uscita del telefono, frase finale e chiusura
+  const ph = $("phone"), pv = 1 - clamp((t - 14.4) / 0.45);
+  ph.style.opacity = pv; ph.style.transform = `translateY(${(1 - pv) * 120}px) scale(${0.94 + 0.06 * pv})`;
+  show($("pl1"), vis(t, 14.7, 16.75, 0.35, 0.25), 40);
+  show($("pl2"), vis(t, 15.45, 16.75, 0.35, 0.25), 40);
+  show($("cta"), vis(t, 16.95, 99, 0.4, 0), 50);
+};
+
+window.setCover = function () {
+  window.setT(5.2);
+  CAPS.forEach(([id]) => { $(id).style.opacity = 0; });
+  ["nobody", "w2"].forEach(id => { $(id).style.opacity = 0; });
+  $("cover").style.display = "block";
+};
+window.setT(0);
+</script>
+</body></html>

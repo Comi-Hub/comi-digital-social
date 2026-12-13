@@ -22,6 +22,9 @@ def main(slug, slides_dir, captions_path, out_pdf):
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         pg.set_content(f'<html><head><meta charset="utf-8"><style>{CAPTION_CSS}</style></head><body>'
                        f'<div class="label">Testo del post</div><div class="cap">{html.escape(caption)}</div></body></html>')
+        # le caption lunghe si rimpiccioliscono finché stanno nella pagina
+        pg.evaluate("""() => { const c = document.querySelector('.cap'); let f = 31;
+            while (document.body.scrollHeight > 1350 && f > 18) { f -= 1; c.style.fontSize = f + 'px'; } }""")
         pg.screenshot(path=str(cap_png))
         b.close()
     slides = sorted(Path(slides_dir).glob(f"{slug}-[0-9][0-9].png"))

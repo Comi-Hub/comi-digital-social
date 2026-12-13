@@ -1116,4 +1116,420 @@ def v_cta_reel():
     return checklist([("ok", "Si apre subito, anche da telefono"), ("ok", "Lucchetto HTTPS"), ("ok", "Niente popup inutili"), ("ok", "Notizie e lavori aggiornati")])
 
 
+
+# ---------- impiantisti: le domande che ti fanno sempre ----------
+
+VCSS += """
+.wa-h { background: #0f766e; color: #fff; padding: 50px 16px 12px; font-size: 19px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.wa-h small { font-size: 12px; font-weight: 600; background: rgba(255,255,255,.2); padding: 4px 9px; border-radius: 999px; }
+.wa-row { display: flex; gap: 11px; padding: 11px 14px; border-bottom: 1px solid #f1f5f9; align-items: center; }
+.wa-row .av3 { width: 40px; height: 40px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 14px; }
+.wa-row .wc { flex: 1; min-width: 0; }
+.wa-row .wc b { display: block; font-size: 14px; color: #0f172a; }
+.wa-row .wc span { display: block; font-size: 13px; color: #374151; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.wa-row .wm2 { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 11px; color: #16a34a; font-weight: 600; }
+.wa-row .wm2 i { font-style: normal; background: #16a34a; color: #fff; border-radius: 999px; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 11px; padding: 0 6px; }
+.fq-sub { padding: 0 18px 8px; font-size: 13.5px; color: #4b5563; }
+.fct { display: flex; gap: 12px; align-items: center; margin: 0 14px 8px; padding: 10px 12px; border-radius: 14px; background: #f8fafc; border: 1px solid #eef2f6; }
+.fct .fi { width: 38px; height: 38px; border-radius: 10px; background: #e0f2fe; display: flex; align-items: center; justify-content: center; flex: none; }
+.fct b { display: block; font-size: 14.5px; color: #0f172a; } .fct small { display: block; font-size: 12px; color: #6b7280; margin-top: 1px; }
+.excard { margin: 6px 14px 0; border-radius: 14px; overflow: hidden; border: 1.5px solid #bae6fd; display: flex; align-items: center; gap: 10px; background: #f0f9ff; }
+.excard .ea { width: 82px; height: 66px; background: linear-gradient(#bae6fd, #e0f2fe); display: flex; align-items: center; justify-content: center; flex: none; }
+.excard div b { display: block; font-size: 12.5px; color: #0f172a; } .excard div span { font-size: 11.5px; color: #0369a1; font-weight: 700; }
+.bigbtn { margin: 10px 14px 0; text-align: center; padding: 13px 0; border-radius: 12px; background: #0369a1; color: #fff; font-weight: 700; font-size: 14px; }
+.tl { padding: 4px 18px 0 18px; display: flex; flex-direction: column; }
+.tst { display: flex; gap: 14px; position: relative; padding-bottom: 14px; }
+.tst:before { content: ''; position: absolute; left: 16px; top: 34px; bottom: 0; width: 2px; background: #e2e8f0; }
+.tst:last-child:before { display: none; }
+.tst .tn { width: 34px; height: 34px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; background: #f1f5f9; color: #64748b; border: 2px solid #e2e8f0; z-index: 1; }
+.tst.done .tn { background: #10b981; border-color: #10b981; color: #fff; }
+.tst.now .tn { background: #0369a1; border-color: #0369a1; color: #fff; box-shadow: 0 0 0 5px rgba(3,105,161,.18); }
+.tst b { display: block; font-size: 14.5px; color: #0f172a; margin-top: 2px; } .tst small { display: block; font-size: 12px; color: #6b7280; margin-top: 2px; }
+.tst.now b { color: #0369a1; }
+.tst .tag2 { display: inline-block; margin-top: 5px; font-size: 10.5px; font-weight: 700; color: #0369a1; background: #e0f2fe; padding: 3px 8px; border-radius: 999px; }
+.agrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 2px 14px; }
+.acard { border-radius: 14px; border: 1px solid #eef2f6; background: #f8fafc; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.acard .ai2 { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.acard b { font-size: 13.5px; line-height: 1.2; color: #0f172a; } .acard small { font-size: 11px; color: #6b7280; line-height: 1.3; }
+.nextc { margin: 10px 14px 0; border-radius: 14px; background: #ecfdf5; border: 1.5px solid #a7f3d0; padding: 10px 12px; font-size: 12.5px; color: #065f46; display: flex; gap: 10px; align-items: center; }
+.nextc b { display: block; font-size: 13.5px; }
+.prow { display: flex; gap: 18px; align-items: center; padding: 11px 4px; border-top: 1px solid #eef0f3; }
+.prow .pd { width: 46px; height: 56px; border-radius: 8px; background: #f1f5f9; border: 1.5px solid #e2e8f0; position: relative; flex: none; }
+.prow .pd:before { content: ''; position: absolute; left: 9px; right: 9px; top: 12px; height: 4px; background: #cbd5e1; border-radius: 2px; box-shadow: 0 9px 0 #cbd5e1, 0 18px 0 #cbd5e1, 0 27px 0 #e2e8f0; }
+.prow b { display: block; font-size: 23px; color: #0f172a; letter-spacing: -0.01em; } .prow small { display: block; font-size: 17px; color: #64748b; margin-top: 3px; }
+.prow .pok { margin-left: auto; font-size: 16px; font-weight: 700; color: #047857; background: #ecfdf5; border: 1.5px solid #a7f3d0; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+.pbox { margin-top: 10px; border-radius: 16px; background: #0369a1; color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 600; }
+.pbox span { background: #fff; color: #0369a1; padding: 10px 18px; border-radius: 10px; font-size: 18px; }
+.faq { margin: 0 14px; border-top: 1px solid #eef0f3; }
+.faq .q { display: flex; justify-content: space-between; align-items: center; padding: 12px 2px; border-bottom: 1px solid #eef0f3; font-size: 14px; font-weight: 600; color: #0f172a; }
+.faq .q i { font-style: normal; color: #0369a1; font-size: 18px; font-weight: 500; }
+.faq .a { padding: 2px 2px 12px; border-bottom: 1px solid #eef0f3; font-size: 12.5px; color: #4b5563; line-height: 1.45; }
+.faq .q.on { border-bottom: 0; color: #0369a1; }
+"""
+
+ICO = {
+    "bolt": '<svg width="20" height="20" viewBox="0 0 24 24" fill="#0369a1"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+    "home": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg>',
+    "batt": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2.4"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4"/><rect x="5.5" y="9.5" width="7" height="5" fill="#0369a1" stroke="none"/></svg>',
+    "doc": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="2.4" stroke-linejoin="round"><path d="M6 2h8l4 4v16H6z"/><path d="M9 12h6M9 16h6"/></svg>',
+    "cal": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    "alert": '<svg width="20" height="20" viewBox="0 0 24 24" fill="#dc2626"><path d="M12 2L1 21h22z"/><rect x="11" y="9" width="2" height="6" fill="#fff"/><rect x="11" y="17" width="2" height="2" fill="#fff"/></svg>',
+    "chart": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.4"><path d="M3 20h18"/><path d="M6 16l4-5 3 3 5-7"/></svg>',
+    "shield": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+}
+
+
+def v_cover_domande():
+    chats = [("MB", "#0ea5e9", "Marco B.", "Quanto costa un impianto da 6 kW?", "08:12", 2),
+             ("GR", "#f59e0b", "Giulia R.", "In quanto tempo lo installate?", "09:40", 1),
+             ("ST", "#8b5cf6", "Studio T.", "Fate anche la manutenzione?", "10:05", 3),
+             ("PV", "#ef4444", "Paolo V.", "Le pratiche le seguite voi?", "11:18", 1),
+             ("AC", "#10b981", "Anna C.", "Quanto costa una pompa di calore?", "12:30", 2),
+             ("LF", "#64748b", "Luca F.", "Il sopralluogo si paga?", "13:02", 1),
+             ("RS", "#ec4899", "Rita S.", "Quanto ci vuole per le pratiche?", "ieri", 1),
+             ("DM", "#0891b2", "Davide M.", "Ma quanto costa più o meno?", "ieri", 2)]
+    rows = "".join(f'<div class="wa-row"><span class="av3" style="background:{c}">{i}</span><div class="wc"><b>{n}</b><span>{m}</span></div>'
+                   f'<div class="wm2">{t}<i>{u}</i></div></div>' for i, c, n, m, t, u in chats)
+    inner = f'<div class="wa-h">Messaggi<small>13 non letti</small></div>{rows}'
+    return (f'<div style="position:relative">{phone(inner, 340, 640)}'
+            + chip("Sempre le stesse domande", "bad", "left:-360px; top:150px", True)
+            + chip("Mentre sei sul tetto", "bad", "right:-300px; top:420px", True) + '</div>')
+
+
+def v_prezzo():
+    facts = [("bolt", "Potenza", "quanti kW ti servono davvero"), ("home", "Tetto", "tegole, lamiera o tetto piano"),
+             ("batt", "Accumulo", "con o senza batteria"), ("doc", "Pratiche", "connessione e detrazioni")]
+    rows = "".join(f'<div class="fct"><span class="fi">{ICO[k]}</span><div><b>{a}</b><small>{b}</small></div></div>' for k, a, b in facts)
+    inner = (imp_header() + '<div class="mtitle" style="font-size:19px;line-height:1.15">Quanto costa un impianto fotovoltaico?</div>'
+             '<div class="fq-sub">Dipende da quattro cose:</div>' + rows
+             + f'<div class="excard"><span class="ea">{panels_svg(70, 52)}</span><div><b>Un lavoro simile al tuo</b><span>Villetta a Legnano, 6 kW →</span></div></div>'
+             '<div class="bigbtn">Chiedi la tua stima</div>')
+    return (f'<div style="position:relative">{phone(inner, 320, 600)}'
+            + chip("Arriva già informato", "good", "right:-320px; top:200px", True) + '</div>')
+
+
+def v_tempi():
+    steps = [("done", "Sopralluogo", "Vediamo tetto, quadro e consumi", ""), ("done", "Preventivo scritto", "Voce per voce, da firmare online", ""),
+             ("now", "Pratiche", "Ce ne occupiamo noi", "In corso"), ("", "Installazione", "Squadra nostra, cantiere pulito", ""),
+             ("", "Collaudo e attivazione", "Ti spieghiamo come leggere l'app", "")]
+    html = "".join(f'<div class="tst {k}"><span class="tn">{"✓" if k == "done" else i + 1}</span><div><b>{a}</b><small>{b}</small>'
+                   + (f'<span class="tag2">{t}</span>' if t else "") + '</div></div>' for i, (k, a, b, t) in enumerate(steps))
+    inner = imp_header() + '<div class="mtitle" style="font-size:20px">Come lavoriamo</div><div class="fq-sub">Dal primo sopralluogo all\'impianto acceso</div>' + f'<div class="tl">{html}</div>'
+    return (f'<div style="position:relative">{phone(inner, 320, 600)}'
+            + chip("Sa cosa aspettarsi", "good", "left:-320px; top:250px", True) + '</div>')
+
+
+def v_assistenza():
+    cards = [("cal", "#ccfbf1", "Manutenzione programmata", "Ti ricordiamo noi il controllo"), ("alert", "#fee2e2", "Pronto intervento", "Guasti e blocchi impianto"),
+             ("chart", "#ede9fe", "Controllo da remoto", "Vediamo la produzione dall'app"), ("shield", "#fef3c7", "Garanzia e ricambi", "Pensiamo noi al produttore")]
+    grid = "".join(f'<div class="acard"><span class="ai2" style="background:{bg}">{ICO[k]}</span><b>{a}</b><small>{b}</small></div>' for k, bg, a, b in cards)
+    inner = (imp_header() + '<div class="mtitle" style="font-size:20px">Assistenza</div><div class="fq-sub">Dopo l\'installazione non sparisci</div>'
+             f'<div class="agrid">{grid}</div>'
+             '<div class="nextc">' + ICO["cal"] + '<div><b>Prossimo controllo: marzo</b>Ti scriviamo noi qualche giorno prima</div></div>'
+             '<div class="bigbtn" style="background:#0f766e">Prenota un controllo</div>')
+    return (f'<div style="position:relative">{phone(inner, 320, 600)}'
+            + chip("Un cliente per anni", "good", "right:-300px; top:230px", True) + '</div>')
+
+
+def v_pratiche():
+    rows = [("Dichiarazione di conformità", "Rilasciata a fine lavori"), ("Pratica di connessione alla rete", "Con il distributore di energia"),
+            ("Detrazioni fiscali", "Documenti pronti per il CAF o il commercialista"), ("Comunicazioni al Comune", "Quando servono, le prepariamo noi")]
+    body = "".join(f'<div class="prow"><span class="pd"></span><div><b>{a}</b><small>{b}</small></div><span class="pok">✓ Ci pensiamo noi</span></div>' for a, b in rows)
+    nav = ('<div class="wnav"><b><i style="background:linear-gradient(135deg,#0369a1,#0ea5e9)"></i>La tua azienda impianti</b>'
+           '<div class="links"><span>Servizi</span><span>Lavori</span><span style="color:#0369a1;font-weight:700">Pratiche</span><span>Contatti</span></div></div>')
+    inner = (nav + '<div class="wbody" style="padding-top:16px"><div class="wh" style="margin-top:0">Le pratiche le seguiamo noi</div>' + body
+             + '<div class="pbox">Tu firmi, al resto pensiamo noi.<span>Chiedi un preventivo</span></div></div>')
+    return (f'<div style="position:relative">{win("latuaaziendaimpianti.it/pratiche", inner)}'
+            + chip("Una preoccupazione in meno", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_cta_faq():
+    qs = ["Quanto ci vuole?", "Fate la manutenzione?", "Pensate voi alle pratiche?", "Il sopralluogo si paga?", "In che zone lavorate?"]
+    faq = ('<div class="faq"><div class="q on">Quanto costa un impianto?<i>−</i></div>'
+           '<div class="a">Dipende da potenza, tetto e accumulo. Qui sotto trovi tre lavori simili con quello che abbiamo installato.</div>'
+           + "".join(f'<div class="q">{q}<i>+</i></div>' for q in qs) + '</div>')
+    inner = imp_header() + '<div class="mtitle" style="font-size:20px">Domande frequenti</div>' + faq + '<div class="bigbtn">Non trovi la risposta? Scrivici</div>'
+    return f'<div style="position:relative">{phone(inner, 320, 620)}</div>'
+
+
+# ---------- AI: miti da sfatare ----------
+
+VCSS += """
+.gc-h { padding: 48px 14px 10px; background: #f8fafc; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #e5e7eb; }
+.gc-h .gi { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #64748b, #94a3b8); flex: none; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px; }
+.gc-h b { font-size: 15px; display: block; } .gc-h small { font-size: 11.5px; color: #6b7280; }
+.gc { padding: 12px 12px; background: #ece5dd; height: 100%; display: flex; flex-direction: column; gap: 9px; }
+.gb { max-width: 86%; background: #fff; border-radius: 4px 14px 14px 14px; padding: 8px 11px 7px; font-size: 13.5px; line-height: 1.32; box-shadow: 0 1px 1px rgba(0,0,0,.08); position: relative; color: #111827; }
+.gb .nm { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 2px; }
+.gb .tt { display: block; text-align: right; font-size: 10px; color: #9ca3af; margin-top: 2px; }
+.gb.me { align-self: flex-end; background: #dcf8c6; border-radius: 14px 4px 14px 14px; }
+.gb .myth { position: absolute; right: -12px; top: -9px; background: #e11d48; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 3px 7px; border-radius: 6px; transform: rotate(6deg); }
+.gpt { padding: 14px; background: #f7f7f8; height: 100%; display: flex; flex-direction: column; gap: 12px; }
+.gpt .u { align-self: flex-end; background: #e5e7eb; border-radius: 16px; padding: 10px 13px; font-size: 13.5px; max-width: 80%; }
+.gpt .r { display: flex; gap: 10px; } .gpt .r .ra { width: 28px; height: 28px; border-radius: 50%; background: #9ca3af; flex: none; }
+.gpt .r .rl { flex: 1; display: flex; flex-direction: column; gap: 7px; padding-top: 4px; } .gpt .r .rl i { display: block; height: 8px; border-radius: 4px; background: #d1d5db; }
+.gpt .inp2 { margin-top: auto; border: 1.5px solid #d1d5db; border-radius: 14px; padding: 12px; font-size: 13px; color: #9ca3af; background: #fff; }
+.notif { margin: 14px 16px 0; border-radius: 14px; background: #0f172a; color: #e2e8f0; padding: 11px 13px; font-size: 12.5px; display: flex; gap: 10px; align-items: flex-start; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+.notif .ni2 { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #1BC0C9, #0A6CF0); flex: none; }
+.notif b { display: block; color: #fff; font-size: 13px; }
+.hub { position: relative; width: 900px; height: 590px; }
+.hub svg.lk { position: absolute; inset: 0; }
+.hub .core { position: absolute; left: 50%; top: 50%; width: 190px; height: 190px; margin: -95px 0 0 -95px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(95,217,140,.35), rgba(10,108,240,.25)), #081430; border: 2px solid rgba(0,229,255,.6); box-shadow: 0 0 90px rgba(0,229,255,.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; z-index: 2; }
+.hub .core img { height: 54px; } .hub .core span { font-family: 'Martian Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #7DEBFF; }
+.app { position: absolute; width: 280px; background: #fff; border-radius: 18px; overflow: hidden; color: #111827; box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1.5px rgba(232,240,255,.14); font-size: 13px; z-index: 2; }
+.app .ah { padding: 10px 14px; font-weight: 700; font-size: 14px; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+.app .ah span { font-weight: 500; font-size: 11.5px; opacity: .8; }
+.app .ar { display: flex; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid #f1f5f9; } .app .ar span { color: #6b7280; }
+.app .ar.new { background: #ecfdf5; font-weight: 700; box-shadow: inset 3px 0 0 #10b981; }
+.app .fl { display: flex; gap: 10px; align-items: center; padding: 8px 14px; border-bottom: 1px solid #f1f5f9; }
+.app .fl i { width: 22px; height: 26px; border-radius: 4px; background: #dc2626; display: block; flex: none; }
+.tasks { width: 860px; background: #fff; border-radius: 26px; overflow: hidden; color: #111827; box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1.5px rgba(232,240,255,.14); position: relative; }
+.tasks .th { padding: 24px 30px; background: #f8fafc; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
+.tasks .th small { display: block; font-family: 'Martian Mono', monospace; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #64748b; margin-bottom: 6px; }
+.tasks .th b { font-size: 28px; letter-spacing: -0.02em; }
+.tasks .ppl { display: flex; } .tasks .ppl i { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #f8fafc; margin-left: -10px; display: block; }
+.trow { display: grid; grid-template-columns: 1fr 170px 210px; gap: 14px; align-items: center; padding: 18px 30px; border-bottom: 1px solid #f1f5f9; font-size: 21px; }
+.trow:last-child { border-bottom: 0; }
+.trow .fr { color: #64748b; font-size: 18px; }
+.trow .tg { justify-self: start; font-size: 16px; font-weight: 700; padding: 8px 13px; border-radius: 999px; white-space: nowrap; }
+.trow .tg.a { background: #ecfdf5; color: #047857; border: 1.5px solid #a7f3d0; } .trow .tg.h { background: #f1f5f9; color: #475569; border: 1.5px solid #e2e8f0; }
+.tapr { position: absolute; width: 74px; height: 74px; border-radius: 50%; border: 4px solid rgba(0,229,255,.95); box-shadow: 0 0 0 14px rgba(0,229,255,.18); z-index: 8; }
+"""
+
+
+def v_cover_miti():
+    msgs = [("Sara", "#0f766e", "Ho visto un post sull'AI che legge i DDT da sola", "09:02", ""),
+            ("Marco", "#b45309", "Ma è solo una chat, a noi non serve", "09:03", "MITO"),
+            ("Paolo", "#7c3aed", "E poi dovremmo cambiare tutto il gestionale", "09:03", "MITO"),
+            ("Marco", "#b45309", "Roba da multinazionali", "09:04", "MITO"),
+            ("Sara", "#0f766e", "E se sbaglia un codice? Chi se ne accorge?", "09:05", "MITO")]
+    bubbles = "".join(f'<div class="gb"><span class="nm" style="color:{c}">{n}</span>{t}<span class="tt">{h}</span>'
+                      + (f'<span class="myth">{m}</span>' if m else "") + '</div>' for n, c, t, h, m in msgs)
+    bubbles += '<div class="gb me">Ne parliamo lunedì in riunione<span class="tt">09:06 ✓✓</span></div>'
+    inner = f'<div class="gc-h"><span class="gi">UF</span><div><b>Ufficio</b><small>Sara, Marco, Paolo, tu</small></div></div><div class="gc">{bubbles}</div>'
+    return (f'<div style="position:relative">{phone(inner, 340, 620)}'
+            + chip("4 miti da sfatare", "info", "left:-320px; top:250px", True).replace("●", "!") + '</div>')
+
+
+def v_mito_chat():
+    prima = ('<div class="pcard dim"><div class="wd-bar" style="background:#6b7280">Assistente AI · chat</div><div class="gpt">'
+             '<div class="u">Scrivimi una mail di auguri per i clienti</div>'
+             '<div class="r"><span class="ra"></span><div class="rl"><i style="width:92%"></i><i style="width:80%"></i><i style="width:88%"></i><i style="width:56%"></i></div></div>'
+             '<div class="u">E adesso inserisci gli ordini nel gestionale</div>'
+             '<div class="r"><span class="ra"></span><div class="rl"><i style="width:70%"></i><i style="width:40%"></i></div></div>'
+             '<div class="inp2">Scrivi un messaggio…</div></div></div>')
+    dopo = ('<div class="pcard"><div class="mini"><div class="t">Mail da Cliente Srl <span>● 08:41</span></div>'
+            '<div class="kv"><span>Oggetto</span>Ordine n. 412</div><div class="kv"><span>Allegato</span>ordine_412.pdf</div></div>'
+            '<div class="ainode"><b>AI</b></div>'
+            '<div class="gest"><div class="gt">Gestionale · Ordini <span>dicembre</span></div>'
+            '<div class="gr h"><span>N.</span><span>Cliente</span><span>Articolo</span><span>Q.tà</span></div>'
+            '<div class="gr"><span>411</span><span>Beta Srl</span><span>ART-4480</span><span>250</span></div>'
+            '<div class="gr new"><span>412</span><span>Cliente Srl</span><span>ART-4471</span><span>600</span></div></div>'
+            '<div class="notif"><span class="ni2"></span><div><b>Ordine 412 inserito</b>Consegna richiesta: 18/12. Da confermare.</div></div></div>')
+    return ('<div class="pair">'
+            f'<div class="col">{chip("Mito: solo una chat", "bad")}{prima}</div>'
+            f'<div class="col">{chip("Realtà: lavora per te", "good")}{dopo}</div></div>')
+
+
+def v_mito_gestionale():
+    logo = f'<img src="data:image/png;base64,{_logo_b64()}">'
+    lines_svg = ('<svg class="lk" viewBox="0 0 900 590"><defs><linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FD98C"/><stop offset="1" stop-color="#0A6CF0"/></linearGradient></defs>'
+                 + "".join(f'<path d="M450 295 L{x} {y}" stroke="url(#hl)" stroke-width="4" stroke-dasharray="10 9" fill="none"/>' for x, y in [(160, 110), (740, 110), (160, 480), (740, 480)])
+                 + '</svg>')
+    gest = ('<div class="app" style="left:0; top:0"><div class="ah" style="background:#0f172a">Il tuo gestionale<span>quello di sempre</span></div>'
+            '<div class="ar"><span>Ordine 411</span>Beta Srl</div><div class="ar new"><span>Ordine 412</span>Cliente Srl</div><div class="ar"><span>Ordine 413</span>Gamma Spa</div></div>')
+    xl = ('<div class="app" style="right:0; top:0"><div class="ah" style="background:#217346">Foglio Excel<span>listino_2026.xlsx</span></div>'
+          '<div class="ar"><span>ART-4471</span>€ 4,20</div><div class="ar"><span>ART-4480</span>€ 7,85</div><div class="ar new"><span>ART-4502</span>aggiornato</div></div>')
+    mail = ('<div class="app" style="left:0; bottom:0"><div class="ah" style="background:#2563eb">Posta<span>ufficio@</span></div>'
+            '<div class="ar"><span>Cliente Srl</span>Ordine n. 412</div><div class="ar"><span>Fornitore Spa</span>Fattura 1184</div><div class="ar"><span>Beta Srl</span>Conferma</div></div>')
+    folder = ('<div class="app" style="right:0; bottom:0"><div class="ah" style="background:#b45309">Cartella condivisa<span>Documenti</span></div>'
+              '<div class="fl"><i></i>DDT_2417.pdf</div><div class="fl"><i></i>fattura_1184.pdf</div><div class="fl"><i></i>ordine_412.pdf</div></div>')
+    return (f'<div style="position:relative"><div class="hub">{lines_svg}{gest}{xl}{mail}{folder}'
+            f'<div class="core">{logo}<span>Su misura</span></div></div>'
+            + chip("Niente da reimparare", "good", "left:50%; transform:translateX(-50%); top:392px", True) + '</div>')
+
+
+def v_mito_grandi():
+    rows = [("Ricopiare i DDT nel gestionale", "ogni giorno", "a"), ("Rispondere alle solite mail", "ogni giorno", "a"),
+            ("Preparare il report vendite", "ogni lunedì", "a"), ("Sollecitare i pagamenti", "ogni mese", "a"),
+            ("Chiamare i clienti importanti", "quando serve", "h")]
+    body = "".join(f'<div class="trow"><span>{a}</span><span class="fr">{b}</span><span class="tg {k}">{"Automatizzabile" if k == "a" else "Resta a te"}</span></div>' for a, b, k in rows)
+    ppl = '<div class="ppl"><i style="background:#0ea5e9"></i><i style="background:#f59e0b"></i><i style="background:#10b981"></i></div>'
+    return (f'<div style="position:relative"><div class="tasks"><div class="th"><div><small>Ufficio di 3 persone</small><b>Lavori che tornano ogni settimana</b></div></div>{body}</div>'
+            + chip("Si parte da uno", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_mito_errori():
+    bot = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><rect x="4" y="7" width="16" height="12" rx="4"/><circle cx="9" cy="13" r="1.8" fill="#0A6CF0"/><circle cx="15" cy="13" r="1.8" fill="#0A6CF0"/><rect x="11" y="3" width="2" height="4"/></svg>'
+    chat = (f'<div class="chat-h"><span class="bot">{bot}</span><div><b>Assistente ufficio</b><small>● attivo</small></div></div><div class="chat">'
+            '<div class="bub"><div class="bt">Ho letto la fattura n. 1184</div>'
+            '<div class="kv2"><span>Fornitore:</span> Fornitore Spa</div><div class="kv2"><span>Importo:</span> € 1.240,00</div>'
+            '<div class="kv2"><span>Scadenza:</span> 31/12/2026</div><div class="kv2"><span>Conto:</span> Materie prime</div>'
+            '<div class="asg">La registro nel gestionale?</div><div class="acts"><span style="position:relative">Conferma<i class="tapr" style="left:50%; top:50%; margin:-37px 0 0 -37px"></i></span><span class="alt">Modifica</span></div>'
+            '<span class="tm2">10:14</span></div>'
+            '<div class="bub small" style="align-self:flex-end;background:#dcf8c6">Conferma<span class="tm2">10:15</span></div>'
+            '<div class="bub small">Fatto: registrata e archiviata in Documenti › Fatture.<span class="tm2">10:15</span></div></div>')
+    return (f'<div style="position:relative">{phone(chat, 330, 600)}'
+            + chip("Decidi sempre tu", "good", "left:-300px; top:200px", True)
+            + chip("Prepara il lavoro", "info", "right:-290px; top:400px", True).replace("●", "→") + '</div>')
+
+
+# ---------- meccanica: area clienti ----------
+
+VCSS += """
+.mailc { display: grid; grid-template-columns: 190px 1fr; min-height: 470px; }
+.mailc .side { background: #f8fafc; border-right: 1px solid #eef0f3; padding: 18px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; color: #475569; }
+.mailc .side span { padding: 9px 12px; border-radius: 10px; display: flex; justify-content: space-between; }
+.mailc .side span.on { background: #e0ecff; color: #1d4ed8; font-weight: 700; }
+.mailc .side span b { font-size: 13px; background: #e11d48; color: #fff; padding: 1px 8px; border-radius: 999px; }
+.ml { display: grid; grid-template-columns: 210px 1fr 70px; gap: 14px; align-items: center; padding: 15px 22px; border-bottom: 1px solid #f1f5f9; font-size: 17px; }
+.ml b { font-weight: 700; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ml span { color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ml span em2 { font-style: normal; font-weight: 700; color: #0f172a; }
+.ml small { font-size: 14px; color: #94a3b8; text-align: right; }
+.ml.u { background: #fff7f8; box-shadow: inset 3px 0 0 #f43f5e; } .ml.u small { color: #e11d48; font-weight: 700; }
+.pnav { display: flex; justify-content: space-between; align-items: center; padding: 16px 28px; border-bottom: 1px solid #eef0f3; }
+.pnav b { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: #0f172a; display: flex; align-items: center; gap: 10px; }
+.pnav b i { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #0f3d6e, #3b82c4); display: block; }
+.pnav b small { font-size: 13px; font-weight: 700; color: #0f6cbd; background: #e8f0fa; padding: 4px 10px; border-radius: 999px; }
+.pnav .usr { display: flex; align-items: center; gap: 10px; font-size: 16px; color: #334155; font-weight: 600; }
+.pnav .usr i { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ef4444); display: block; }
+.ptabs { display: flex; gap: 8px; padding: 14px 28px 0; border-bottom: 1px solid #eef0f3; }
+.ptabs span { padding: 10px 16px; font-size: 16px; color: #64748b; font-weight: 600; border-bottom: 3px solid transparent; }
+.ptabs span.on { color: #0f3d6e; border-bottom-color: #0f3d6e; }
+.otab { display: grid; grid-template-columns: 80px 1.3fr 90px 1.6fr 90px; gap: 14px; align-items: center; padding: 15px 28px; border-bottom: 1px solid #f1f5f9; font-size: 17px; }
+.otab.h { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .12em; font-family: 'Martian Mono', monospace; padding: 12px 28px; }
+.otab b { font-weight: 700; color: #0f172a; } .otab .qty { color: #475569; font-family: 'Martian Mono', monospace; font-size: 14px; }
+.stt { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; font-weight: 700; }
+.stt .pb { height: 8px; border-radius: 6px; background: #eef2f6; overflow: hidden; } .stt .pb i { display: block; height: 100%; border-radius: 6px; }
+.stt.w { color: #0369a1; } .stt.w .pb i { background: #0ea5e9; }
+.stt.q { color: #7c3aed; } .stt.q .pb i { background: #8b5cf6; }
+.stt.s { color: #047857; } .stt.s .pb i { background: #10b981; }
+.stt.m { color: #b45309; } .stt.m .pb i { background: #f59e0b; }
+.otab .dt { font-size: 15px; color: #334155; text-align: right; }
+.dsearch { margin: 16px 28px 6px; display: flex; align-items: center; gap: 12px; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 11px 16px; font-size: 16px; color: #94a3b8; }
+.dflt { display: flex; gap: 8px; padding: 6px 28px 10px; }
+.dflt span { font-size: 14px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid #e2e8f0; color: #475569; font-weight: 600; }
+.dflt span.on { background: #0f3d6e; color: #fff; border-color: #0f3d6e; }
+.drow { display: flex; align-items: center; gap: 16px; padding: 13px 28px; border-top: 1px solid #f1f5f9; font-size: 17px; }
+.drow .ft { width: 38px; height: 46px; border-radius: 6px; color: #fff; font-size: 10.5px; font-weight: 700; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; flex: none; }
+.drow b { display: block; font-weight: 700; color: #0f172a; } .drow small { display: block; font-size: 14px; color: #64748b; margin-top: 2px; }
+.drow .dl2 { margin-left: auto; font-size: 15px; font-weight: 700; color: #0f6cbd; border: 1.5px solid #bfdbfe; background: #eff6ff; padding: 8px 14px; border-radius: 10px; white-space: nowrap; }
+.rvw { display: grid; grid-template-columns: 410px 1fr; gap: 22px; padding: 22px 28px 26px; }
+.dwg { border: 1.5px solid #cbd5e1; border-radius: 12px; background: #f8fbff; position: relative; overflow: hidden; }
+.dwg .stamp2 { position: absolute; right: 10px; top: 10px; background: #059669; color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; padding: 5px 10px; border-radius: 6px; }
+.rv { display: flex; gap: 14px; align-items: center; padding: 13px 14px; border-radius: 12px; border: 1.5px solid #e2e8f0; margin-bottom: 10px; }
+.rv .rl2 { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; flex: none; background: #f1f5f9; color: #94a3b8; }
+.rv b { display: block; font-size: 18px; color: #0f172a; } .rv small { display: block; font-size: 14px; color: #64748b; margin-top: 2px; }
+.rv.cur { border-color: #10b981; background: #ecfdf5; } .rv.cur .rl2 { background: #10b981; color: #fff; }
+.rv.old b { text-decoration: line-through; color: #94a3b8; }
+.rv .pill { margin-left: auto; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.rv.cur .pill { background: #059669; color: #fff; } .rv.old .pill { background: #f1f5f9; color: #64748b; }
+.upl { border: 2px dashed #93c5fd; border-radius: 12px; padding: 13px; text-align: center; font-size: 15px; font-weight: 700; color: #0f6cbd; background: #f5f9ff; }
+.rord { display: grid; grid-template-columns: 1.4fr 110px 120px 150px; gap: 14px; align-items: center; padding: 12px 28px; border-bottom: 1px solid #f1f5f9; font-size: 17px; }
+.rord.h { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .12em; font-family: 'Martian Mono', monospace; padding: 12px 28px; }
+.rord b { color: #0f172a; } .rord small { display: block; font-size: 14px; color: #64748b; margin-top: 2px; } .rord .qty { font-family: 'Martian Mono', monospace; font-size: 14px; color: #475569; }
+.rord .rb { text-align: center; font-size: 15px; font-weight: 700; color: #fff; background: #0f3d6e; padding: 10px 0; border-radius: 10px; }
+.rord.sel { background: #f5f9ff; }
+.rpop { position: absolute; right: 28px; top: 104px; width: 380px; background: #fff; border-radius: 18px; padding: 16px 20px; box-shadow: 0 24px 60px rgba(15,23,42,.35), 0 0 0 1.5px #e2e8f0; display: flex; flex-direction: column; gap: 10px; z-index: 5; color: #0f172a; }
+.rpop .pt3 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; } .rpop .ps { font-size: 14px; color: #64748b; margin-top: -6px; }
+.rpop .f2 { display: flex; flex-direction: column; gap: 5px; } .rpop .f2 small { font-size: 13px; font-weight: 700; color: #334155; }
+.rpop .f2 div { border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+.rpop .f2 div.pre { border-color: #93c5fd; background: #f5f9ff; }
+.rpop .go2 { text-align: center; padding: 13px; border-radius: 12px; background: #059669; color: #fff; font-weight: 700; font-size: 16px; }
+"""
+
+
+def portal(path, tab, inner):
+    tabs = "".join(f'<span class="{"on" if t == tab else ""}">{t}</span>' for t in ("Ordini", "Documenti", "Disegni", "Riordina"))
+    nav = ('<div class="pnav"><b><i></i>La tua officina <small>Area clienti</small></b><div class="usr"><i></i>Cliente Srl</div></div>'
+           f'<div class="ptabs">{tabs}</div>')
+    return win(f"clienti.latuaofficina.it/{path}", nav + inner)
+
+
+def v_cover_ordine():
+    mails = [("Cliente Srl", "<em2>Sollecito ordine 4471</em2>: quando spedite?", "08:14", "u"),
+             ("Meccanica Beta", "Mi rimandate il certificato 3.1 del lotto 22?", "08:52", ""),
+             ("Cliente Srl", "<em2>Re: Sollecito ordine 4471</em2>", "09:30", "u"),
+             ("Oleodinamica Gamma", "Il disegno rev. C l'avete ricevuto?", "10:05", ""),
+             ("Ufficio acquisti Delta", "Ci mandate di nuovo il DDT di marzo?", "10:47", ""),
+             ("Cliente Srl", "<em2>Vi ho chiamato, richiamatemi</em2>", "11:20", "u"),
+             ("Meccanica Beta", "A che punto è l'ordine 4480?", "11:58", "")]
+    rows = "".join(f'<div class="ml {k}"><b>{a}</b><span>{b}</span><small>{t}</small></div>' for a, b, t, k in mails)
+    side = '<div class="side"><span class="on">In arrivo <b>23</b></span><span>Inviati</span><span>Offerte</span><span>Ordini</span><span>Archivio</span></div>'
+    inner = f'<div class="mailc">{side}<div>{rows}</div></div>'
+    return (f'<div style="position:relative">{win("posta · ufficio commerciale", inner)}'
+            + chip("Ogni giorno, le stesse richieste", "bad", "right:24px; bottom:-30px", True)
+            + chip("3 chiamate perse", "bad", "right:24px; top:-30px", True) + '</div>')
+
+
+def v_commesse():
+    rows = [("4471", "Flangia Ø 120", "2.000", "w", "In lavorazione", 62, "18/12"),
+            ("4480", "Albero scanalato", "500", "q", "Controllo qualità", 90, "15/12"),
+            ("4466", "Boccola temprata", "1.200", "s", "Spedito · DDT 2417", 100, "11/12"),
+            ("4490", "Perno filettato", "3.000", "m", "In attesa del materiale", 12, "08/01")]
+    body = "".join(f'<div class="otab"><b>{n}</b><span>{p}</span><span class="qty">{q} pz</span>'
+                   f'<div class="stt {k}">{s}<div class="pb"><i style="width:{w}%"></i></div></div><span class="dt">{d}</span></div>' for n, p, q, k, s, w, d in rows)
+    inner = '<div class="otab h"><span>Ordine</span><span>Particolare</span><span>Q.tà</span><span>Stato</span><span style="text-align:right">Consegna</span></div>' + body
+    return (f'<div style="position:relative">{portal("ordini", "Ordini", inner)}'
+            + chip("Lo vede da solo, quando vuole", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_documenti_cliente():
+    docs = [("#0f3d6e", "DDT", "DDT n. 2417", "Ordine 4466 · 11/12/2026"), ("#059669", "3.1", "Certificato 3.1 · C45 lotto 22", "Ordine 4466 · 10/12/2026"),
+            ("#7c3aed", "PDF", "Rapporto di collaudo", "Ordine 4466 · 10/12/2026"), ("#0f3d6e", "DDT", "DDT n. 2398", "Ordine 4452 · 01/12/2026"),
+            ]
+    rows = "".join(f'<div class="drow"><span class="ft" style="background:{c}">{t}</span><div><b>{a}</b><small>{b}</small></div><span class="dl2">↓ Scarica</span></div>' for c, t, a, b in docs)
+    inner = ('<div class="dsearch"><span class="mag" style="width:20px;height:20px;border-width:3px"></span>Cerca per ordine, lotto o codice</div>'
+             '<div class="dflt"><span class="on">Tutti</span><span>DDT</span><span>Certificati 3.1</span><span>Collaudi</span><span>Fatture</span></div>' + rows)
+    return (f'<div style="position:relative">{portal("documenti", "Documenti", inner)}'
+            + chip("Senza chiedere a nessuno", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def svg_drawing():
+    return """<svg width="410" height="300" viewBox="0 0 410 300"><g stroke="#1e3a8a" fill="none">
+<rect x="8" y="8" width="394" height="284" stroke-width="1.5"/><rect x="230" y="236" width="172" height="56" stroke-width="1.2"/>
+<path d="M230 254h172M230 272h172M318 254v38" stroke-width="1"/>
+<circle cx="130" cy="140" r="86" stroke-width="2.4"/><circle cx="130" cy="140" r="34" stroke-width="2.4"/>
+<circle cx="130" cy="140" r="62" stroke-width="1" stroke-dasharray="8 4 2 4"/>
+<g stroke-width="2"><circle cx="192" cy="140" r="7"/><circle cx="68" cy="140" r="7"/><circle cx="161" cy="86.3" r="7"/><circle cx="99" cy="86.3" r="7"/><circle cx="161" cy="193.7" r="7"/><circle cx="99" cy="193.7" r="7"/></g>
+<path d="M30 140h200M130 40v200" stroke-width="0.8" stroke-dasharray="10 4 2 4"/>
+<path d="M44 248h172M44 242v12M216 242v12" stroke-width="1.2"/>
+<rect x="282" y="58" width="40" height="164" stroke-width="2.4"/><path d="M282 106h40M282 174h40" stroke-width="1.2"/>
+<path d="M262 58v164M256 58h12M256 222h12" stroke-width="1.2"/></g>
+<g font-family="Martian Mono, monospace" font-size="11" fill="#1e3a8a"><text x="104" y="243">Ø 120 h7</text><text x="236" y="146" transform="rotate(-90 236 146)">22 ±0,02</text>
+<text x="236" y="249">FLANGIA Ø 120 · 2.000 pz</text><text x="236" y="267">C45</text><text x="324" y="267">REV. C</text><text x="236" y="286">Cliente Srl</text><text x="324" y="286">02/12/26</text></g></svg>"""
+
+
+def v_revisioni():
+    revs = [("cur", "C", "Rev. C · flangia_rev_C.pdf", "Approvata il 02/12 · in produzione", "In produzione"),
+            ("old", "B", "Rev. B · flangia_rev_B.pdf", "14/11 · sostituita dalla rev. C", "Superata"),
+            ("old", "A", "Rev. A · flangia_rev_A.pdf", "03/10 · prima emissione", "Superata")]
+    lst = "".join(f'<div class="rv {k}"><span class="rl2">{l}</span><div><b>{a}</b><small>{b}</small></div><span class="pill">{p}</span></div>' for k, l, a, b, p in revs)
+    inner = (f'<div class="rvw"><div class="dwg">{svg_drawing()}<span class="stamp2">REV. C</span></div>'
+             f'<div>{lst}<div class="upl">↑ Carica una nuova revisione</div></div></div>')
+    return (f'<div style="position:relative">{portal("disegni/flangia-120", "Disegni", inner)}'
+            + chip("Si lavora sempre sull'ultima", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_riordino():
+    rows = [("Boccola temprata", "Ultimo ordine: 4466 · novembre", "1.200", "sel"), ("Albero scanalato", "Ultimo ordine: 4480 · ottobre", "500", ""),
+            ("Perno filettato", "Ultimo ordine: 4431 · settembre", "3.000", ""), ("Flangia Ø 120", "Ultimo ordine: 4471 · dicembre", "2.000", "")]
+    body = "".join(f'<div class="rord {k}"><div><b>{a}</b><small>{b}</small></div><span class="qty">{q} pz</span><span class="qty">rev. attuale</span><span class="rb">Riordina</span></div>'
+                   for a, b, q, k in rows)
+    pop = ('<div class="rpop"><div class="pt3">Riordina: boccola temprata</div><div class="ps">Stesso disegno, stesso materiale dell\'ordine 4466</div>'
+           '<div class="f2"><small>Quantità</small><div class="pre">1.200 pz</div></div>'
+           '<div class="f2"><small>Consegna desiderata</small><div class="pre">Fine febbraio</div></div>'
+           '<div class="go2">Invia la richiesta</div></div>')
+    inner = ('<div style="position:relative; min-height:400px"><div class="rord h"><span>Particolare</span><span>Ultima q.tà</span><span>Disegno</span><span></span></div>'
+             + body + pop + '</div>')
+    return (f'<div style="position:relative">{portal("riordina", "Riordina", inner)}'
+            + chip("Tutto già compilato", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_cta_portale():
+    return checklist([("ok", "Lo stato di ogni ordine"), ("ok", "DDT e certificati da scaricare"),
+                      ("ok", "Disegni con tutte le revisioni"), ("ok", "Riordini in un clic")])
+
+
+
 VISUALS = {name[2:]: fn for name, fn in globals().items() if name.startswith("v_") and callable(fn)}

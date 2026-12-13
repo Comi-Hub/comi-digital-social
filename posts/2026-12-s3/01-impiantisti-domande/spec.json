@@ -1,0 +1,50 @@
+{
+  "slug": "01-impiantisti-domande",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Impiantisti",
+      "title": "Ti fanno sempre <em>le stesse domande?</em>",
+      "visual": "cover_domande"
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "title": "«Quanto mi costa?»",
+      "body": "Spiega sul sito da cosa dipende il prezzo.",
+      "visual": "prezzo"
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "title": "«Quanto ci vuole?»",
+      "body": "Mostra le fasi, dal sopralluogo al collaudo.",
+      "visual": "tempi"
+    },
+    {
+      "type": "point",
+      "num": "03",
+      "title": "«Fate anche la manutenzione?»",
+      "body": "Racconta cosa succede dopo l'installazione.",
+      "visual": "assistenza"
+    },
+    {
+      "type": "point",
+      "num": "04",
+      "title": "«Pensate voi alle pratiche?»",
+      "body": "Elenca i documenti che segui tu.",
+      "visual": "pratiche"
+    },
+    {
+      "type": "cta",
+      "layout": "split",
+      "kicker": "Parliamone",
+      "title": "Quale domanda <em>ti fanno più spesso?</em>",
+      "body": "Scrivila nei commenti. Sul tuo sito la risposta la mettiamo noi.",
+      "ctas": [
+        "Scrivici in DM"
+      ],
+      "visual": "cta_faq"
+    }
+  ]
+}

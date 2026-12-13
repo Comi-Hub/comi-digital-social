@@ -1,0 +1,49 @@
+{
+  "slug": "04-meccanica-area-clienti",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Meccanica di precisione",
+      "title": "«A che punto è <em>il mio ordine?</em>»",
+      "visual": "cover_ordine"
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "title": "Il cliente vede a che punto è",
+      "body": "Ogni ordine con il suo stato e la data di consegna.",
+      "visual": "commesse"
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "title": "Documenti sempre a portata",
+      "body": "DDT e certificati 3.1, anche di mesi fa.",
+      "visual": "documenti_cliente"
+    },
+    {
+      "type": "point",
+      "num": "03",
+      "title": "Una sola revisione valida",
+      "body": "Disegni e modifiche in un posto solo.",
+      "visual": "revisioni"
+    },
+    {
+      "type": "point",
+      "num": "04",
+      "title": "Riordini senza mail",
+      "body": "Stesso pezzo, stessa revisione: basta un clic.",
+      "visual": "riordino"
+    },
+    {
+      "type": "cta",
+      "kicker": "Area clienti su misura",
+      "title": "La vuoi <em>per la tua officina?</em>",
+      "ctas": [
+        "Scrivici in DM",
+        "info@comidigital.com"
+      ],
+      "visual": "cta_portale"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "02-ai-miti",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "AI e automazioni",
+      "title": "«L'AI non fa per <em>la nostra azienda</em>»",
+      "visual": "cover_miti"
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "title": "«È solo una chat»",
+      "body": "Può lavorare nei tuoi programmi: legge, inserisce, avvisa.",
+      "visual": "mito_chat"
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "title": "«Dovremmo cambiare gestionale»",
+      "body": "Si collega a quello che usi già, anche a Excel.",
+      "visual": "mito_gestionale"
+    },
+    {
+      "type": "point",
+      "num": "03",
+      "title": "«È roba da grandi aziende»",
+      "body": "Bastano pochi lavori ripetitivi per partire.",
+      "visual": "mito_grandi"
+    },
+    {
+      "type": "point",
+      "num": "04",
+      "title": "«E se sbaglia?»",
+      "body": "Prepara il lavoro, poi l'ultima parola è tua.",
+      "visual": "mito_errori"
+    },
+    {
+      "type": "cta",
+      "kicker": "Su misura per te",
+      "title": "Hai un lavoro ripetitivo <em>da togliere di mezzo?</em>",
+      "ctas": [
+        "Scrivici in DM",
+        "info@comidigital.com"
+      ],
+      "visual": "cta_ai"
+    }
+  ]
+}
