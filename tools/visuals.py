@@ -1532,4 +1532,465 @@ def v_cta_portale():
 
 
 
+# ---------- comune: checklist da spuntare e card bianca ----------
+
+VCSS += """
+.acc-card { width: 860px; background: #fff; border-radius: 28px; overflow: hidden; color: #0f172a; position: relative; font-family: 'Instrument Sans', sans-serif; }
+.tdl { width: 860px; background: rgba(8,20,48,0.78); border: 1.5px solid rgba(232,240,255,0.14); border-radius: 30px; padding: 10px 36px; box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+.trw { display: flex; align-items: center; gap: 24px; padding: 17px 0; font-size: 30px; color: #E8F0FF; border-bottom: 1px solid rgba(232,240,255,0.1); letter-spacing: -0.01em; }
+.trw:last-child { border-bottom: 0; }
+.trw i { width: 42px; height: 42px; border-radius: 10px; flex: none; }
+.trw.dim { color: rgba(232,240,255,0.6); }
+"""
+
+
+def todo(rows, color, width=860):
+    """Checklist con caselle vuote, da spuntare (rows: testo o (testo, 'dim'))."""
+    html = ""
+    for r in rows:
+        txt, cls = (r, "") if isinstance(r, str) else r
+        html += f'<div class="trw {cls}"><i style="border:3px solid {color}"></i>{txt}</div>'
+    return f'<div class="tdl" style="width:{width}px">{html}</div>'
+
+
+# ---------- impiantisti: prima di chiudere per le feste ----------
+
+AMBER = "#FFB547"
+
+VCSS += """
+.gs-top { padding: 48px 12px 8px; background: #fff; }
+.gs-bar { display: flex; align-items: center; gap: 10px; border: 1.5px solid #e5e7eb; border-radius: 999px; padding: 9px 14px; font-size: 13.5px; color: #111827; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.gs-bar .mag { width: 15px; height: 15px; border-width: 2.5px; } .gs-bar .mag:after { width: 7px; height: 2.5px; right: -7px; bottom: -4px; }
+.gs-tabs { display: flex; gap: 14px; font-size: 12px; color: #6b7280; padding: 10px 6px 0; border-bottom: 1px solid #eef0f3; }
+.gs-tabs span { padding-bottom: 7px; } .gs-tabs span.on { color: #1d4ed8; border-bottom: 2.5px solid #1d4ed8; font-weight: 600; }
+.gb-card { margin: 10px 10px 6px; border: 1px solid #e5e7eb; border-radius: 16px; overflow: hidden; }
+.gb-card .map { height: 104px; } .gb-card .pin { top: 22px; width: 34px; height: 34px; } .gb-card .pin:after { width: 12px; height: 12px; left: 11px; top: 11px; }
+.gb-b { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 5px; }
+.gb-n { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.gb-s { font-size: 12px; color: #4b5563; } .gb-s b { color: #f59e0b; font-weight: 400; letter-spacing: 1px; }
+.gb-open { font-size: 13.5px; font-weight: 700; color: #059669; } .gb-open span { color: #4b5563; font-weight: 400; }
+.gb-act { display: flex; gap: 6px; margin-top: 5px; }
+.gb-act span { flex: 1; text-align: center; font-size: 11.5px; font-weight: 600; color: #1d4ed8; border: 1.5px solid #dbe3f0; border-radius: 999px; padding: 7px 0; }
+.gb-act span.call { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.gs-res { padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #f1f5f9; }
+.gs-res b { font-size: 14px; color: #1d4ed8; font-weight: 500; } .gs-res i { display: block; height: 7px; border-radius: 4px; background: #eef0f3; }
+.caltile { position: absolute; width: 150px; border-radius: 22px; overflow: hidden; background: #fff; text-align: center; z-index: 11;
+  box-shadow: 0 20px 50px rgba(0,0,0,.5), 0 0 0 3px rgba(255,181,71,.7), 0 0 60px rgba(255,181,71,.35); transform: rotate(-6deg); }
+.caltile .cm { background: #FFB547; color: #3b2300; font-family: 'Martian Mono', monospace; font-size: 17px; font-weight: 700; letter-spacing: .14em; padding: 9px 0; }
+.caltile .cd { font-size: 78px; font-weight: 600; color: #0f172a; line-height: 1.05; padding-top: 6px; letter-spacing: -0.04em; }
+.caltile .cw { font-size: 18px; color: #64748b; padding-bottom: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.os-h { padding: 22px 32px 16px; border-bottom: 1px solid #eef0f3; display: flex; align-items: center; gap: 18px; }
+.os-h .bk { font-size: 34px; color: #475569; line-height: 1; }
+.os-h small { display: block; font-size: 15px; color: #64748b; } .os-h b { font-size: 29px; letter-spacing: -0.02em; font-weight: 600; }
+.os-r { display: grid; grid-template-columns: 1fr 230px 140px; align-items: center; gap: 16px; padding: 13px 32px; border-bottom: 1px solid #f1f5f9; font-size: 21px; }
+.os-r .d { font-weight: 600; }
+.os-r .hh { font-family: 'Martian Mono', monospace; font-size: 15px; color: #334155; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; text-align: center; }
+.os-r .hh.off { color: #cbd5e1; background: #fff; border-style: dashed; }
+.os-r .ck { display: flex; align-items: center; gap: 10px; font-size: 18px; color: #64748b; justify-self: end; }
+.os-r .ck i { width: 30px; height: 30px; border-radius: 8px; border: 2px solid #cbd5e1; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; color: #fff; font-size: 18px; }
+.os-r .ck.on i { background: #1a73e8; border-color: #1a73e8; } .os-r .ck.on { color: #0f172a; font-weight: 600; }
+.os-f { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px 20px; }
+.os-f .add { font-size: 19px; font-weight: 600; color: #1a73e8; }
+.os-f .sv { background: #1a73e8; color: #fff; font-weight: 600; font-size: 19px; padding: 12px 30px; border-radius: 999px; }
+.fbar { background: #FFB547; color: #3b2300; font-size: 12px; font-weight: 700; text-align: center; padding: 8px 10px; letter-spacing: -0.01em; }
+.fcard { margin: 10px 12px; border-radius: 16px; border: 2px solid #FFB547; background: #fff8eb; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; }
+.fcard b { font-size: 16px; color: #7a4b00; letter-spacing: -0.01em; }
+.fcard .fr { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: #374151; border-top: 1px dashed #f5d39a; padding-top: 7px; }
+.fcard .fr span:last-child { font-weight: 700; color: #0f172a; white-space: nowrap; }
+.fcard .fr.hot span:last-child { color: #dc2626; }
+.urg { margin: 10px 12px 8px; border-radius: 16px; background: #fff1f0; border: 1.5px solid #fecaca; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.urg b { font-size: 18px; line-height: 1.2; color: #7f1d1d; letter-spacing: -0.01em; } .urg small { font-size: 12.5px; color: #991b1b; }
+.urg .ub { text-align: center; padding: 14px 0; border-radius: 12px; background: #dc2626; color: #fff; font-weight: 700; font-size: 14.5px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.urg .uh { font-size: 12px; color: #374151; text-align: center; }
+.norm { margin: 0 12px 8px; border-radius: 14px; background: #f8fafc; border: 1px solid #eef2f6; padding: 11px 13px; font-size: 12.5px; color: #374151; line-height: 1.35; }
+.norm b { display: block; font-size: 13.5px; color: #0f172a; margin-bottom: 2px; }
+.ar-h { padding: 20px 30px 14px; border-bottom: 1px solid #eef0f3; }
+.ar-h .sj { font-size: 25px; font-weight: 600; letter-spacing: -0.01em; color: #0f172a; display: flex; align-items: center; gap: 14px; }
+.ar-h .sj span { font-size: 14px; font-weight: 700; color: #92400e; background: #fff4dc; border: 1.5px solid #FFB547; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+.ar-m { display: flex; gap: 14px; align-items: center; padding: 16px 30px 6px; font-size: 16px; color: #64748b; }
+.ar-m i { width: 46px; height: 46px; border-radius: 50%; display: block; background: linear-gradient(135deg, #0369a1, #0ea5e9); flex: none; }
+.ar-m b { color: #0f172a; font-size: 19px; display: block; } .ar-m .tm3 { margin-left: auto; font-size: 15px; }
+.ar-b { padding: 10px 30px 18px 90px; font-size: 21px; line-height: 1.5; color: #1f2937; }
+.ar-b p { margin-bottom: 12px; } .ar-b .u { color: #dc2626; font-weight: 600; }
+.ar-orig { margin: 0 30px 26px 90px; border-left: 3px solid #e2e8f0; padding: 8px 16px; font-size: 16px; color: #94a3b8; line-height: 1.45; }
+.wa-g { background: #075e54; color: #fff; padding: 50px 14px 12px; display: flex; align-items: center; gap: 10px; }
+.wa-g .gi { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ef4444); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex: none; }
+.wa-g b { display: block; font-size: 15px; } .wa-g small { font-size: 11.5px; opacity: .8; }
+.dpill { align-self: center; background: #e1f2fb; color: #475569; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 8px; }
+.gb .auto { display: flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: #0f766e; margin-bottom: 3px; text-transform: uppercase; letter-spacing: .04em; }
+"""
+
+PHONE_ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>'
+
+
+def v_cover_feste():
+    inner = ('<div class="gs-top"><div class="gs-bar"><span class="mag"></span>caldaia non parte assistenza</div>'
+             '<div class="gs-tabs"><span class="on">Tutti</span><span>Maps</span><span>Immagini</span><span>Notizie</span></div></div>'
+             '<div class="gb-card"><div class="map"><div class="pin"></div></div><div class="gb-b">'
+             '<div class="gb-n">La tua azienda impianti</div><div class="gb-s">4,8 <b>★★★★★</b> (63) · Idraulico</div>'
+             '<div class="gb-open">Aperto <span>· Chiude alle 18:00</span></div>'
+             '<div class="gb-act"><span class="call">Chiama</span><span>Indicazioni</span><span>Sito web</span></div></div></div>'
+             '<div class="gs-res"><b>Concorrente A · Assistenza caldaie</b><i style="width:90%"></i><i style="width:70%"></i></div>'
+             '<div class="gs-res"><b>Concorrente B · Idraulico</b><i style="width:84%"></i><i style="width:60%"></i></div>')
+    cal = '<div class="caltile" style="left:-250px; top:40px"><div class="cm">DICEMBRE</div><div class="cd">26</div><div class="cw">sabato</div></div>'
+    return (f'<div style="position:relative">{phone(inner, 330, 600)}{cal}'
+            + chip("Google dice «aperto»", "bad", "left:-360px; top:330px", True)
+            + chip("Squilla a vuoto", "bad", "right:-270px; top:250px", True) + '</div>')
+
+
+def v_orari_speciali():
+    rows = [("gio 24 dicembre", "08:00 – 12:00", False), ("ven 25 dicembre", "", True), ("sab 26 dicembre", "", True),
+            ("gio 31 dicembre", "08:00 – 12:00", False), ("ven 1 gennaio", "", True), ("mer 6 gennaio", "", True)]
+    body = "".join(f'<div class="os-r"><span class="d">{d}</span><span class="hh {"off" if c else ""}">{h if h else "—"}</span>'
+                   f'<span class="ck {"on" if c else ""}"><i>{"✓" if c else ""}</i>Chiuso</span></div>' for d, h, c in rows)
+    card = ('<div class="acc-card"><div class="os-h"><span class="bk">←</span><div><small>Scheda Google · Orario di apertura</small><b>Orari speciali</b></div></div>'
+            + body + '<div class="os-f"><span class="add">+ Aggiungi una data</span><span class="sv">Salva</span></div></div>')
+    return (f'<div style="position:relative">{card}'
+            + chip("Niente chiamate a vuoto", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_avviso_sito():
+    inner = ('<div class="sb"></div><div class="fbar">Orari delle feste: guarda i giorni qui sotto ↓</div>'
+             '<div class="nav"><span>La tua azienda impianti</span><span class="burger"></span></div>'
+             + imp_hero("Caldaie, clima e impianti", 120)
+             + '<div class="fcard"><b>Orari delle feste</b>'
+             '<div class="fr"><span>24 e 31 dicembre</span><span>solo mattina</span></div>'
+             '<div class="fr"><span>25-26 dicembre, 1 e 6 gennaio</span><span>chiuso</span></div>'
+             '<div class="fr hot"><span>Guasti urgenti</span><span>333 000 0000</span></div></div>'
+             + lines([90, 80, 86, 70]))
+    return (f'<div style="position:relative">{phone(inner, 330, 610)}'
+            + chip("Lo vede appena entra", "good", "right:-290px; top:220px", True) + '</div>')
+
+
+def v_urgenze():
+    inner = (imp_header() + '<div class="mtitle" style="font-size:19px">Assistenza durante le feste</div>'
+             '<div class="urg"><b>Caldaia ferma o perdita d\'acqua?</b><small>Pronto intervento anche nei giorni di festa</small>'
+             f'<div class="ub">{PHONE_ICO}Chiama il pronto intervento</div><div class="uh">Dalle 8 alle 20 · 333 000 0000</div></div>'
+             '<div class="norm"><b>Per tutto il resto</b>Scrivici: ti rispondiamo il primo giorno lavorativo.</div>'
+             '<div class="norm"><b>Manutenzioni e preventivi</b>Prenota ora il sopralluogo per gennaio.</div>')
+    return (f'<div style="position:relative">{phone(inner, 330, 600)}'
+            + chip("Sa subito chi chiamare", "good", "left:-250px; top:-26px", True) + '</div>')
+
+
+def v_autorisposta():
+    inner = ('<div class="ar-h"><div class="sj">Re: Richiesta dal sito: caldaia<span>Risposta automatica</span></div></div>'
+             '<div class="ar-m"><i></i><div><b>La tua azienda impianti</b>a: Marco B.</div><span class="tm3">26 dic · 09:13</span></div>'
+             '<div class="ar-b"><p>Ciao Marco, grazie per averci scritto.</p>'
+             '<p>Oggi siamo chiusi per le feste: ti rispondiamo il primo giorno lavorativo.</p>'
+             '<p class="u">Per un guasto urgente chiama il 333 000 0000.</p></div>'
+             '<div class="ar-orig">Il 26 dic alle 09:12 Marco B. ha scritto:<br>Buongiorno, la caldaia non parte. Potete passare?</div>')
+    return (f'<div style="position:relative">{win("posta · info@latuaazienda.it", inner, 900)}'
+            + chip("Sa che l'hai ricevuta", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_wa_assenza():
+    clock = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="3"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+    inner = ('<div class="wa-g"><span class="gi">MB</span><div><b>Marco B.</b><small>online</small></div></div>'
+             '<div class="gc"><div class="dpill">SABATO 26 DICEMBRE</div>'
+             '<div class="gb">Buongiorno, la caldaia non parte. Potete passare oggi?<span class="tt">09:12</span></div>'
+             f'<div class="gb me"><span class="auto">{clock}Messaggio d\'assenza</span>Ciao! Oggi siamo chiusi per le feste, ti rispondiamo il primo giorno lavorativo. '
+             'Per un guasto urgente chiama il 333 000 0000.<span class="tt">09:12 ✓✓</span></div>'
+             '<div class="gb">Grazie, chiamo subito!<span class="tt">09:13</span></div></div>')
+    return (f'<div style="position:relative">{phone(inner, 330, 600)}'
+            + chip("Risponde anche a Santo Stefano", "good", "left:50%; transform:translateX(-50%); bottom:34px", True) + '</div>')
+
+
+def v_cta_feste():
+    return todo(["Orari speciali sulla scheda Google", "Avviso con i giorni sul sito", "Numero per le urgenze in evidenza",
+                 "Risposta automatica alla mail", "Messaggio d'assenza su WhatsApp", ("Al rientro: togli gli avvisi", "dim")], AMBER)
+
+
+# ---------- meccanica: sito in inglese ----------
+
+PERI = "#8EA2FF"
+
+VCSS += """
+.wv { text-decoration: underline wavy #ff4d6d; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-skip-ink: none; }
+.en-nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 30px; border-bottom: 1px solid #eef0f3; font-size: 17px; color: #4b5563; }
+.en-nav b { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; color: #0f172a; display: flex; align-items: center; gap: 10px; }
+.en-nav b i { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #0f3d6e, #3b82c4); display: block; }
+.en-nav .links { display: flex; gap: 20px; align-items: center; }
+.en-nav .lang { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #f1f5f9; font-size: 15px; font-weight: 600; }
+.en-nav .lang span { padding: 5px 10px; border-radius: 999px; color: #64748b; } .en-nav .lang span.on { background: #0f3d6e; color: #fff; }
+.en-nav .lang.hl { box-shadow: 0 0 0 4px rgba(142,162,255,.95), 0 0 0 16px rgba(142,162,255,.28); }
+.ehero .eb.wvb { text-decoration: underline wavy #ff4d6d; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.ehero h4 .wv, .ehero p .wv { text-decoration-color: #ff6b85; }
+.gl-h { padding: 22px 30px; background: #f5f7ff; border-bottom: 1px solid #e5e9f5; }
+.gl-h small { display: block; font-family: 'Martian Mono', monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #5b6bd6; margin-bottom: 6px; }
+.gl-h b { font-size: 27px; letter-spacing: -0.02em; font-weight: 600; }
+.gl-r { display: grid; grid-template-columns: 1.05fr 1fr 1.15fr; gap: 16px; align-items: center; padding: 17px 30px; border-bottom: 1px solid #f1f5f9; font-size: 20px; }
+.gl-r:last-child { border-bottom: 0; }
+.gl-r.h { font-family: 'Martian Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #94a3b8; padding: 12px 30px; }
+.gl-r .it { font-weight: 600; color: #0f172a; }
+.gl-r .no { color: #e11d48; text-decoration: line-through; text-decoration-thickness: 2px; }
+.gl-r .ok { color: #047857; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.gl-r .ok:before { content: '✓'; width: 28px; height: 28px; border-radius: 50%; background: #d1fae5; display: flex; align-items: center; justify-content: center; font-size: 15px; flex: none; }
+.mt-r { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; align-items: center; padding: 18px 30px; border-bottom: 1px solid #f1f5f9; font-size: 21px; }
+.mt-r:last-child { border-bottom: 0; }
+.mt-r.h { font-family: 'Martian Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #94a3b8; padding: 12px 30px; }
+.mt-r b { font-weight: 600; } .mt-r small { display: block; font-size: 15px; color: #64748b; margin-top: 3px; }
+.mt-r .c { font-family: 'Martian Mono', monospace; font-size: 17px; color: #334155; }
+.mt-r .c.k { color: #3b4fd8; background: #eef1ff; border: 1.5px solid #d4dbff; border-radius: 10px; padding: 7px 10px; justify-self: start; }
+.cc { width: 420px; background: #fff; border-radius: 24px; overflow: hidden; color: #0f172a; box-shadow: 0 30px 70px rgba(0,0,0,.5), 0 0 0 1.5px rgba(232,240,255,.14); }
+.cc.dim { filter: saturate(.5); opacity: .82; }
+.cc .ch2 { padding: 20px 24px 14px; border-bottom: 1px solid #eef0f3; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+.cc .ch2 small { display: block; font-family: 'Martian Mono', monospace; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #94a3b8; margin-bottom: 6px; font-weight: 400; }
+.cc .cr { display: flex; gap: 14px; align-items: center; padding: 15px 24px; border-bottom: 1px solid #f5f6f8; font-size: 19px; }
+.cc .cr i { width: 40px; height: 40px; border-radius: 11px; background: #eef1ff; flex: none; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 18px; color: #3b4fd8; font-weight: 700; }
+.cc .cr small { display: block; font-size: 13.5px; color: #64748b; }
+.cc .cr .miss { color: #e11d48; font-weight: 600; }
+.cc .cbt { margin: 16px 24px 22px; text-align: center; padding: 14px; border-radius: 12px; background: #0f3d6e; color: #fff; font-weight: 600; font-size: 18px; }
+.fld .i.err { border-color: #ef4444; background: #fff5f5; color: #94a3b8; }
+.fld .emsg { font-size: 15px; color: #dc2626; font-weight: 700; margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 8px; box-shadow: 0 0 0 3px #ef4444; }
+"""
+
+
+def en_nav(links, hl=False):
+    ls = "".join(f"<span>{l}</span>" for l in links)
+    return (f'<div class="en-nav"><b><i></i>La tua officina</b><div class="links">{ls}'
+            f'<div class="lang {"hl" if hl else ""}"><span>IT</span><span class="on">EN</span><span>DE</span></div></div></div>')
+
+
+def v_cover_en():
+    hero = ('<div class="ehero"><div class="wk">ISO 9001 certified</div>'
+            '<h4>Mechanical <span class="wv">workings</span> <span class="wv">for third parties</span></h4>'
+            '<p><span class="wv">Rectification</span>, turning and milling <span class="wv">of precision</span></p>'
+            '<span class="eb wvb">Ask for a preventive →</span></div>')
+    cards = ('<div class="ecards"><div class="ecard"><span class="wv">Machinery park</span><small>Our machines</small></div>'
+             '<div class="ecard">Certifications<small>Quality system</small></div>'
+             '<div class="ecard">Contacts<small>Tel. 0331 000000</small></div></div>')
+    inner = en_nav(("<span class='wv'>Workings</span>", "Quality", "Contacts")) + hero + cards
+    return (f'<div style="position:relative">{win("latuaofficina.it/en", inner)}'
+            + chip("Tradotto parola per parola", "bad", "right:-16px; top:-28px", True)
+            + chip("Un buyer estero se ne accorge", "bad", "left:24px; bottom:-34px", True) + '</div>')
+
+
+def v_lingua():
+    wbody = ('<div class="wbody"><div class="wk">Precision machining</div><div class="wh" style="font-size:28px">CNC turning, milling and grinding</div>'
+             + lines([92, 84, 88, 60]).replace('class="lines"', 'class="lines" style="padding:0"') + '</div>')
+    w = win("latuaofficina.it/en/machining", en_nav(("Machining", "Quality", "Contact"), hl=True) + wbody, 700)
+    menu = ('<div class="sb"></div><div class="nav"><span>La tua officina</span><span style="font-size:20px">✕</span></div>'
+            '<div style="padding:8px 18px;display:flex;flex-direction:column;gap:2px;font-size:19px;font-weight:600">'
+            + "".join(f'<div style="padding:13px 0;border-bottom:1px solid #f1f5f9">{x}</div>' for x in ("Machining", "Machines", "Quality", "Contact"))
+            + '</div><div style="margin:14px 18px;display:flex;gap:8px">'
+            + "".join(f'<span style="flex:1;text-align:center;padding:11px 0;border-radius:12px;font-weight:700;font-size:15px;'
+                      + ('background:#0f3d6e;color:#fff' if x == "EN" else 'background:#f1f5f9;color:#475569') + f'">{x}</span>' for x in ("IT", "EN", "DE"))
+            + '</div>')
+    ph = phone(menu, 260, 500, "position:absolute; right:0; top:90px")
+    return (f'<div style="position:relative; width:920px; height:600px"><div style="position:absolute; left:0; top:0">{w}</div>{ph}'
+            + chip("Su ogni pagina", "good", "left:250px; top:-28px", True)
+            + chip("Anche da telefono", "good", "right:20px; bottom:-10px", True) + '</div>')
+
+
+def v_glossario():
+    rows = [("Lavorazioni conto terzi", "Third-party workings", "Contract machining"),
+            ("Rettifica", "Rectification", "Grinding"),
+            ("Pezzi a disegno", "Pieces on design", "Parts made to drawing"),
+            ("Preventivo", "Preventive", "Quote"),
+            ("Ufficio tecnico", "Technical office", "Engineering department")]
+    body = "".join(f'<div class="gl-r"><span class="it">{a}</span><span class="no">{b}</span><span class="ok">{c}</span></div>' for a, b, c in rows)
+    card = ('<div class="acc-card" style="width:900px"><div class="gl-h"><small>Glossario da tenere a portata</small><b>Italiano → inglese tecnico</b></div>'
+            '<div class="gl-r h"><span>Italiano</span><span>Parola per parola</span><span>Come lo cerca un buyer</span></div>' + body + '</div>')
+    return (f'<div style="position:relative">{card}'
+            + chip("Le parole che usa lui", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_materiali():
+    rows = [("C45", "Acciaio da bonifica", "1.0503", "AISI 1045"),
+            ("42CrMo4", "Acciaio legato", "1.7225", "AISI 4140"),
+            ("X5CrNi18-10", "Inox austenitico", "1.4301", "AISI 304"),
+            ("X2CrNiMo17-12-2", "Inox con molibdeno", "1.4404", "AISI 316L")]
+    body = "".join(f'<div class="mt-r"><span><b>{a}</b><small>{b}</small></span><span class="c k">{c}</span><span class="c">≈ {d}</span></div>' for a, b, c, d in rows)
+    inner = (en_nav(("Machining", "Materials", "Contact")) + '<div class="wbody" style="padding:18px 0 6px"><div class="wh" style="margin:0 30px 8px">Materials we machine</div>'
+             '<div class="mt-r h"><span>Steel grade (EN)</span><span>Material no.</span><span>US equivalent</span></div>' + body + '</div>')
+    return (f'<div style="position:relative">{win("latuaofficina.it/en/materials", inner)}'
+            + chip("Lo trova con la sua sigla", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_contatti_en():
+    prima = ('<div class="cc dim"><div class="ch2"><small>latuaofficina.it/en</small>Contacts</div>'
+             '<div class="cr"><i>☎</i><div>Tel. 0331 000000<small class="miss">senza prefisso +39</small></div></div>'
+             '<div class="cr"><i>◷</i><div>8-12 / 14-18<small class="miss">quale fuso orario?</small></div></div>'
+             '<div class="cr"><i>@</i><div>info@latuaofficina.it<small class="miss">chi risponde?</small></div></div>'
+             '<div class="cbt" style="background:#94a3b8">Contattaci</div></div>')
+    dopo = ('<div class="cc"><div class="ch2"><small>latuaofficina.it/en/contact</small>Talk to our sales team</div>'
+            '<div class="cr"><i>☎</i><div>+39 0331 000000<small>Monday to Friday</small></div></div>'
+            '<div class="cr"><i>◷</i><div>8:00 – 17:00 CET<small>Central European Time</small></div></div>'
+            '<div class="cr"><i>@</i><div>sales@latuaofficina.it<small>We reply in English</small></div></div>'
+            '<div class="cbt">Request a quote →</div></div>')
+    return ('<div class="pair" style="align-items:center">'
+            f'<div class="col">{chip("Prima", "bad")}{prima}</div>'
+            f'<div class="col">{chip("Dopo", "good")}{dopo}</div></div>')
+
+
+def v_rfq_en():
+    mats = '<div class="mats"><span class="on">C45 (1.0503)</span><span>AISI 304</span><span>EN AW-6082</span></div>'
+    files = ('<div class="drop"><div class="file"><span class="ft step">STEP</span>flange_rev3.step<small>2.4 MB</small><span class="okk">✓</span></div></div>')
+    form = ('<div class="rdo">'
+            '<div class="fld"><div class="l">Company</div><div class="i">Kunde GmbH</div></div>'
+            '<div class="fld"><div class="l">E-mail</div><div class="i err">name@company.com</div><div class="emsg">⚠ Campo obbligatorio</div></div>'
+            '<div class="fld"><div class="l">Quantity</div><div class="i">5,000 pcs / year</div></div>'
+            '<div class="fld"><div class="l">Required delivery</div><div class="i">Week 12</div></div>'
+            f'<div class="fld full"><div class="l">Drawings (STEP, DXF, PDF)</div>{files}</div></div>'
+            '<div class="wsend">Send request for quote</div>')
+    inner = en_nav(("Machining", "Quality", "Contact")) + f'<div class="wbody"><div class="wh" style="margin-top:0">Request a quote</div>{form}</div>'
+    return (f'<div style="position:relative">{win("latuaofficina.it/en/request-a-quote", inner)}'
+            + chip("Errore ancora in italiano", "bad", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_cta_en():
+    return todo(["Lingua da cambiare in un tocco", "Termini del mestiere, non traduzioni", "Materiali con sigla EN e AISI",
+                 "Telefono con +39 e orari CET", "Modulo e messaggi in inglese"], PERI)
+
+
+# ---------- AI: il test per capire cosa automatizzare ----------
+
+VIOLA = "#B794FF"
+
+VCSS += """
+.qz-h { padding: 22px 30px 16px; background: #f7f3ff; border-bottom: 1px solid #ece4ff; }
+.qz-h small { display: block; font-family: 'Martian Mono', monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #7c3aed; margin-bottom: 6px; }
+.qz-h b { font-size: 26px; letter-spacing: -0.02em; font-weight: 600; } .qz-h span { display: block; font-size: 18px; color: #64748b; margin-top: 5px; }
+.qz-r { display: flex; align-items: center; gap: 18px; padding: 14px 30px; border-bottom: 1px solid #f1f5f9; font-size: 21px; }
+.qz-r .n { width: 38px; height: 38px; border-radius: 50%; background: #f1ebff; color: #7c3aed; font-weight: 700; font-size: 17px; display: flex; align-items: center; justify-content: center; flex: none; }
+.qz-r .q { flex: 1; color: #0f172a; font-weight: 500; letter-spacing: -0.01em; }
+.qz-r .yn { display: flex; gap: 6px; } .qz-r .yn span { font-size: 16px; font-weight: 700; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #e2e8f0; color: #94a3b8; }
+.qz-r .yn span.y { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.qz-r.cur { background: #fbf8ff; box-shadow: inset 4px 0 0 #B794FF; }
+.qz-f { padding: 16px 30px 20px; display: flex; justify-content: space-between; align-items: center; background: #fbfaff; gap: 20px; }
+.qz-f b { font-size: 20px; } .qz-f .bar2 { flex: 1; max-width: 320px; height: 12px; border-radius: 8px; background: #ede9fe; overflow: hidden; }
+.qz-f .bar2 i { display: block; height: 100%; background: linear-gradient(90deg, #B794FF, #7c3aed); border-radius: 8px; }
+.cal { display: grid; grid-template-columns: 78px repeat(5, 1fr); gap: 8px; padding: 16px 22px 22px; }
+.cal .dh { font-family: 'Martian Mono', monospace; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #64748b; text-align: center; padding-bottom: 4px; }
+.cal .tm { font-family: 'Martian Mono', monospace; font-size: 14px; color: #94a3b8; padding-top: 12px; }
+.cal .ev { border-radius: 12px; padding: 10px 9px; font-size: 14.5px; font-weight: 700; line-height: 1.2; min-height: 84px; }
+.cal .ev small { display: block; font-weight: 500; font-size: 12px; opacity: .75; margin-top: 4px; }
+.cal .ev.p { background: #f1ebff; color: #5b21b6; box-shadow: inset 4px 0 0 #8b5cf6; }
+.cal .ev.b { background: #e0f2fe; color: #075985; box-shadow: inset 4px 0 0 #0ea5e9; }
+.cal .ev.a { background: #fef3c7; color: #92400e; box-shadow: inset 4px 0 0 #f59e0b; }
+.cal .ev.g { background: #ecfdf5; color: #065f46; box-shadow: inset 4px 0 0 #10b981; }
+.cal .ev.e { background: repeating-linear-gradient(45deg, #fafafa 0 8px, #f4f4f5 8px 16px); }
+.st-l { padding: 10px 30px 20px; display: flex; flex-direction: column; }
+.st-r { display: flex; align-items: center; gap: 20px; padding: 13px 0; position: relative; }
+.st-r:not(:last-child):after { content: ''; position: absolute; left: 25px; top: 66px; height: 16px; border-left: 3px dotted #c4b5fd; }
+.st-r .si { width: 52px; height: 52px; border-radius: 15px; background: #f1ebff; color: #6d28d9; font-weight: 800; font-size: 21px; display: flex; align-items: center; justify-content: center; flex: none; }
+.st-r b { font-size: 23px; font-weight: 600; letter-spacing: -0.01em; display: block; } .st-r small { font-size: 16px; color: #64748b; display: block; margin-top: 2px; }
+.st-r .same { margin-left: auto; font-size: 14px; font-weight: 700; color: #6d28d9; background: #f5f0ff; border: 1.5px solid #ddd0ff; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+.cpw { position: relative; width: 900px; height: 560px; }
+.cpw svg.lk { position: absolute; inset: 0; }
+.key { position: absolute; display: flex; gap: 10px; z-index: 6; }
+.key span { min-width: 76px; height: 72px; padding: 0 18px; border-radius: 15px; background: linear-gradient(#ffffff, #e5e7eb); color: #111827; font-size: 24px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 0 #9ca3af, 0 16px 34px rgba(0,0,0,.45); font-family: 'Instrument Sans', sans-serif; }
+.ib-r { display: grid; grid-template-columns: 52px 1fr 170px; gap: 18px; align-items: center; padding: 16px 30px; border-bottom: 1px solid #f1f5f9; }
+.ib-r:last-child { border-bottom: 0; }
+.ib-r .ft { width: 46px; height: 56px; border-radius: 8px; color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 7px; }
+.ib-r b { display: block; font-size: 20px; font-weight: 600; color: #0f172a; } .ib-r small { display: block; font-size: 16px; color: #64748b; margin-top: 3px; }
+.ib-r .rd { justify-self: end; font-size: 15px; font-weight: 700; color: #047857; background: #ecfdf5; border: 1.5px solid #a7f3d0; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
+.vf { display: grid; grid-template-columns: 250px 1fr; gap: 24px; padding: 22px 28px 8px; }
+.vf .doc { border: 1.5px solid #e2e8f0; border-radius: 12px; background: #fafafa; padding: 16px 14px; display: flex; flex-direction: column; gap: 7px; height: 330px; }
+.vf .doc b { font-size: 14px; color: #334155; letter-spacing: .06em; } .vf .doc i { display: block; height: 7px; border-radius: 3px; background: #e2e8f0; }
+.vf .doc i.hl { background: #fde68a; height: 12px; }
+.vr { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px; border-bottom: 1px solid #f1f5f9; font-size: 19px; }
+.vr span { color: #64748b; } .vr b { font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.vr b:after { content: '✓'; width: 26px; height: 26px; border-radius: 50%; background: #d1fae5; color: #047857; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.vr.warn { background: #fffbeb; border-radius: 10px; padding: 12px 10px; box-shadow: inset 0 0 0 2px #fbbf24; border-bottom: 0; margin: 4px 0; }
+.vr.warn b:after { content: '!'; background: #fde68a; color: #92400e; font-weight: 800; }
+.vr.warn small { display: block; font-size: 14px; color: #92400e; font-weight: 600; margin-top: 3px; }
+.vbt { display: flex; gap: 12px; padding: 14px 28px 24px; justify-content: flex-end; }
+.vbt span { padding: 13px 26px; border-radius: 12px; font-size: 19px; font-weight: 700; }
+.vbt .c1 { background: #7c3aed; color: #fff; } .vbt .c2 { border: 1.5px solid #e2e8f0; color: #334155; }
+.ws-r { display: grid; grid-template-columns: 1.6fr 1fr 130px; gap: 18px; align-items: end; padding: 18px 30px; border-bottom: 1px solid #f1f5f9; font-size: 20px; }
+.ws-r.h { font-family: 'Martian Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #94a3b8; padding: 12px 30px; align-items: center; }
+.ws-r.ex span { color: #7c3aed; font-style: italic; }
+.ws-r .bl { display: block; height: 28px; border-bottom: 2px dotted #cbd5e1; }
+"""
+
+
+def v_cover_test():
+    qs = [("Si ripete ogni settimana?", "y"), ("Segue sempre gli stessi passaggi?", "y"), ("Copi dati da un programma all'altro?", "y"),
+          ("I dati arrivano in digitale?", ""), ("Puoi controllare il risultato?", "")]
+    rows = "".join(f'<div class="qz-r {"cur" if i == 3 else ""}"><span class="n">{i + 1}</span><span class="q">{q}</span>'
+                   f'<span class="yn"><span class="{"y" if a else ""}">Sì</span><span>No</span></span></div>' for i, (q, a) in enumerate(qs))
+    card = ('<div class="acc-card"><div class="qz-h"><small>Test · 5 domande</small><b>Questo lavoro si può automatizzare?</b>'
+            '<span>Lavoro: inserire i DDT nel gestionale</span></div>' + rows
+            + '<div class="qz-f"><b>3 sì finora</b><div class="bar2"><i style="width:60%"></i></div></div></div>')
+    return f'<div style="position:relative">{card}</div>'
+
+
+def v_settimana():
+    days = ["Lun", "Mar", "Mer", "Gio", "Ven"]
+    head = '<span></span>' + "".join(f'<span class="dh">{d}</span>' for d in days)
+    r1 = '<span class="tm">08:30</span>' + "".join('<div class="ev p">Inserire i DDT<small>nel gestionale</small></div>' for _ in days)
+    r2 = ('<span class="tm">11:00</span><div class="ev b">Report vendite<small>da 3 file Excel</small></div><div class="ev e"></div><div class="ev e"></div>'
+          '<div class="ev e"></div><div class="ev a">Solleciti<small>fatture scadute</small></div>')
+    r3 = '<span class="tm">17:00</span>' + "".join('<div class="ev g">Ordini dalla mail<small>nel foglio ordini</small></div>' for _ in days)
+    card = ('<div class="acc-card" style="width:900px"><div class="qz-h"><small>Calendario dell\'ufficio</small><b>Una settimana qualunque</b></div>'
+            f'<div class="cal">{head}{r1}{r2}{r3}</div></div>')
+    return (f'<div style="position:relative">{card}'
+            + chip("Torna ogni giorno, alla stessa ora", "info", "right:-16px; top:-28px", True).replace("●", "↻") + '</div>')
+
+
+def v_passaggi():
+    steps = [("Apri la mail del fornitore", "Oggetto: DDT n. 2417"), ("Scarichi il PDF allegato", "DDT_2417.pdf"),
+             ("Cerchi codici e quantità", "riga per riga"), ("Li ricopi nel gestionale", "carico di magazzino"),
+             ("Archivi il PDF", "Documenti › DDT › 2026")]
+    body = "".join(f'<div class="st-r"><span class="si">{i + 1}</span><div><b>{a}</b><small>{b}</small></div><span class="same">sempre uguale</span></div>'
+                   for i, (a, b) in enumerate(steps))
+    card = f'<div class="acc-card"><div class="qz-h"><small>Ogni volta che arriva un DDT</small><b>Cosa fa chi lo inserisce</b></div><div class="st-l">{body}</div></div>'
+    return (f'<div style="position:relative">{card}'
+            + chip("Regole sempre uguali", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_copia():
+    arrows = ('<svg class="lk" viewBox="0 0 900 560"><defs><marker id="ah" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">'
+              '<path d="M0 0L12 6L0 12z" fill="#B794FF"/></marker></defs>'
+              '<path d="M250 150 C300 160, 300 210, 330 230" stroke="#B794FF" stroke-width="4" stroke-dasharray="10 9" fill="none" marker-end="url(#ah)"/>'
+              '<path d="M560 330 C610 340, 610 390, 640 410" stroke="#B794FF" stroke-width="4" stroke-dasharray="10 9" fill="none" marker-end="url(#ah)"/></svg>')
+    mail = ('<div class="app" style="left:0; top:20px; width:300px"><div class="ah" style="background:#2563eb">Posta<span>ordini@</span></div>'
+            '<div class="ar new"><span>Cliente Srl</span>Ordine 412</div><div class="ar"><span>Beta Srl</span>Ordine 413</div><div class="ar"><span>Gamma Spa</span>Ordine 414</div></div>')
+    xl = ('<div class="app" style="left:300px; top:200px; width:300px"><div class="ah" style="background:#217346">Excel<span>ordini_2026.xlsx</span></div>'
+          '<div class="ar"><span>411</span>Delta Srl · 250 pz</div><div class="ar new"><span>412</span>Cliente Srl · 600 pz</div><div class="ar"><span>413</span>…</div></div>')
+    gest = ('<div class="app" style="left:600px; top:380px; width:300px"><div class="ah" style="background:#0f172a">Gestionale<span>ordini clienti</span></div>'
+            '<div class="ar"><span>411</span>Delta Srl</div><div class="ar new"><span>412</span>da inserire…</div></div>')
+    keys = ('<div class="key" style="left:40px; top:330px"><span>Ctrl</span><span>C</span></div>'
+            '<div class="key" style="left:560px; top:120px"><span>Ctrl</span><span>V</span></div>')
+    return (f'<div style="position:relative"><div class="cpw">{arrows}{mail}{xl}{gest}{keys}</div>'
+            + chip("Copia, incolla, ripeti", "bad", "left:20px; bottom:20px", True) + '</div>')
+
+
+def v_digitale():
+    rows = [("#dc2626", "PDF", "Cliente Srl · Ordine n. 412", "ordine_412.pdf", "PDF"),
+            ("#217346", "XLS", "Fornitore Spa · Listino 2027", "listino_2027.xlsx", "Excel"),
+            ("#7c3aed", "JPG", "Trasporti Beta · DDT firmato", "scansione_ddt_2417.jpg", "Scansione"),
+            ("#0369a1", "WEB", "Modulo dal sito · Richiesta", "Nome, telefono, messaggio", "Modulo")]
+    body = "".join(f'<div class="ib-r"><span class="ft" style="background:{c}">{t}</span><div><b>{a}</b><small>{b}</small></div><span class="rd">✓ {k}</span></div>'
+                   for c, t, a, b, k in rows)
+    inner = f'<div class="qz-h" style="background:#f8fafc;border-color:#eef0f3"><small>Posta in arrivo · oggi</small><b>Da dove arrivano i dati</b></div>{body}'
+    return (f'<div style="position:relative">{win("posta · ufficio@latuaazienda.it", inner)}'
+            + chip("Anche i fogli scansionati", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_controllo():
+    doc = ('<div class="doc"><b>DDT N. 2417</b><i style="width:70%"></i><i style="width:50%"></i><i style="width:85%"></i>'
+           '<i class="hl" style="width:92%"></i><i style="width:60%"></i><i class="hl" style="width:80%"></i><i style="width:74%"></i>'
+           '<i style="width:66%"></i><i style="width:88%"></i><i style="width:40%"></i></div>')
+    fields = ('<div><div class="vr"><span>Fornitore</span><b>Fornitore Spa</b></div>'
+              '<div class="vr"><span>Data</span><b>18/12/2026</b></div>'
+              '<div class="vr"><span>Articolo</span><b>ART-4471</b></div>'
+              '<div class="vr warn"><span>Quantità<small>L\'ordine ne prevedeva 500</small></span><b>600 pz</b></div>'
+              '<div class="vr"><span>Ordine collegato</span><b>n. 412</b></div></div>')
+    card = (f'<div class="acc-card"><div class="qz-h"><small>Da controllare prima di salvare</small><b>DDT n. 2417 · Fornitore Spa</b></div>'
+            f'<div class="vf">{doc}{fields}</div><div class="vbt"><span class="c2">Correggi</span><span class="c1">Conferma</span></div></div>')
+    return (f'<div style="position:relative">{card}'
+            + chip("L'ultima parola resta a te", "good", "right:-16px; top:-28px", True) + '</div>')
+
+
+def v_cta_test():
+    card = ('<div class="acc-card"><div class="qz-h"><small>Il tuo test</small><b>I lavori che tornano ogni settimana</b></div>'
+            '<div class="ws-r h"><span>Lavoro</span><span>Ogni quanto</span><span>Sì su 5</span></div>'
+            '<div class="ws-r ex"><span>Inserire i DDT</span><span>ogni giorno</span><span>5 / 5</span></div>'
+            + "".join('<div class="ws-r"><span class="bl"></span><span class="bl"></span><span class="bl"></span></div>' for _ in range(3)) + '</div>')
+    return card
+
+
 VISUALS = {name[2:]: fn for name, fn in globals().items() if name.startswith("v_") and callable(fn)}

@@ -1,0 +1,13 @@
+{
+  "slug": "04-ai-test",
+  "accent": "#B794FF",
+  "slides": [
+    {"type": "cover", "kicker": "AI e automazioni", "title": "Cosa puoi <em>automatizzare?</em>", "sub": "Il test in 5 domande per la tua azienda.", "visual": "cover_test"},
+    {"type": "point", "num": "01", "title": "Si ripete ogni settimana?", "body": "Se lo fai una volta l'anno, lascia perdere.", "visual": "settimana"},
+    {"type": "point", "num": "02", "title": "Segue sempre gli stessi passaggi?", "body": "Se le regole sono chiare, un sistema le segue.", "visual": "passaggi"},
+    {"type": "point", "num": "03", "title": "Copi dati da un programma all'altro?", "body": "Mail, Excel, gestionale: il segnale più chiaro.", "visual": "copia"},
+    {"type": "point", "num": "04", "title": "I dati arrivano in digitale?", "body": "Mail, PDF, moduli. E le scansioni si leggono.", "visual": "digitale"},
+    {"type": "point", "num": "05", "title": "Puoi controllare il risultato?", "body": "Se sai dire cosa è giusto, puoi verificarlo.", "visual": "controllo"},
+    {"type": "cta", "kicker": "Il tuo test", "title": "3 sì o più?<br><em>Hai trovato da dove partire.</em>", "save": true, "ctas": ["Scrivici in DM"], "visual": "cta_test"}
+  ]
+}

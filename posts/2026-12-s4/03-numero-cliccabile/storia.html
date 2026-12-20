@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><style>
+{{FONTS}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: 'Instrument Sans', sans-serif; color: #E8F0FF; background: #050714; position: relative; }
+.bg { position: absolute; inset: 0; background:
+  linear-gradient(rgba(232,240,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px,
+  linear-gradient(90deg, rgba(232,240,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px, #050714; }
+.glow { position: absolute; inset: 0; opacity: 0; }
+#gR { background: radial-gradient(ellipse 70% 45% at 50% 62%, rgba(255,92,122,0.30), transparent 70%), radial-gradient(circle at 100% 0%, rgba(255,92,122,0.12), transparent 40%); }
+#gG { background: radial-gradient(ellipse 70% 45% at 50% 62%, rgba(0,195,154,0.30), transparent 70%), radial-gradient(circle at 100% 0%, rgba(0,229,255,0.12), transparent 40%); }
+#gB { background: radial-gradient(circle at 100% 0%, rgba(0,229,255,0.10), transparent 42%), radial-gradient(circle at 0% 100%, rgba(0,85,255,0.13), transparent 46%); }
+em { font-style: normal; background: linear-gradient(90deg, #5FD98C, #1BC0C9 45%, #0A6CF0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+em.red { background: none; color: #FF7A93; }
+.cap { position: absolute; left: 80px; right: 130px; top: 250px; font-size: 88px; font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; opacity: 0; }
+.pl { position: absolute; left: 80px; right: 130px; font-size: 100px; font-weight: 600; line-height: 1.03; letter-spacing: -0.04em; opacity: 0; }
+.chip { position: absolute; left: 80px; top: 1390px; display: inline-flex; align-items: center; gap: 16px; padding: 18px 30px; border-radius: 999px; font-size: 38px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; opacity: 0; z-index: 70; box-shadow: 0 16px 40px rgba(0,0,0,0.55); }
+.chip.bad { background: linear-gradient(rgba(255,92,122,0.2), rgba(255,92,122,0.2)), #0B1226; color: #FF7A93; border: 2.5px solid rgba(255,92,122,0.6); }
+.chip.good { background: linear-gradient(rgba(0,195,154,0.2), rgba(0,195,154,0.2)), #0B1226; color: #3BE0B4; border: 2.5px solid rgba(0,195,154,0.6); }
+
+/* telefono grande, tagliato in basso */
+#phone { position: absolute; left: 150px; top: 540px; width: 780px; height: 1480px; border-radius: 92px; padding: 16px; transform-origin: 50% 36%;
+  background: linear-gradient(145deg, #2a3558, #0b1122); box-shadow: 0 60px 140px rgba(0,0,0,0.65), 0 0 0 2px rgba(232,240,255,0.16); }
+.scr { position: relative; width: 100%; height: 100%; border-radius: 78px; overflow: hidden; background: #fff; color: #111827; }
+.island { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 150px; height: 44px; border-radius: 24px; background: #0b1122; z-index: 150; }
+.layer { position: absolute; inset: 0; background: #fff; opacity: 0; overflow: hidden; }
+.ubar { padding: 84px 24px 16px; background: #f3f4f6; }
+.url { background: #fff; border-radius: 999px; padding: 16px 24px; font-size: 26px; color: #4b5563; display: flex; gap: 12px; align-items: center; white-space: nowrap; }
+.snav { display: flex; justify-content: space-between; align-items: center; padding: 26px 34px 18px; font-weight: 700; font-size: 32px; letter-spacing: -0.01em; }
+.burger { width: 36px; height: 24px; border-top: 4px solid #111; border-bottom: 4px solid #111; position: relative; }
+.burger:after { content: ''; position: absolute; left: 0; right: 0; top: 6px; border-top: 4px solid #111; }
+
+/* 1. sito vecchio: il numero è dentro un'immagine */
+.banner { margin: 8px 28px 0; height: 400px; border-radius: 6px; position: relative; overflow: hidden; color: #fff;
+  background: radial-gradient(circle at 86% 22%, rgba(255,176,0,0.6), transparent 38%), linear-gradient(115deg, #0a2a5c 0%, #1456b8 55%, #e8731a 100%); }
+.banner .bk { position: absolute; left: 30px; top: 34px; font-size: 23px; font-weight: 800; letter-spacing: 0.14em; color: #ffd27a; }
+.banner .bt { position: absolute; left: 30px; top: 76px; width: 460px; font-size: 50px; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase; text-shadow: 0 3px 0 rgba(0,0,0,0.35); }
+.banner .bn { position: absolute; left: 30px; bottom: 38px; display: flex; align-items: center; gap: 16px; font-size: 64px; font-weight: 800; letter-spacing: -0.01em; text-shadow: 0 3px 0 rgba(0,0,0,0.35); white-space: nowrap; }
+.banner svg.art { position: absolute; right: 26px; top: 46px; }
+.otext { padding: 30px 34px; }
+.otext h3 { font-size: 40px; letter-spacing: -0.02em; margin-bottom: 22px; }
+.otext i { display: block; height: 16px; border-radius: 8px; background: #e5e7eb; margin-bottom: 16px; }
+#lp { position: absolute; inset: 0; z-index: 30; opacity: 0; background: rgba(40,40,48,0.38); backdrop-filter: blur(14px); }
+#lp .lpimg { position: absolute; left: 28px; top: 230px; width: 692px; height: 400px; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.35); }
+#lp .lpimg .banner { margin: 0; height: 100%; border-radius: 0; }
+#lp .menu { position: absolute; left: 28px; top: 664px; width: 540px; background: rgba(250,250,252,0.97); border-radius: 28px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+#lp .mi { display: flex; justify-content: space-between; align-items: center; padding: 26px 32px; font-size: 33px; color: #111; border-bottom: 1.5px solid rgba(0,0,0,0.09); }
+#lp .mi:last-child { border-bottom: 0; }
+
+/* 2. tastierino */
+.dnum { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font-size: 96px; font-weight: 400; letter-spacing: 0.01em; color: #111; height: 120px; }
+.caret { display: inline-block; width: 5px; height: 86px; background: #2563eb; vertical-align: -10px; margin-left: 6px; }
+.dadd { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 28px; color: #2563eb; opacity: 0; }
+.del { position: absolute; right: 40px; top: 214px; width: 84px; height: 64px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+.keys { position: absolute; left: 74px; top: 420px; display: grid; grid-template-columns: repeat(3, 170px); gap: 34px 45px; }
+.key { width: 170px; height: 170px; border-radius: 50%; background: #e5e7eb; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.key b { font-size: 70px; font-weight: 400; line-height: 1; } .key small { font-size: 18px; letter-spacing: 0.2em; font-weight: 700; color: #374151; margin-top: 4px; height: 20px; }
+.key.on { background: #a3a9b4; }
+.dimov { position: absolute; inset: 0; background: #0b1122; opacity: 0; z-index: 20; }
+
+/* 3. sito fatto per il telefono */
+.hero2 { margin: 8px 28px 0; height: 330px; border-radius: 28px; position: relative; overflow: hidden; color: #fff;
+  background: radial-gradient(circle at 80% 28%, rgba(253,230,138,0.9) 0 5%, transparent 26%), linear-gradient(135deg, #0f3b57, #13698f 60%, #22a3c4); }
+.hero2 h4 { position: absolute; left: 32px; bottom: 82px; width: 520px; font-size: 48px; line-height: 1.04; font-weight: 700; letter-spacing: -0.02em; }
+.hero2 p { position: absolute; left: 32px; bottom: 32px; font-size: 25px; opacity: 0.88; }
+.callbtn { margin: 30px 28px 0; height: 130px; border-radius: 28px; background: #16a34a; color: #fff; display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 48px; font-weight: 700; letter-spacing: -0.01em; }
+.wabtn { margin: 20px 28px 0; height: 112px; border-radius: 28px; border: 3px solid #16a34a; color: #15803d; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 40px; font-weight: 700; }
+.glines { padding: 30px 34px; } .glines i { display: block; height: 16px; border-radius: 8px; background: #eef0f3; margin-bottom: 16px; }
+#al { position: absolute; inset: 0; z-index: 30; background: rgba(0,0,0,0.34); opacity: 0; }
+#al .box { position: absolute; left: 84px; right: 84px; top: 470px; background: rgba(248,248,250,0.98); border-radius: 38px; overflow: hidden; text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,0.35); }
+#al .box b { display: block; padding: 42px 20px 8px; font-size: 46px; letter-spacing: -0.01em; }
+#al .box small { display: block; font-size: 27px; color: #6b7280; padding-bottom: 34px; }
+#al .bts { display: flex; border-top: 1.5px solid #d1d5db; }
+#al .bts span { flex: 1; padding: 32px 0; font-size: 38px; color: #2563eb; }
+#al .bts span + span { border-left: 1.5px solid #d1d5db; font-weight: 700; color: #16a34a; }
+
+/* 4. chiamata in corso */
+.callscr { background: radial-gradient(circle at 50% 22%, #2f6f56, transparent 55%), linear-gradient(170deg, #1d2b3a, #0b1220); color: #fff; }
+.cav { position: absolute; left: 50%; top: 210px; width: 230px; height: 230px; margin-left: -115px; border-radius: 50%; background: linear-gradient(135deg, #0ea5e9, #16a34a); display: flex; align-items: center; justify-content: center; font-size: 84px; font-weight: 700; z-index: 2; }
+.ring { position: absolute; left: 50%; top: 325px; width: 230px; height: 230px; margin: -115px 0 0 -115px; border-radius: 50%; border: 5px solid rgba(74,222,128,0.8); }
+.cname { position: absolute; left: 0; right: 0; top: 490px; text-align: center; font-size: 64px; font-weight: 600; letter-spacing: -0.02em; }
+.cstat { position: absolute; left: 0; right: 0; top: 578px; text-align: center; font-size: 36px; color: rgba(255,255,255,0.78); }
+.cctl { position: absolute; left: 84px; right: 84px; top: 720px; display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; }
+.cctl .cb { width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: center; }
+.cctl small { display: block; text-align: center; font-size: 23px; margin-top: 12px; color: rgba(255,255,255,0.82); }
+.cend { position: absolute; left: 50%; top: 1010px; width: 150px; height: 150px; margin-left: -75px; border-radius: 50%; background: #ef4444; display: flex; align-items: center; justify-content: center; }
+
+/* 5. contatti */
+.ctitle { padding: 8px 34px 20px; font-size: 54px; font-weight: 700; letter-spacing: -0.02em; }
+.crow { margin: 0 28px 18px; height: 140px; border-radius: 28px; border: 3px solid #e5e7eb; display: flex; align-items: center; gap: 24px; padding: 0 26px; }
+.crow .ci { width: 88px; height: 88px; border-radius: 24px; display: flex; align-items: center; justify-content: center; flex: none; }
+.crow b { display: block; font-size: 36px; font-weight: 700; letter-spacing: -0.01em; } .crow small { display: block; font-size: 25px; color: #6b7280; margin-top: 4px; }
+.crow .ok { margin-left: auto; width: 58px; height: 58px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; opacity: 0; flex: none; }
+.crow.on { border-color: #16a34a; background: #f0fdf4; }
+
+/* tocchi */
+.tap { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 6px solid rgba(0,229,255,0.95); box-shadow: 0 0 0 22px rgba(0,229,255,0.2); opacity: 0; z-index: 200; }
+.tap.bad { border-color: rgba(255,92,122,0.95); box-shadow: 0 0 0 22px rgba(255,92,122,0.22); }
+.finger { position: absolute; width: 86px; height: 86px; margin: -43px 0 0 -43px; border-radius: 50%; background: rgba(255,255,255,0.93); box-shadow: 0 6px 22px rgba(0,0,0,0.4), 0 0 0 4px rgba(15,23,42,0.16); opacity: 0; z-index: 201; }
+.hold { position: absolute; width: 176px; height: 176px; margin: -88px 0 0 -88px; border-radius: 50%; z-index: 199; opacity: 0;
+  -webkit-mask: radial-gradient(circle, transparent 74px, #000 76px); mask: radial-gradient(circle, transparent 74px, #000 76px); }
+
+/* chiusura */
+#cta { position: absolute; left: 80px; right: 130px; top: 470px; opacity: 0; }
+#cta .brand { display: flex; align-items: center; gap: 26px; font-size: 52px; font-weight: 500; letter-spacing: -0.01em; }
+#cta .brand img { height: 84px; }
+#cta h2 { margin-top: 90px; font-size: 92px; font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; }
+#cta .bar { width: 150px; height: 10px; border-radius: 10px; background: linear-gradient(90deg, #5FD98C, #1BC0C9, #0A6CF0); margin: 60px 0 56px; }
+#cta .btn { display: inline-flex; padding: 34px 50px; font-size: 46px; font-weight: 500; background: #00E5FF; color: #050714; }
+#cta .mail { margin-top: 36px; font-family: 'Martian Mono', monospace; font-size: 30px; letter-spacing: 0.04em; color: rgba(232,240,255,0.75); }
+#cover { position: absolute; left: 80px; right: 130px; top: 320px; font-size: 92px; font-weight: 600; line-height: 1.03; letter-spacing: -0.04em; display: none; }
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="glow" id="gB"></div><div class="glow" id="gR"></div><div class="glow" id="gG"></div>
+
+<div class="cap" id="c1">Il cliente tocca<br>il tuo <em>numero.</em></div>
+<div class="cap" id="c2">Non succede<br><em class="red">niente.</em></div>
+<div class="cap" id="c3">Prova a <em>copiarlo.</em></div>
+<div class="cap" id="c4">Lo deve scrivere<br><em>a memoria…</em></div>
+<div class="cap" id="c5">…e alla fine<br><em class="red">ci rinuncia.</em></div>
+<div class="cap" id="c6">Bastava<br><em>un pulsante.</em></div>
+<div class="cap" id="c7">Un <em>tocco.</em></div>
+<div class="cap" id="c8">E ti sta già<br><em>chiamando.</em></div>
+<div class="cap" id="c9">Vale anche per<br><em>WhatsApp e mail.</em></div>
+<div id="cover">Il tuo numero<br><em class="red">non si tocca?</em></div>
+
+<div class="chip bad" id="kImg" style="top:590px"><span>✕</span>È un'immagine</div>
+<div class="chip bad" id="kAsk"><span>✕</span>Com'era il resto?</div>
+<div class="chip bad" id="kLost"><span>✕</span>Cliente perso</div>
+<div class="chip good" id="kOk" style="top:1450px"><span>✓</span>Numero cliccabile</div>
+
+<div id="phone"><div class="scr"><div class="island"></div>
+
+  <div class="layer" id="L1">
+    <div class="ubar"><div class="url"><svg width="20" height="22" viewBox="0 0 16 18"><rect x="1" y="8" width="14" height="10" rx="2" fill="#6b7280"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#6b7280" stroke-width="2"/></svg>latuaazienda.it</div></div>
+    <div class="snav"><span>La tua azienda</span><span class="burger"></span></div>
+    <div class="banner" id="ban">
+      <div class="bk">IMPIANTI TERMOIDRAULICI</div>
+      <div class="bt">Pronto intervento caldaie</div>
+      <svg class="art" width="150" height="190" viewBox="0 0 150 190"><path d="M75 8c18 34 52 50 52 98a52 52 0 0 1-104 0c0-30 18-44 26-66 8 18 14 26 22 30 4-22 2-40 4-62z" fill="#ffb020"/><path d="M75 84c10 18 26 28 26 50a26 26 0 0 1-52 0c0-14 8-22 12-32 4 8 8 12 12 14 2-10 0-20 2-32z" fill="#fff3c4"/></svg>
+      <div class="bn" id="num"><svg width="58" height="58" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0331 000000</div>
+    </div>
+    <div class="otext"><h3>Benvenuti nel nostro sito</h3><i style="width:94%"></i><i style="width:86%"></i><i style="width:90%"></i><i style="width:72%"></i><i style="width:88%"></i></div>
+    <div id="lp">
+      <div class="lpimg"><div class="banner">
+        <div class="bk">IMPIANTI TERMOIDRAULICI</div><div class="bt">Pronto intervento caldaie</div>
+        <svg class="art" width="150" height="190" viewBox="0 0 150 190"><path d="M75 8c18 34 52 50 52 98a52 52 0 0 1-104 0c0-30 18-44 26-66 8 18 14 26 22 30 4-22 2-40 4-62z" fill="#ffb020"/><path d="M75 84c10 18 26 28 26 50a26 26 0 0 1-52 0c0-14 8-22 12-32 4 8 8 12 12 14 2-10 0-20 2-32z" fill="#fff3c4"/></svg>
+        <div class="bn"><svg width="58" height="58" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>0331 000000</div>
+      </div></div>
+      <div class="menu" id="menu">
+        <div class="mi">Salva in Foto<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div>
+        <div class="mi">Copia<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></div>
+        <div class="mi">Condividi…<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer" id="L3">
+    <div class="dnum"><span id="dig"></span><span class="caret" id="caret"></span></div>
+    <div class="dadd" id="dadd">Aggiungi numero</div>
+    <div class="del" id="del"><svg width="70" height="50" viewBox="0 0 70 50"><path d="M22 4h42a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H22L2 25z" fill="#6b7280"/><path d="M32 15l20 20M52 15L32 35" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
+    <div class="keys">
+      <div class="key" id="k1"><b>1</b><small></small></div><div class="key" id="k2"><b>2</b><small>ABC</small></div><div class="key" id="k3"><b>3</b><small>DEF</small></div>
+      <div class="key" id="k4"><b>4</b><small>GHI</small></div><div class="key" id="k5"><b>5</b><small>JKL</small></div><div class="key" id="k6"><b>6</b><small>MNO</small></div>
+      <div class="key" id="k7"><b>7</b><small>PQRS</small></div><div class="key" id="k8"><b>8</b><small>TUV</small></div><div class="key" id="k9"><b>9</b><small>WXYZ</small></div>
+      <div class="key"><b>*</b><small></small></div><div class="key" id="k0"><b>0</b><small>+</small></div><div class="key"><b>#</b><small></small></div>
+    </div>
+    <div class="dimov" id="dimov"></div>
+  </div>
+
+  <div class="layer" id="L2">
+    <div class="ubar"><div class="url"><svg width="20" height="22" viewBox="0 0 16 18"><rect x="1" y="8" width="14" height="10" rx="2" fill="#6b7280"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#6b7280" stroke-width="2"/></svg>latuaazienda.it</div></div>
+    <div class="snav"><span>La tua azienda</span><span class="burger"></span></div>
+    <div class="hero2"><h4>Impianti termoidraulici e caldaie</h4><p>Assistenza nell'Alto Milanese</p></div>
+    <div class="callbtn" id="callbtn"><svg width="56" height="56" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Chiama ora</div>
+    <div class="wabtn"><svg width="46" height="46" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M8.4 7.6c.3-.3.7-.3.9 0l1.1 1.6c.2.3.2.7-.1 1l-.6.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.3-.3.7-.3 1-.1l1.6 1.1c.3.2.3.6 0 .9l-.8.8c-.5.5-1.3.6-2 .3-2.3-1-4.1-2.8-5.1-5.1-.3-.7-.2-1.5.3-2z" fill="#fff"/></svg>Scrivici su WhatsApp</div>
+    <div class="glines"><i style="width:92%"></i><i style="width:80%"></i><i style="width:86%"></i></div>
+    <div id="al"><div class="box"><b>0331 000000</b><small>La tua azienda</small><div class="bts"><span>Annulla</span><span id="alCall">Chiama</span></div></div></div>
+  </div>
+
+  <div class="layer callscr" id="L4">
+    <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+    <div class="cav">LA</div>
+    <div class="cname">La tua azienda</div>
+    <div class="cstat" id="cstat">Chiamata in corso…</div>
+    <div class="cctl">
+      <div><div class="cb"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><small>muto</small></div>
+      <div><div class="cb"><svg width="60" height="60" viewBox="0 0 24 24" fill="#fff"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/><circle cx="6" cy="18" r="1.8"/><circle cx="12" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg></div><small>tastiera</small></div>
+      <div><div class="cb"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></svg></div><small>vivavoce</small></div>
+    </div>
+    <div class="cend"><svg width="70" height="70" viewBox="0 0 24 24" fill="#fff" style="transform:rotate(135deg)"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
+  </div>
+
+  <div class="layer" id="L5">
+    <div class="ubar"><div class="url"><svg width="20" height="22" viewBox="0 0 16 18"><rect x="1" y="8" width="14" height="10" rx="2" fill="#6b7280"/><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#6b7280" stroke-width="2"/></svg>latuaazienda.it/contatti</div></div>
+    <div class="snav"><span>La tua azienda</span><span class="burger"></span></div>
+    <div class="ctitle">Contatti</div>
+    <div class="crow" id="r_tel"><span class="ci" style="background:#dcfce7"><svg width="48" height="48" viewBox="0 0 24 24" fill="#16a34a"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><b>Chiama</b><small>0331 000000</small></div><span class="ok">✓</span></div>
+    <div class="crow" id="r_wa"><span class="ci" style="background:#dcfce7"><svg width="52" height="52" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#22c55e"/><path d="M8.4 7.6c.3-.3.7-.3.9 0l1.1 1.6c.2.3.2.7-.1 1l-.6.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.3-.3.7-.3 1-.1l1.6 1.1c.3.2.3.6 0 .9l-.8.8c-.5.5-1.3.6-2 .3-2.3-1-4.1-2.8-5.1-5.1-.3-.7-.2-1.5.3-2z" fill="#fff"/></svg></span><div><b>WhatsApp</b><small>apre la chat</small></div><span class="ok">✓</span></div>
+    <div class="crow" id="r_mail"><span class="ci" style="background:#dbeafe"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>Mail</b><small>info@latuaazienda.it</small></div><span class="ok">✓</span></div>
+    <div class="crow" id="r_map"><span class="ci" style="background:#fee2e2"><svg width="48" height="48" viewBox="0 0 24 24" fill="#ef4444"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><div><b>Indirizzo</b><small>apre la mappa</small></div><span class="ok">✓</span></div>
+  </div>
+
+  <div class="hold" id="hold"></div><div class="finger" id="finger"></div><div class="tap" id="tap"></div>
+</div></div>
+
+<div class="pl" id="pl1" style="top:560px">Un numero<br>che non si tocca</div>
+<div class="pl" id="pl2" style="top:790px"><em class="red">è un cliente<br>che non chiama.</em></div>
+
+<div id="cta">
+  <div class="brand"><img src="{{LOGO}}">Comi Digital</div>
+  <h2>Prova ora:<br><em>apri il tuo sito dal telefono.</em></h2>
+  <div class="bar"></div>
+  <div class="btn">Scrivici in DM →</div>
+  <div class="mail">info@comidigital.com</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const out3 = x => 1 - Math.pow(1 - clamp(x), 3);
+const io = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+function vis(t, a, b, fi = 0.14, fo = 0.1) {
+  if (t < a || t > b) return 0;
+  const i = fi ? clamp((t - a) / fi) : 1, o = fo ? clamp((b - t) / fo) : 1;
+  return Math.min(i, o);
+}
+function show(el, v, dy = 28) { el.style.opacity = v; el.style.transform = `translateY(${(1 - out3(v)) * dy}px)`; }
+// i livelli entrano da destra; quelli successivi stanno sopra
+function layer(id, t, a, b, dur = 0.3) {
+  const el = $(id);
+  if (t < a || t >= b + dur) { el.style.opacity = 0; return; }
+  el.style.opacity = 1;
+  el.style.zIndex = 5 + Math.round(Math.max(a, 0) * 10);
+  el.style.transform = a <= 0 ? "none" : `translateX(${(1 - io((t - a) / dur)) * 100}%)`;
+}
+const SCR = () => document.querySelector(".scr");
+function pos(el) {
+  let x = 0, y = 0, e = el; const s = SCR();
+  while (e && e !== s) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+  return [x + el.offsetWidth / 2, y + el.offsetHeight / 2];
+}
+const lerp = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+function finger(p, op, pressed) {
+  const f = $("finger"); f.style.left = p[0] + "px"; f.style.top = p[1] + "px"; f.style.opacity = op;
+  f.style.transform = `scale(${pressed ? 0.8 : 1})`;
+  const h = $("hold"); h.style.left = p[0] + "px"; h.style.top = p[1] + "px";
+}
+function ripple(p, k, bad) {
+  const r = $("tap"); r.className = "tap" + (bad ? " bad" : "");
+  r.style.left = p[0] + "px"; r.style.top = p[1] + "px";
+  r.style.opacity = k >= 0 && k <= 1 ? 1 - k : 0;
+  r.style.transform = `scale(${0.45 + k * 1.0})`;
+}
+function lastTap(t, list) { let t0 = null; for (const x of list) if (x <= t) t0 = x; return t0; }
+
+const CAPS = [["c1", -1, 1.1, 0, 0.08], ["c2", 1.1, 2.2], ["c3", 2.2, 3.6], ["c4", 3.6, 5.2], ["c5", 5.2, 6.4],
+              ["c6", 6.4, 7.8], ["c7", 7.8, 9.3], ["c8", 9.3, 11.0], ["c9", 11.0, 13.0, 0.14, 0.2]];
+const FAIL = [-0.14, 0.4, 0.76, 1.1, 1.42, 1.7, 1.96];
+const DIGS = "03310", DT = [3.82, 3.98, 4.14, 4.3, 4.5], BK = [5.3, 5.4, 5.5, 5.6, 5.7];
+const ROWS = [["r_tel", 11.35], ["r_wa", 11.8], ["r_mail", 12.25], ["r_map", 12.7]];
+
+window.SCENES = [[0, 2.2], [2.2, 3.6], [3.6, 5.2], [5.2, 6.4], [6.4, 7.8], [7.8, 9.3], [9.3, 11.0], [11.0, 13.0], [13.0, 15.2], [15.2, 17.6]];
+
+window.setT = function (t) {
+  $("cover").style.display = "none";
+  CAPS.forEach(([id, a, b, fi, fo]) => show($(id), vis(t, a, b, fi === undefined ? 0.14 : fi, fo === undefined ? 0.1 : fo)));
+
+  // aloni: rosso quando va male, verde quando funziona
+  $("gR").style.opacity = clamp(1 - (t - 6.3) / 0.3) * clamp((13.2 - t) / 0.3);
+  $("gG").style.opacity = clamp((t - 6.3) / 0.3) * clamp((13.2 - t) / 0.4);
+  $("gB").style.opacity = clamp((t - 12.9) / 0.5);
+
+  // 1. sito vecchio
+  layer("L1", t, 0, 3.6);
+  const lp = clamp((t - 2.62) / 0.16);
+  $("lp").style.opacity = t < 3.9 ? lp : 0;
+  $("lp").querySelector(".lpimg").style.transform = `scale(${1 - 0.04 * out3(lp)})`;
+  $("menu").style.transform = `translateY(${(1 - out3(lp)) * 30}px) scale(${0.9 + 0.1 * out3(lp)})`;
+  $("menu").style.transformOrigin = "0 0";
+  show($("kImg"), vis(t, 2.95, 3.55), 20);
+
+  // 2. tastierino: scrive a memoria, poi cancella
+  layer("L3", t, 3.6, 6.4);
+  let n = DT.filter(x => x <= t).length;
+  if (t >= BK[0]) n = Math.max(0, DIGS.length - BK.filter(x => x <= t).length);
+  const d = DIGS.slice(0, n);
+  $("dig").textContent = d.length > 4 ? d.slice(0, 4) + " " + d.slice(4) : d;
+  $("caret").style.opacity = (t < 4.55 || Math.floor(t * 3.4) % 2 === 0) ? 1 : 0;
+  $("dadd").style.opacity = n > 0 ? 1 : 0;
+  $("del").style.opacity = n > 0 ? 1 : 0;
+  document.querySelectorAll(".key").forEach(k => k.classList.remove("on"));
+  DT.forEach((x, i) => { if (t >= x && t < x + 0.13 && t < BK[0]) $("k" + DIGS[i]).classList.add("on"); });
+  show($("kAsk"), vis(t, 4.6, 5.15), 20);
+  $("dimov").style.opacity = 0.8 * clamp((t - 5.85) / 0.45);
+  show($("kLost"), vis(t, 5.85, 6.35), 20);
+
+  // 3. sito fatto per il telefono
+  layer("L2", t, 6.4, 9.3);
+  const pulse = t > 6.7 && t < 8.0 ? 0.5 + 0.5 * Math.sin((t - 6.7) * 7) : 0;
+  $("callbtn").style.boxShadow = `0 0 0 ${10 * pulse}px rgba(22,163,74,${0.35 * pulse}), 0 10px 30px rgba(22,163,74,0.35)`;
+  $("callbtn").style.filter = t > 8.02 && t < 8.18 ? "brightness(0.85)" : "none";
+  show($("kOk"), vis(t, 6.85, 7.75), 20);
+  const al = t < 9.0 ? clamp((t - 8.22) / 0.16) : 1 - clamp((t - 9.0) / 0.15);
+  $("al").style.opacity = al;
+  $("al").querySelector(".box").style.transform = `scale(${0.88 + 0.12 * out3(al)})`;
+
+  // 4. chiamata in corso
+  layer("L4", t, 9.3, 11.0);
+  const sec = Math.floor(t - 9.0);
+  $("cstat").textContent = t < 10.0 ? "Chiamata in corso…" : `00:0${Math.min(9, sec)}`;
+  [["r1", 0], ["r2", 0.6]].forEach(([id, off]) => {
+    const k = ((t - 9.3 + off) % 1.2) / 1.2;
+    $(id).style.opacity = t > 9.3 ? 0.9 * (1 - k) : 0; $(id).style.transform = `scale(${1 + k * 0.9})`;
+  });
+
+  // 5. contatti
+  layer("L5", t, 11.0, 13.4);
+  ROWS.forEach(([id, t0]) => {
+    const on = t >= t0 + 0.08;
+    $(id).classList.toggle("on", on);
+    const ok = $(id).querySelector(".ok"); ok.style.opacity = clamp((t - t0 - 0.08) / 0.15);
+    ok.style.transform = `scale(${0.6 + 0.4 * out3((t - t0 - 0.08) / 0.2)})`;
+  });
+
+  // dito e tocchi
+  $("hold").style.opacity = 0; finger([0, 0], 0, false); ripple([0, 0], -1, false);
+  if (t < 2.2) {                                   // tocca il numero, niente
+    const p = pos($("num")); p[0] += 130; const t0 = lastTap(t, FAIL);
+    finger(p, 1, t0 !== null && t - t0 < 0.1);
+    if (t0 !== null) ripple(p, (t - t0) / 0.38, true);
+  } else if (t < 2.8) {                            // tiene premuto
+    const p = pos($("num")); p[0] += 130;
+    finger(p, 1 - clamp((t - 2.66) / 0.12), true);
+    const h = $("hold"), k = clamp((t - 2.22) / 0.4);
+    h.style.opacity = t < 2.66 ? 1 : 0;
+    h.style.background = `conic-gradient(rgba(0,229,255,0.95) ${k * 360}deg, rgba(255,255,255,0.18) 0)`;
+  } else if (t >= 3.72 && t < 4.75) {               // tastierino
+    const i = Math.max(0, DT.filter(x => x <= t + 0.08).length - 1);
+    const p = pos($("k" + DIGS[i]));
+    finger(p, Math.min(clamp((t - 3.72) / 0.08), clamp((4.75 - t) / 0.12)), DT.some(x => t >= x && t < x + 0.1));
+  } else if (t >= 5.2 && t < 5.85) {               // cancella
+    const p = pos($("del")); const t0 = lastTap(t, BK);
+    finger(p, Math.min(clamp((t - 5.2) / 0.08), clamp((5.85 - t) / 0.1)), t0 !== null && t - t0 < 0.06);
+  } else if (t >= 7.85 && t < 9.15) {              // Chiama ora, poi Chiama
+    const a = pos($("callbtn")), b = pos($("alCall"));
+    const p = t < 8.4 ? a : lerp(a, b, io((t - 8.4) / 0.32));
+    finger(p, Math.min(clamp((t - 7.85) / 0.1), clamp((9.15 - t) / 0.12)), (t >= 8.04 && t < 8.14) || (t >= 8.8 && t < 8.9));
+    if (t >= 8.04 && t < 8.5) ripple(a, (t - 8.04) / 0.4, false);
+    if (t >= 8.8) ripple(b, (t - 8.8) / 0.35, false);
+  } else if (t >= 11.15 && t < 13.0) {              // contatti, uno dopo l'altro
+    let i = 0; ROWS.forEach(([id, t0], j) => { if (t >= t0 - 0.2) i = j; });
+    const prev = pos($(ROWS[Math.max(0, i - 1)][0])), cur = pos($(ROWS[i][0]));
+    const k = i === 0 ? 1 : io((t - (ROWS[i][1] - 0.2)) / 0.15);
+    const p = lerp(prev, cur, k); p[0] += 170;
+    const t0 = ROWS[i][1];
+    finger(p, Math.min(clamp((t - 11.15) / 0.1), clamp((12.95 - t) / 0.12)), t >= t0 && t < t0 + 0.1);
+    if (t >= t0 && t < t0 + 0.4) ripple(p, (t - t0) / 0.4, false);
+  }
+
+  // telefono: zoom all'inizio, scossa, uscita
+  const ph = $("phone");
+  const z = t < 1.2 ? 1.1 - 0.1 * out3(t / 1.2) : 1;
+  const sh = t > 1.4 && t < 1.95 ? 12 * Math.sin((t - 1.4) * 60) * (1 - (t - 1.4) / 0.55) : 0;
+  const pv = 1 - clamp((t - 13.0) / 0.45);
+  ph.style.opacity = pv;
+  ph.style.transform = `translate(${sh}px, ${(1 - pv) * 140}px) scale(${z * (0.94 + 0.06 * pv)})`;
+
+  // frase finale e chiusura
+  show($("pl1"), vis(t, 13.25, 15.05, 0.3, 0.2), 40);
+  show($("pl2"), vis(t, 13.85, 15.05, 0.3, 0.2), 40);
+  show($("cta"), vis(t, 15.25, 99, 0.4, 0), 50);
+};
+
+window.setCover = function () {
+  window.setT(0.22);
+  CAPS.forEach(([id]) => { $(id).style.opacity = 0; });
+  $("cover").style.display = "block";
+};
+window.setT(0);
+</script>
+</body></html>

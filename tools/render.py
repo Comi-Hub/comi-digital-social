@@ -84,20 +84,59 @@ h2 { font-weight: 500; font-size: 80px; line-height: 1.05; letter-spacing: -0.03
 .v .ctas { margin-top: 40px; }
 .v .btn { font-size: 32px; padding: 24px 34px; }
 .ctas.h { flex-direction: row; gap: 18px; align-items: center; margin-top: 36px; }
+.btn svg { flex: none; }
 """
 
 
-def slide_html(s, idx, total, reel=False):
+BOOKMARK = ('<svg width="30" height="34" viewBox="0 0 24 28"><path d="M4 2.5h16v23l-8-6-8 6z" fill="none" stroke="currentColor" '
+            'stroke-width="2.8" stroke-linejoin="round"/></svg>')
+
+
+def accent_css(hexcol):
+    """Tinta di accento del carosello: aloni, etichette, chip e bordi dei mockup (logo, font e numeri restano del brand)."""
+    h = hexcol.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    rgb = f"{r},{g},{b}"
+    return f"""
+.bg {{ background:
+    radial-gradient(circle at 100% 0%, rgba({rgb},0.16), transparent 42%),
+    radial-gradient(circle at 0% 100%, rgba({rgb},0.10), transparent 46%),
+    radial-gradient(circle at 50% 72%, rgba({rgb},0.08), transparent 55%),
+    linear-gradient(rgba(232,240,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(232,240,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px,
+    #050714; }}
+.kicker {{ color: {hexcol}; }}
+.cross circle, .cross path {{ stroke: {hexcol}; }}
+.slash {{ background: linear-gradient(rgba({rgb},0), rgba({rgb},0.4), rgba({rgb},0)); }}
+footer .next b {{ color: {hexcol}; }}
+header {{ border-bottom-color: rgba({rgb},0.22); }}
+.chip.info {{ background: linear-gradient(rgba({rgb},0.16), rgba({rgb},0.16)), #0B1226; color: {hexcol}; border-color: rgba({rgb},0.55); }}
+.phone, .win, .search, .sheet, .biz, .zones, .rev, .tasks, .acc-card {{
+  box-shadow: 0 40px 90px rgba(0,0,0,0.55), 0 0 0 1.5px rgba({rgb},0.35), 0 0 140px rgba({rgb},0.20); }}
+.check, .tdl {{ border-color: rgba({rgb},0.35); }}
+.btn.save {{ background: {hexcol}; color: #050714; }}
+"""
+
+
+def buttons(s):
+    if s.get("save"):
+        first = f'<div class="btn primary save">{BOOKMARK}Salva il post</div>'
+        rest = s.get("ctas", [])
+        return [first] + [f'<div class="btn ghost">{c}</div>' for c in rest]
+    return [f'<div class="btn primary">{s["ctas"][0]} →</div>'] + [f'<div class="btn ghost">{c}</div>' for c in s["ctas"][1:]]
+
+
+def slide_html(s, idx, total, reel=False, accent=None):
     kind = s["type"]
     vis = VISUALS[s["visual"]]() if s.get("visual") else ""
     vblock = f'<div class="visual">{vis}</div>' if vis else ""
     if vis and kind == "cta" and s.get("layout") == "split":
-        btns = [f'<div class="btn primary">{s["ctas"][0]} →</div>'] + [f'<div class="btn ghost">{c}</div>' for c in s["ctas"][1:]]
+        btns = buttons(s)
         main = (f'<div class="split"><div class="txt"><div class="kicker mono">{CROSS}{s.get("kicker", "Parliamone")}</div>'
                 f'<h2>{s["title"]}</h2><div class="bar"></div><p class="body">{s["body"]}</p><div class="ctas">{"".join(btns)}</div></div>'
                 f'<div>{vis}</div></div>')
     elif vis and kind == "cta":
-        btns = [f'<div class="btn primary">{s["ctas"][0]} →</div>'] + [f'<div class="btn ghost">{c}</div>' for c in s["ctas"][1:]]
+        btns = buttons(s)
         main = (f'<div class="kicker mono">{CROSS}{s.get("kicker", "Parliamone")}</div><h2>{s["title"]}</h2>'
                 f'{vblock}<div class="ctas h">{"".join(btns)}</div>')
     elif vis and kind == "cover":
@@ -113,14 +152,14 @@ def slide_html(s, idx, total, reel=False):
         main = (f'<div class="num"><em>{s["num"]}</em></div>'
                 f'<h2>{s["title"]}</h2><div class="bar"></div><p class="body">{s["body"]}</p>')
     elif kind == "cta":
-        btns = [f'<div class="btn primary">{s["ctas"][0]} →</div>'] + [f'<div class="btn ghost">{c}</div>' for c in s["ctas"][1:]]
+        btns = buttons(s)
         main = (f'<div class="kicker mono">{CROSS}{s.get("kicker", "Parliamone")}</div>'
                 f'<h2>{s["title"]}</h2><div class="bar"></div><p class="body">{s["body"]}</p><div class="ctas">{"".join(btns)}</div>')
     else:
         raise ValueError(kind)
     # nei reel non si scorre: in basso a destra resta sempre il nome del profilo
     nxt = '<span class="next"><b>/</b>Scorri</span>' if idx < total and not reel else '<span class="next"><b>/</b>@comi_digital</span>'
-    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{FONTS}{CSS}{VCSS}</style></head>
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{FONTS}{CSS}{VCSS}{accent_css(accent) if accent else ""}</style></head>
 <body class="{'v' if vis else ''}"><div class="bg"></div><div class="frame">
 <header><div class="brand">{LOGO}Comi Digital</div><div class="count">{idx}/{total}</div></header>
 <main>{main}</main>
@@ -137,7 +176,7 @@ def main(spec_path, out_dir):
         browser = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         page = browser.new_page(viewport={"width": W, "height": H})
         for i, s in enumerate(slides, 1):
-            page.set_content(slide_html(s, i, len(slides), spec.get("reel", False)))
+            page.set_content(slide_html(s, i, len(slides), spec.get("reel", False), spec.get("accent")))
             page.evaluate("document.fonts.ready")
             page.wait_for_timeout(200)
             page.screenshot(path=str(out / f"{spec['slug']}-{i:02d}.png"))

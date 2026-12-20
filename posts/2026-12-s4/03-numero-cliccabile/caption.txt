@@ -1,0 +1,16 @@
+Il cliente tocca il tuo numero. Non succede niente.
+
+Nel video il numero è dentro un'immagine: per chiamarti il cliente lo deve ricordare e scrivere a mano. A metà si confonde e ci rinuncia. Con un pulsante "Chiama" gli bastava un tocco.
+
+Fai la prova adesso: apri il tuo sito dal telefono e controlla che
+✅ toccando il numero parta la chiamata
+✅ il numero non sia dentro un'immagine
+✅ ci sia un pulsante WhatsApp, se lo usi per lavoro
+✅ toccando la mail si apra l'app della posta
+✅ toccando l'indirizzo si apra la mappa
+
+Hai fatto la prova? Scrivi nei commenti com'è andata 👇
+
+Vuoi un sito che funzioni bene dal telefono? Scrivici in DM o a info@comidigital.com.
+
+#sitiweb #sitoweb #mobilefriendly #webdesign #pmi #altomilanese #legnano #comidigital

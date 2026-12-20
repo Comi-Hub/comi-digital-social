@@ -1,0 +1,13 @@
+{
+  "slug": "01-impiantisti-feste",
+  "accent": "#FFB547",
+  "slides": [
+    {"type": "cover", "kicker": "Impiantisti", "title": "Chiudi per le feste? <em>5 cose da sistemare prima.</em>", "visual": "cover_feste"},
+    {"type": "point", "num": "01", "title": "Su Google risulti aperto?", "body": "Segna i giorni di chiusura negli orari speciali.", "visual": "orari_speciali"},
+    {"type": "point", "num": "02", "title": "Avvisa chi apre il sito", "body": "In alto: giorni di chiusura e orari ridotti.", "visual": "avviso_sito"},
+    {"type": "point", "num": "03", "title": "Guasto urgente: chi chiamo?", "body": "Se fai reperibilità, mettila bene in vista.", "visual": "urgenze"},
+    {"type": "point", "num": "04", "title": "Rispondi anche da chiuso", "body": "Una risposta automatica a chi ti scrive.", "visual": "autorisposta"},
+    {"type": "point", "num": "05", "title": "E anche su WhatsApp", "body": "WhatsApp Business ha il messaggio d'assenza.", "visual": "wa_assenza"},
+    {"type": "cta", "kicker": "Checklist", "title": "Salvala e spunta tutto<br><em>prima del 24.</em>", "save": true, "ctas": ["Scrivici in DM"], "visual": "cta_feste"}
+  ]
+}

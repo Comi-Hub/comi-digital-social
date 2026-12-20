@@ -1,0 +1,13 @@
+{
+  "slug": "02-meccanica-inglese",
+  "accent": "#8EA2FF",
+  "slides": [
+    {"type": "cover", "kicker": "Meccanica di precisione", "title": "Il tuo sito in inglese <em>passa questi 5 controlli?</em>", "visual": "cover_en"},
+    {"type": "point", "num": "01", "title": "Si cambia lingua in un tocco?", "body": "IT · EN in alto, su ogni pagina e da telefono.", "visual": "lingua"},
+    {"type": "point", "num": "02", "title": "Parole del mestiere", "body": "Un buyer riconosce una traduzione parola per parola.", "visual": "glossario"},
+    {"type": "point", "num": "03", "title": "Materiali con la sua sigla", "body": "Sigla EN, numero di materiale ed equivalente AISI.", "visual": "materiali"},
+    {"type": "point", "num": "04", "title": "Contatti per chi chiama dall'estero", "body": "Prefisso +39, orari con il fuso e chi risponde.", "visual": "contatti_en"},
+    {"type": "point", "num": "05", "title": "Anche il modulo in inglese", "body": "Etichette, errori e conferme: tutto tradotto.", "visual": "rfq_en"},
+    {"type": "cta", "kicker": "Checklist", "title": "Salva i 5 controlli<br><em>e prova il tuo sito.</em>", "save": true, "ctas": ["Scrivici in DM"], "visual": "cta_en"}
+  ]
+}
