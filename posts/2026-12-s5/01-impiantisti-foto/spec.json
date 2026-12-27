@@ -1,0 +1,13 @@
+{
+  "slug": "01-impiantisti-foto",
+  "accent": "#FF8F6B",
+  "slides": [
+    {"type": "cover", "kicker": "Impiantisti", "title": "Le foto dei tuoi impianti convincono.<br><em>Se sono fatte bene.</em>", "sub": "5 regole per scattarle col telefono", "visual": "cover_foto"},
+    {"type": "point", "num": "01", "title": "Prima e dopo, stesso punto", "body": "Scatta prima di iniziare e a lavoro finito.", "visual": "prima_dopo"},
+    {"type": "point", "num": "02", "title": "Fai spazio, poi scatta", "body": "Via scale e attrezzi. Meglio con la luce del giorno.", "visual": "ordine"},
+    {"type": "point", "num": "03", "title": "Avvicinati al dettaglio", "body": "Etichette, cavi in ordine: lì si vede la cura.", "visual": "dettaglio"},
+    {"type": "point", "num": "04", "title": "Proteggi il tuo cliente", "body": "Niente volti, targhe o civici. E chiedi il permesso.", "visual": "privacy"},
+    {"type": "point", "num": "05", "title": "Cosa, dove, quando", "body": "Una riga sotto ogni foto: impianto, zona, mese.", "visual": "didascalia"},
+    {"type": "cta", "kicker": "Checklist", "title": "Salvala e usala <em>al prossimo cantiere.</em>", "save": true, "ctas": ["Scrivici in DM"], "visual": "cta_foto"}
+  ]
+}

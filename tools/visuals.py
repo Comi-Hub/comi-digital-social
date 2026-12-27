@@ -1993,4 +1993,290 @@ def v_cta_test():
     return card
 
 
+# ---------- impiantisti: foto dei lavori fatte bene col telefono ----------
+
+CORAL = "#FF8F6B"
+
+VCSS += """
+.ph { position: relative; border-radius: 24px; overflow: hidden; background: #0b1122; flex: none;
+  box-shadow: 0 34px 80px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,143,107,.38), 0 0 120px rgba(255,143,107,.16); }
+.ph > svg { display: block; width: 100%; height: 100%; }
+.ph .tag { position: absolute; left: 16px; top: 16px; z-index: 3; font-family: 'Martian Mono', monospace; font-size: 17px; letter-spacing: .14em; font-weight: 700;
+  padding: 9px 13px; border-radius: 10px; background: rgba(5,7,20,.8); color: #fff; }
+.ph .tag.ko { color: #FF8FA3; } .ph .tag.ok { color: #5BE3BD; }
+.ph .exif { position: absolute; right: 14px; bottom: 12px; z-index: 3; font-family: 'Martian Mono', monospace; font-size: 13px; color: rgba(255,255,255,.92); background: rgba(0,0,0,.5); padding: 5px 9px; border-radius: 7px; }
+.tilt > svg { transform: rotate(6deg) scale(1.22); }
+.cam-top { height: 74px; background: #000; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 22px 10px; color: #fff; font-size: 12px; font-weight: 700; }
+.cam-top .hdr { border: 1.5px solid #fff; border-radius: 5px; padding: 1px 5px; font-size: 10px; letter-spacing: .05em; }
+.cam-vf { position: relative; height: 382px; overflow: hidden; background: #000; }
+.cam-vf > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-8deg) scale(1.3); }
+.cam-vf .grid { position: absolute; inset: 0; background:
+  linear-gradient(90deg, transparent 33%, rgba(255,255,255,.42) 33% 33.4%, transparent 33.4% 66.4%, rgba(255,255,255,.42) 66.4% 66.8%, transparent 66.8%),
+  linear-gradient(transparent 33%, rgba(255,255,255,.42) 33% 33.3%, transparent 33.3% 66.5%, rgba(255,255,255,.42) 66.5% 66.8%, transparent 66.8%); }
+.cam-vf .lvl { position: absolute; left: 50%; top: 50%; width: 130px; height: 3px; margin-left: -65px; }
+.cam-vf .lvl i { position: absolute; top: 0; height: 3px; width: 34px; background: #fff; border-radius: 2px; }
+.cam-vf .lvl i.r { right: 0; }
+.cam-vf .lvl b { position: absolute; left: 30px; right: 30px; top: 0; height: 3px; background: #facc15; transform: rotate(-8deg); border-radius: 2px; }
+.cam-vf .fbox { position: absolute; left: 50%; top: 62%; width: 84px; height: 84px; margin: -42px; border: 2px solid #facc15; }
+.cam-bot { position: absolute; left: 0; right: 0; bottom: 0; top: 456px; background: #000; color: #fff; }
+.cam-modes { display: flex; justify-content: center; gap: 18px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; padding-top: 12px; color: rgba(255,255,255,.7); }
+.cam-modes .on { color: #facc15; }
+.cam-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 28px 0; }
+.cam-row .th { width: 42px; height: 42px; border-radius: 8px; overflow: hidden; border: 1.5px solid rgba(255,255,255,.5); }
+.cam-row .th svg { width: 100%; height: 100%; display: block; }
+.cam-row .sh { width: 64px; height: 64px; border-radius: 50%; border: 4px solid #fff; padding: 4px; }
+.cam-row .sh i { display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff; }
+.cam-row .fl { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
+.lens { position: absolute; width: 330px; height: 330px; border-radius: 50%; overflow: hidden; border: 8px solid #fff; z-index: 5; background: #fff;
+  box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 0 4px rgba(255,143,107,.6), 0 0 90px rgba(255,143,107,.3); }
+.lens svg { width: 100%; height: 100%; display: block; }
+.lens-h { position: absolute; width: 34px; height: 150px; border-radius: 17px; background: linear-gradient(90deg, #4a5366, #1f2533); z-index: 4; transform: rotate(-42deg); box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+.zoomsrc { position: absolute; z-index: 4; border: 3px dashed #FF8F6B; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(5,7,20,.22); }
+.wk-card { margin: 6px 12px 10px; border-radius: 16px; overflow: hidden; border: 1px solid #eef0f3; background: #fff; }
+.wk-card .pic { height: 150px; overflow: hidden; } .wk-card .pic svg { width: 100%; height: 100%; display: block; }
+.wk-card .cp { padding: 10px 13px 12px; } .wk-card .cp b { display: block; font-size: 15.5px; letter-spacing: -0.01em; }
+.wk-card .cp small { display: block; font-size: 12px; color: #6b7280; margin-top: 3px; }
+.wk-card .cp .tags { display: flex; gap: 6px; margin-top: 7px; }
+.wk-card .cp .tags span { font-size: 10.5px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: #fff1ec; color: #c2410c; }
+.fold { position: absolute; width: 330px; background: #fff; border-radius: 22px; overflow: hidden; color: #0f172a; z-index: 6;
+  box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,143,107,.45), 0 0 80px rgba(255,143,107,.18); }
+.fold .fh { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #fff7f3; border-bottom: 1px solid #fde3d8; font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.fold .fh svg { flex: none; }
+.fold .fr { display: flex; align-items: center; gap: 12px; padding: 11px 18px; font-size: 15px; font-family: 'Martian Mono', monospace; color: #334155; border-bottom: 1px solid #f5f6f8; }
+.fold .fr:last-child { border-bottom: 0; }
+.fold .fr i { width: 34px; height: 34px; border-radius: 7px; flex: none; overflow: hidden; } .fold .fr i svg { width: 100%; height: 100%; display: block; }
+.okmsg { position: absolute; z-index: 6; width: 380px; background: #ece5dd; border-radius: 22px; padding: 14px; color: #111827; font-size: 17px; line-height: 1.35;
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,143,107,.45); display: flex; flex-direction: column; gap: 8px; }
+.okmsg .b { background: #dcf8c6; border-radius: 14px 14px 4px 14px; padding: 9px 12px; align-self: flex-end; max-width: 92%; }
+.okmsg .b.in { background: #fff; border-radius: 4px 14px 14px 14px; align-self: flex-start; font-weight: 600; }
+.okmsg .b small { display: block; text-align: right; font-size: 11px; color: #6b7280; margin-top: 2px; font-weight: 400; }
+"""
+
+WIRES = ["#7c4a1e", "#2563eb", "#6b7280", "#111827"]
+
+
+def svg_quadro(messy=False, u="q", vb="0 0 400 500"):
+    """Quadro elettrico visto di fronte: in ordine (canaline, etichette) o vecchio e aggrovigliato."""
+    import random
+    rnd = random.Random(11)
+    d = (f'<defs><linearGradient id="{u}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset="1" stop-color="#c7ccd3"/></linearGradient>'
+         f'<radialGradient id="{u}v" cx=".5" cy=".45" r=".75"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></radialGradient>'
+         f'<linearGradient id="{u}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>')
+    s = f'<rect width="400" height="500" fill="url(#{u}w)"/>'
+    s += '<rect x="46" y="30" width="308" height="440" rx="16" fill="#8f98a3"/>'
+    s += f'<rect x="56" y="40" width="288" height="420" rx="9" fill="{"#e6dfcd" if messy else "#f2f4f6"}"/>'
+    if not messy:
+        labels = [["GENERALE", "", "LUCI", "PRESE", "CUCINA", "FORNO", "LAVAT.", "BOX", "GIARD."],
+                  ["CLIMA", "PdC", "BOLL.", "FV", "ACCUM.", "AUTO", "CALD.", "SPD", "RIS."],
+                  ["SALA", "CAMERE", "BAGNI", "STUDIO", "CANT.", "SCALE", "TAPP.", "EST.", "RIS."]]
+        for r in range(3):
+            y0 = 52 + r * 136
+            s += f'<rect x="66" y="{y0}" width="268" height="24" rx="3" fill="#b7bec7"/>'
+            s += "".join(f'<rect x="{sx}" y="{y0 + 4}" width="5" height="16" rx="1" fill="#a1a9b3"/>' for sx in range(72, 330, 12))
+            s += f'<rect x="62" y="{y0 + 70}" width="276" height="10" fill="#c3c9d0"/>'
+            i = 0
+            while i < 9:
+                x = 70 + i * 29
+                w = 56 if (r == 0 and i == 0) else 27
+                for k in range(2 if w > 30 else 1):
+                    cx = x + 13 + k * 29
+                    s += f'<line x1="{cx}" y1="{y0 + 24}" x2="{cx}" y2="{y0 + 46}" stroke="{WIRES[(i + k + r) % 4]}" stroke-width="3.2"/>'
+                s += f'<rect x="{x}" y="{y0 + 44}" width="{w}" height="70" rx="3" fill="#fbfcfd" stroke="#cfd5dc" stroke-width="1.5"/>'
+                s += f'<circle cx="{x + w / 2:.1f}" cy="{y0 + 52}" r="3" fill="#9aa3ad"/><circle cx="{x + w / 2:.1f}" cy="{y0 + 106}" r="3" fill="#9aa3ad"/>'
+                s += f'<rect x="{x + w / 2 - 5:.1f}" y="{y0 + 68}" width="10" height="20" rx="2" fill="{"#1d4ed8" if w > 30 else "#1f2937"}"/>'
+                if w > 30:
+                    s += f'<circle cx="{x + 44}" cy="{y0 + 96}" r="5" fill="#facc15"/>'
+                i += 2 if w > 30 else 1
+            s += f'<rect x="68" y="{y0 + 117}" width="264" height="14" fill="#fff" stroke="#e2e6ea"/>'
+            for j, lab in enumerate(labels[r]):
+                if lab:
+                    cx = 70 + j * 29 + (28 if (r == 0 and j == 0) else 13.5)
+                    s += (f'<text x="{cx}" y="{y0 + 127.5}" font-size="6.4" font-weight="700" text-anchor="middle" '
+                          f'font-family="Instrument Sans" fill="#334155">{lab}</text>')
+        s += f'<rect width="400" height="500" fill="url(#{u}l)"/>'
+    else:
+        for r, y0 in enumerate([118, 268]):
+            s += f'<rect x="62" y="{y0 + 26}" width="276" height="10" fill="#b5ab95"/>'
+            for i in range(9):
+                if (r, i) in [(0, 3), (1, 6), (1, 7)]:
+                    s += f'<rect x="{70 + i * 29}" y="{y0}" width="27" height="70" fill="#2f2a22" opacity=".85"/>'
+                    continue
+                dy = rnd.randint(-4, 4)
+                col = rnd.choice(["#efe6cc", "#f4f1e8", "#e8dcbc"])
+                x = 70 + i * 29
+                s += f'<rect x="{x}" y="{y0 + dy}" width="27" height="70" rx="3" fill="{col}" stroke="#bcb09a" stroke-width="1.5"/>'
+                s += f'<rect x="{x + 8}" y="{y0 + dy + 25}" width="10" height="20" rx="2" fill="#3a3530"/>'
+        for _ in range(30):
+            x1, y1 = rnd.randint(60, 340), rnd.choice([rnd.randint(100, 130), rnd.randint(250, 280), rnd.randint(330, 360)])
+            x2, y2 = rnd.randint(30, 370), rnd.randint(40, 480)
+            c1 = (rnd.randint(0, 400), rnd.randint(0, 500))
+            c2 = (rnd.randint(0, 400), rnd.randint(0, 500))
+            col = rnd.choice(WIRES + ["#a3a635", "#dc2626", "#7c4a1e"])
+            s += (f'<path d="M{x1} {y1} C{c1[0]} {c1[1]}, {c2[0]} {c2[1]}, {x2} {y2}" stroke="{col}" stroke-width="{rnd.choice([3, 3.5, 4])}" '
+                  f'fill="none" stroke-linecap="round"/>')
+        s += '<g fill="#f8fafc" stroke="#9ca3af"><rect x="210" y="208" width="22" height="12" rx="2"/><rect x="120" y="380" width="22" height="12" rx="2"/></g>'
+        s += '<path d="M300 420 q20 30 6 62" stroke="#111827" stroke-width="4" fill="none"/><circle cx="306" cy="482" r="4" fill="#f59e0b"/>'
+        s += f'<rect width="400" height="500" fill="#6b4a16" opacity=".12"/><rect width="400" height="500" fill="url(#{u}v)"/>'
+    return f'<svg viewBox="{vb}" preserveAspectRatio="xMidYMid slice">{d}{s}</svg>'
+
+
+def svg_pompa(messy=False, u="p", vb="0 0 400 500"):
+    """Unità esterna di una pompa di calore sul muro: pulita e in luce, o con scala, scatole e attrezzi in controluce."""
+    d = (f'<defs><linearGradient id="{u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e7d6"/><stop offset="1" stop-color="#d8c8ac"/></linearGradient>'
+         f'<linearGradient id="{u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4beb2"/><stop offset="1" stop-color="#a29b8f"/></linearGradient>'
+         f'<linearGradient id="{u}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd8ec"/><stop offset="1" stop-color="#eef6fb"/></linearGradient>'
+         f'<linearGradient id="{u}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8e6" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+         f'<radialGradient id="{u}x" cx=".12" cy=".22" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+         f'<filter id="{u}s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter></defs>')
+    s = f'<rect width="400" height="412" fill="url(#{u}w)"/>'
+    s += f'<rect x="-10" y="40" width="122" height="172" fill="#8a8f98"/><rect x="0" y="50" width="102" height="152" fill="url(#{u}c)"/>'
+    s += '<line x1="51" y1="50" x2="51" y2="202" stroke="#8a8f98" stroke-width="5"/><rect x="-14" y="210" width="130" height="10" fill="#e7e5e4"/>'
+    s += f'<rect y="404" width="400" height="8" fill="#c7b9a1"/><rect y="412" width="400" height="88" fill="url(#{u}g)"/>'
+    s += '<g stroke="#9a9387" stroke-width="2"><line x1="0" y1="446" x2="400" y2="446"/><line x1="0" y1="478" x2="400" y2="478"/>'
+    s += "".join(f'<line x1="{x}" y1="412" x2="{x - 14}" y2="500"/>' for x in (70, 150, 230, 310, 390)) + '</g>'
+    s += '<rect x="338" y="0" width="24" height="300" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="2"/><rect x="310" y="276" width="52" height="24" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="2"/>'
+    s += f'<rect x="90" y="240" width="244" height="164" rx="10" fill="#000" opacity=".22" filter="url(#{u}s)"/>'
+    s += '<rect x="76" y="224" width="244" height="164" rx="10" fill="#f8f9fa" stroke="#d1d5db" stroke-width="2"/>'
+    s += '<rect x="76" y="224" width="244" height="12" rx="6" fill="#eceef1"/>'
+    s += '<circle cx="160" cy="306" r="64" fill="#e3e7ec" stroke="#a8b0ba" stroke-width="3"/>'
+    s += "".join(f'<circle cx="160" cy="306" r="{r}" fill="none" stroke="#b8c0c9" stroke-width="2"/>' for r in (50, 36, 22))
+    s += '<g stroke="#b8c0c9" stroke-width="2"><line x1="96" y1="306" x2="224" y2="306"/><line x1="160" y1="242" x2="160" y2="370"/></g><circle cx="160" cy="306" r="9" fill="#9aa3ad"/>'
+    s += "".join(f'<line x1="248" y1="{y}" x2="304" y2="{y}" stroke="#d5dae0" stroke-width="4" stroke-linecap="round"/>' for y in range(252, 366, 11))
+    s += '<rect x="252" y="372" width="40" height="8" rx="2" fill="#d1d5db"/><rect x="320" y="280" width="20" height="14" fill="#1f2937"/>'
+    s += '<rect x="92" y="388" width="36" height="10" fill="#6b7280"/><rect x="268" y="388" width="36" height="10" fill="#6b7280"/>'
+    if messy:
+        s += '<g stroke="#8e959e" stroke-width="2" fill="#b8bec6"><polygon points="20,500 30,500 82,150 72,150"/><polygon points="70,500 80,500 132,150 122,150"/></g>'
+        s += "".join(f'<line x1="{26 + (500 - y) * 0.148:.0f}" y1="{y}" x2="{76 + (500 - y) * 0.148:.0f}" y2="{y}" stroke="#8e959e" stroke-width="6"/>' for y in range(470, 160, -46))
+        s += '<g transform="rotate(-5 310 380)"><rect x="268" y="338" width="84" height="54" fill="#c08d56" stroke="#8a5f33" stroke-width="2"/><rect x="268" y="360" width="84" height="8" fill="#ddb680"/></g>'
+        s += '<rect x="246" y="396" width="128" height="94" fill="#b7834c" stroke="#8a5f33" stroke-width="2"/><rect x="246" y="432" width="128" height="10" fill="#d9b07a"/>'
+        s += '<rect x="134" y="440" width="96" height="46" rx="6" fill="#dc2626"/><rect x="134" y="452" width="96" height="5" fill="#991b1b"/><path d="M162 440 v-10 h40 v10" stroke="#111827" stroke-width="5" fill="none"/>'
+        s += '<circle cx="96" cy="472" r="24" stroke="#111" stroke-width="9" fill="none"/><circle cx="96" cy="472" r="9" stroke="#111" stroke-width="4" fill="none"/>'
+        s += '<g fill="#fafaf9"><rect x="40" y="430" width="16" height="10" transform="rotate(20 48 435)"/><rect x="226" y="482" width="20" height="9"/><rect x="372" y="470" width="14" height="9"/></g>'
+        s += f'<rect width="400" height="500" fill="#0f0a05" opacity=".46"/><rect width="400" height="500" fill="url(#{u}x)"/>'
+    else:
+        s += f'<rect width="400" height="500" fill="url(#{u}l)"/>'
+    return f'<svg viewBox="{vb}" preserveAspectRatio="xMidYMid slice">{d}{s}</svg>'
+
+
+def svg_casa(u="h", vb="0 0 480 340", marks=True):
+    """Villetta con fotovoltaico, auto e passante: volto, targa e civico sfocati."""
+    d = (f'<defs><linearGradient id="{u}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86bdee"/><stop offset="1" stop-color="#dcefff"/></linearGradient>'
+         f'<linearGradient id="{u}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4aa8"/><stop offset="1" stop-color="#16296b"/></linearGradient>'
+         f'<filter id="{u}b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>')
+    s = f'<rect width="480" height="294" fill="url(#{u}k)"/><circle cx="420" cy="50" r="20" fill="#fff3b0"/>'
+    s += '<ellipse cx="34" cy="214" rx="46" ry="52" fill="#3f6b47"/><ellipse cx="452" cy="212" rx="48" ry="56" fill="#4f7d55"/><ellipse cx="404" cy="236" rx="30" ry="30" fill="#5b8a60"/>'
+    s += '<rect x="110" y="140" width="260" height="136" fill="#efe3cf" stroke="#d8c7aa" stroke-width="2"/>'
+    s += '<polygon points="90,146 140,78 340,78 390,146" fill="#9a3f2c"/><rect x="86" y="143" width="308" height="8" fill="#7d3021"/>'
+    xl = lambda y: 90 + (146 - y) / 68 * 50
+    xr = lambda y: 390 - (146 - y) / 68 * 50
+    for r in range(2):
+        yt, yb = 88 + r * 27, 88 + r * 27 + 24
+        lt, rt, lb, rb = xl(yt) + 20, xr(yt) - 20, xl(yb) + 20, xr(yb) - 20
+        for c in range(7):
+            a, b = c / 7, (c + 1) / 7
+            p = [(lt + (rt - lt) * a + 1, yt), (lt + (rt - lt) * b - 1, yt), (lb + (rb - lb) * b - 1, yb), (lb + (rb - lb) * a + 1, yb)]
+            s += '<polygon points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in p) + f'" fill="url(#{u}p)" stroke="#a9c7ff" stroke-width="1"/>'
+            s += f'<line x1="{(p[0][0] + p[3][0]) / 2:.1f}" y1="{(yt + yb) / 2:.1f}" x2="{(p[1][0] + p[2][0]) / 2:.1f}" y2="{(yt + yb) / 2:.1f}" stroke="#3d5fc4" stroke-width=".8"/>'
+    s += '<polygon points="150,88 205,88 175,139 120,139" fill="#fff" opacity=".13"/>'
+    for x in (140, 288):
+        s += (f'<rect x="{x - 14}" y="170" width="13" height="62" fill="#4d7c5a"/><rect x="{x + 53}" y="170" width="13" height="62" fill="#4d7c5a"/>'
+              f'<rect x="{x}" y="170" width="52" height="62" fill="#fff"/><rect x="{x + 4}" y="174" width="44" height="54" fill="#cfe3f1"/>'
+              f'<line x1="{x + 26}" y1="174" x2="{x + 26}" y2="228" stroke="#fff" stroke-width="3"/>')
+    s += '<rect x="218" y="196" width="44" height="80" fill="#6b4226"/><circle cx="254" cy="238" r="3" fill="#e5c07b"/>'
+    s += f'<g filter="url(#{u}b)"><rect x="270" y="206" width="24" height="17" rx="2" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>'
+    s += '<text x="282" y="219" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="Instrument Sans">12</text></g>'
+    s += '<rect x="60" y="262" width="360" height="18" fill="#d6d3d1"/><rect x="60" y="258" width="360" height="5" fill="#a8a29e"/>'
+    s += '<rect y="280" width="480" height="14" fill="#cbd5e1"/><rect y="294" width="480" height="46" fill="#64748b"/>'
+    s += '<line x1="0" y1="322" x2="480" y2="322" stroke="#f8fafc" stroke-width="3" stroke-dasharray="22 16"/>'
+    # passante
+    s += '<rect x="352" y="232" width="26" height="52" rx="10" fill="#334155"/><rect x="354" y="282" width="9" height="18" fill="#1e293b"/><rect x="367" y="282" width="9" height="18" fill="#1e293b"/>'
+    s += f'<g filter="url(#{u}b)"><circle cx="365" cy="220" r="13" fill="#e0b48f"/><path d="M352 216 a13 13 0 0 1 26 0 z" fill="#3b2a1e"/></g>'
+    # auto vista da dietro
+    s += '<rect x="52" y="286" width="22" height="18" rx="3" fill="#111"/><rect x="138" y="286" width="22" height="18" rx="3" fill="#111"/>'
+    s += '<polygon points="58,252 74,222 138,222 152,252" fill="#a11b1b"/><polygon points="66,249 78,227 134,227 145,249" fill="#9fb7c9"/>'
+    s += '<rect x="40" y="248" width="132" height="42" rx="10" fill="#b91c1c"/><rect x="44" y="258" width="22" height="9" rx="2" fill="#fca5a5"/><rect x="146" y="258" width="22" height="9" rx="2" fill="#fca5a5"/>'
+    s += '<rect x="40" y="284" width="132" height="8" rx="3" fill="#7f1d1d"/>'
+    s += f'<g filter="url(#{u}b)"><rect x="82" y="266" width="48" height="13" fill="#fff" stroke="#111" stroke-width=".8"/><rect x="82" y="266" width="6" height="13" fill="#1d4ed8"/>'
+    s += '<text x="109" y="276" font-size="8.5" font-weight="700" fill="#111" text-anchor="middle" font-family="Instrument Sans">AB123CD</text></g>'
+    if marks:
+        for x, y, w, h in [(76, 260, 60, 25), (264, 200, 36, 29), (346, 201, 38, 38)]:
+            s += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="none" stroke="{CORAL}" stroke-width="2.2" stroke-dasharray="5 4"/>'
+        for x, y in [(78, 247), (258, 187), (338, 188)]:
+            s += (f'<rect x="{x}" y="{y}" width="52" height="13" rx="6.5" fill="{CORAL}"/>'
+                  f'<text x="{x + 26}" y="{y + 9.5}" font-size="8" font-weight="700" fill="#2a0e04" text-anchor="middle" font-family="Instrument Sans" letter-spacing=".6">SFOCATO</text>')
+    return f'<svg viewBox="{vb}" preserveAspectRatio="xMidYMid slice">{d}{s}</svg>'
+
+
+def photo(svg, w, h, tag="", tag_cls="", exif="", cls=""):
+    t = f'<span class="tag {tag_cls}">{tag}</span>' if tag else ""
+    e = f'<span class="exif">{exif}</span>' if exif else ""
+    return f'<div class="ph {cls}" style="width:{w}px;height:{h}px">{svg}{t}{e}</div>'
+
+
+FOLDER = ('<svg width="40" height="34" viewBox="0 0 40 34"><path d="M2 6a3 3 0 0 1 3-3h10l4 4h16a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#f6b73c"/>'
+          '<path d="M2 12h36v17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#fcd06b"/></svg>')
+
+
+def v_cover_foto():
+    flip = ('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/>'
+            '<path d="M20 4v4h-4M4 20v-4h4"/></svg>')
+    inner = ('<div class="cam-top"><span>⚡ OFF</span><span class="hdr">HDR</span></div>'
+             f'<div class="cam-vf">{svg_pompa(True, "pc")}<div class="grid"></div><div class="lvl"><i></i><b></b><i class="r"></i></div><div class="fbox"></div></div>'
+             '<div class="cam-bot"><div class="cam-modes"><span>VIDEO</span><span class="on">FOTO</span><span>RITRATTO</span></div>'
+             f'<div class="cam-row"><span class="th">{svg_quadro(True, "pt")}</span><span class="sh"><i></i></span><span class="fl">{flip}</span></div></div>')
+    return (f'<div style="position:relative">{phone(inner, 330, 600)}'
+            + chip("Storta", "bad", "left:-200px; top:110px", True)
+            + chip("Poca luce", "bad", "right:-230px; top:230px", True)
+            + chip("Piena di attrezzi", "bad", "left:-320px; top:380px", True) + '</div>')
+
+
+def v_prima_dopo():
+    a = photo(svg_quadro(True, "qa"), 400, 500, "PRIMA", "ko", "12 ott · 08:14")
+    b = photo(svg_quadro(False, "qb"), 400, 500, "DOPO", "ok", "14 ott · 17:40")
+    return (f'<div style="position:relative"><div class="pair" style="gap:36px;align-items:center">{a}{b}</div>'
+            + chip("Stessa inquadratura", "good", "left:50%; transform:translateX(-50%); bottom:-66px", True) + '</div>')
+
+
+def v_ordine():
+    a = photo(svg_pompa(True, "oa"), 400, 500, "✕ COSÌ NO", "ko", cls="tilt")
+    b = photo(svg_pompa(False, "ob"), 400, 500, "✓ COSÌ SÌ", "ok")
+    return (f'<div style="position:relative"><div class="pair" style="gap:36px;align-items:center">{a}{b}</div>'
+            + chip("Scala e scatoloni in vista", "bad", "left:-10px; bottom:-30px", True)
+            + chip("Luce del giorno", "good", "right:-10px; bottom:-30px", True) + '</div>')
+
+
+def v_dettaglio():
+    ph = photo(svg_quadro(False, "da"), 420, 525, exif="dettaglio · 17:42")
+    lens = f'<div class="lens" style="left:440px; top:70px">{svg_quadro(False, "dz", "118 86 112 112")}</div>'
+    src = '<div class="zoomsrc" style="left:124px; top:90px; width:118px; height:118px"></div>'
+    return (f'<div style="position:relative; width:800px; height:525px"><div style="position:absolute; left:0; top:0">{ph}</div>{src}'
+            f'<div class="lens-h" style="left:735px; top:345px"></div>{lens}'
+            + chip("Etichette leggibili", "good", "left:470px; top:440px", True) + '</div>')
+
+
+def v_privacy():
+    ph = photo(svg_casa("pv"), 860, 609)
+    msg = ('<div class="okmsg" style="right:-24px; top:-60px"><div class="b">Posso mettere sul sito le foto del tuo impianto? Senza indirizzo né targhe.<small>18:02 ✓✓</small></div>'
+           '<div class="b in">Certo, nessun problema!<small>18:05</small></div></div>')
+    return f'<div style="position:relative">{ph}{msg}</div>'
+
+
+def v_didascalia():
+    c1 = (f'<div class="wk-card"><div class="pic">{svg_pompa(False, "g1", "40 170 340 190")}</div><div class="cp"><b>Pompa di calore 8 kW</b>'
+          '<small>Villetta · Legnano · novembre 2026</small><div class="tags"><span>Riscaldamento</span><span>Clima</span></div></div></div>')
+    c2 = (f'<div class="wk-card"><div class="pic">{svg_casa("g2", "70 60 340 190", False)}</div><div class="cp"><b>Fotovoltaico 6 kW con accumulo</b>'
+          '<small>Casa singola · Busto Arsizio · ottobre 2026</small></div></div>')
+    inner = imp_header() + '<div class="mtitle">Lavori realizzati</div>' + c1 + c2
+    rows = [("01-prima.jpg", svg_pompa(True, "f1")), ("02-dopo.jpg", svg_pompa(False, "f2")), ("03-dettaglio.jpg", svg_pompa(False, "f3", "90 240 140 140"))]
+    fold = (f'<div class="fold" style="left:-350px; top:70px"><div class="fh">{FOLDER}<span>2026-11 Legnano<br>pompa di calore</span></div>'
+            + "".join(f'<div class="fr"><i>{sv}</i>{n}</div>' for n, sv in rows) + '</div>')
+    return (f'<div style="position:relative">{phone(inner, 330, 620)}{fold}'
+            + chip("Capisce subito cosa fai", "good", "right:-300px; top:330px", True) + '</div>')
+
+
+def v_cta_foto():
+    return todo(["Foto prima di iniziare", "Foto finale dallo stesso punto", "Zona di lavoro in ordine", "Luce del giorno, obiettivo pulito",
+                 "Primo piano del dettaglio", "Niente volti, targhe, civici", "Permesso del cliente e didascalia"], CORAL)
+
+
 VISUALS = {name[2:]: fn for name, fn in globals().items() if name.startswith("v_") and callable(fn)}

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><style>
+{{FONTS}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: 'Instrument Sans', sans-serif; color: #E8F0FF; background: #050714; position: relative; }
+.bg { position: absolute; inset: 0; background:
+  linear-gradient(rgba(232,240,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px,
+  linear-gradient(90deg, rgba(232,240,255,0.025) 1px, transparent 1px) 0 0 / 60px 60px, #050714; }
+.glow { position: absolute; inset: 0; opacity: 0; }
+#gR { background: radial-gradient(ellipse 72% 42% at 50% 60%, rgba(255,92,122,0.30), transparent 70%), radial-gradient(circle at 100% 0%, rgba(255,92,122,0.12), transparent 40%); }
+#gV { background: radial-gradient(ellipse 72% 42% at 50% 60%, rgba(139,124,255,0.30), transparent 70%), radial-gradient(circle at 100% 0%, rgba(0,229,255,0.12), transparent 40%); }
+#gB { background: radial-gradient(circle at 100% 0%, rgba(0,229,255,0.10), transparent 42%), radial-gradient(circle at 0% 100%, rgba(0,85,255,0.13), transparent 46%); }
+em { font-style: normal; background: linear-gradient(90deg, #5FD98C, #1BC0C9 45%, #0A6CF0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+em.red { background: none; color: #FF7A93; }
+em.vio { background: linear-gradient(90deg, #B9A8FF, #7C9CFF 55%, #39C6FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cap { position: absolute; left: 80px; right: 130px; top: 250px; font-size: 88px; font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; opacity: 0; }
+.pl { position: absolute; left: 80px; right: 130px; font-size: 104px; font-weight: 600; line-height: 1.03; letter-spacing: -0.04em; opacity: 0; }
+.chip { position: absolute; left: 80px; top: 1410px; display: inline-flex; align-items: center; gap: 16px; padding: 18px 30px; border-radius: 999px; font-size: 38px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; opacity: 0; z-index: 70; box-shadow: 0 16px 40px rgba(0,0,0,0.55); }
+.chip.bad { background: linear-gradient(rgba(255,92,122,0.2), rgba(255,92,122,0.2)), #0B1226; color: #FF7A93; border: 2.5px solid rgba(255,92,122,0.6); }
+.chip.good { background: linear-gradient(rgba(0,195,154,0.2), rgba(0,195,154,0.2)), #0B1226; color: #3BE0B4; border: 2.5px solid rgba(0,195,154,0.6); }
+
+/* telefonata in corso */
+#call { position: absolute; left: 50%; top: 498px; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; padding: 12px 30px 12px 12px; border-radius: 999px; z-index: 60;
+  background: #0d2a20; border: 2.5px solid rgba(52,211,153,0.65); box-shadow: 0 16px 40px rgba(0,0,0,0.5); white-space: nowrap; }
+#call .ic { width: 58px; height: 58px; border-radius: 50%; background: #16a34a; display: flex; align-items: center; justify-content: center; flex: none; }
+#call .tx { font-size: 32px; font-weight: 600; color: #d1fae5; letter-spacing: -0.01em; }
+#call .tm { font-family: 'Martian Mono', monospace; font-size: 30px; color: #6ee7b7; font-weight: 600; }
+#call.end { background: #2a0e17; border-color: rgba(255,92,122,0.75); }
+#call.end .ic { background: #e11d48; } #call.end .tx { color: #ffd1da; } #call.end .tm { color: #FF7A93; }
+#call.end .ic svg { transform: rotate(135deg); }
+
+/* finestre */
+.win { position: absolute; left: 90px; top: 610px; width: 900px; height: 940px; border-radius: 30px; background: #fff; overflow: hidden; color: #0f172a;
+  box-shadow: 0 60px 140px rgba(0,0,0,0.65), 0 0 0 2px rgba(232,240,255,0.16); transform-origin: 50% 40%; }
+.tb { height: 70px; background: #eef1f5; display: flex; align-items: center; padding: 0 26px; position: relative; border-bottom: 1px solid #e2e8f0; }
+.tb .dots { display: flex; gap: 11px; } .tb .dots i { width: 18px; height: 18px; border-radius: 50%; background: #f87171; } .tb .dots i:nth-child(2) { background: #fbbf24; } .tb .dots i:nth-child(3) { background: #34d399; }
+.tb .tt { position: absolute; left: 0; right: 0; text-align: center; font-size: 26px; font-weight: 600; color: #334155; pointer-events: none; }
+.tool { height: 92px; display: flex; align-items: center; gap: 18px; padding: 0 24px; border-bottom: 1px solid #eef0f3; }
+.tool .ar { font-size: 40px; color: #94a3b8; line-height: 1; width: 26px; }
+.crumb { flex: 1; font-size: 25px; color: #64748b; white-space: nowrap; overflow: hidden; }
+.crumb b { color: #0f172a; font-weight: 600; }
+.sbox { width: 280px; height: 58px; border-radius: 14px; background: #f1f5f9; border: 2px solid #e2e8f0; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 25px; color: #94a3b8; white-space: nowrap; overflow: hidden; }
+.sbox.on { border-color: #3b82f6; background: #fff; box-shadow: 0 0 0 5px rgba(59,130,246,0.18); color: #0f172a; }
+.sbox .cr { display: inline-block; width: 3px; height: 30px; background: #3b82f6; margin-left: -8px; }
+.fbody { position: absolute; top: 162px; left: 0; right: 0; bottom: 0; display: flex; }
+.side { width: 220px; background: #f8fafc; border-right: 1px solid #eef0f3; padding: 26px 0; flex: none; }
+.side small { display: block; font-family: 'Martian Mono', monospace; font-size: 15px; letter-spacing: .12em; color: #94a3b8; padding: 0 24px 14px; text-transform: uppercase; }
+.side div { display: flex; align-items: center; gap: 12px; padding: 13px 24px; font-size: 23px; color: #475569; }
+.side div.on { background: #e8eefc; color: #1d4ed8; font-weight: 600; }
+.side div i { width: 24px; height: 20px; border-radius: 4px; background: #cbd5e1; flex: none; } .side div.on i { background: #93b4f5; }
+.lists { position: relative; flex: 1; }
+.lv { position: absolute; inset: 0; opacity: 0; }
+.lh { display: flex; justify-content: space-between; padding: 18px 28px 12px; font-family: 'Martian Mono', monospace; font-size: 15px; letter-spacing: .12em; color: #94a3b8; text-transform: uppercase; border-bottom: 1px solid #f1f5f9; }
+.rw { display: flex; align-items: center; gap: 20px; height: 84px; padding: 0 28px; border-bottom: 1px solid #f1f5f9; font-size: 28px; color: #0f172a; white-space: nowrap; }
+.rw .nm { overflow: hidden; text-overflow: ellipsis; }
+.rw .dt { margin-left: auto; font-size: 20px; color: #94a3b8; flex: none; padding-left: 12px; }
+.rw.sel { background: #dbe7ff; box-shadow: inset 5px 0 0 #3b82f6; }
+.rw.hov { background: #f1f5ff; }
+.fo { width: 50px; height: 42px; flex: none; }
+.pdf { width: 42px; height: 52px; border-radius: 7px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; flex: none; margin: 0 4px; }
+.empty { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+.empty .big { width: 140px; height: 140px; margin: 0 auto 28px; border-radius: 50%; background: #fff1f2; display: flex; align-items: center; justify-content: center; }
+.empty b { display: block; font-size: 42px; letter-spacing: -0.02em; }
+.empty small { display: block; font-size: 25px; color: #64748b; margin-top: 12px; }
+.spin { position: absolute; left: 50%; top: 240px; width: 90px; height: 90px; margin-left: -45px; border-radius: 50%; border: 9px solid #e2e8f0; border-top-color: #3b82f6; opacity: 0; }
+#endc { position: absolute; left: 130px; right: 130px; top: 250px; z-index: 30; background: #111827; color: #fff; border-radius: 34px; padding: 40px 36px 36px; text-align: center; opacity: 0;
+  box-shadow: 0 40px 90px rgba(0,0,0,0.5); }
+#endc .av { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 20px; background: linear-gradient(135deg, #64748b, #334155); display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 700; }
+#endc b { display: block; font-size: 40px; letter-spacing: -0.02em; } #endc small { display: block; font-size: 26px; color: #fda4af; margin-top: 10px; font-family: 'Martian Mono', monospace; }
+#endc .tg { display: inline-block; margin-top: 24px; font-size: 24px; font-weight: 700; color: #fecdd3; background: rgba(225,29,72,0.25); border: 2px solid rgba(255,92,122,0.6); padding: 10px 20px; border-radius: 999px; }
+#dim { position: absolute; inset: 0; background: rgba(15,23,42,0.55); z-index: 25; opacity: 0; }
+
+/* assistente */
+.aitb .tt span { font-size: 16px; font-weight: 800; color: #6d5dfc; background: #efedff; border: 1.5px solid #d6d1ff; padding: 4px 10px; border-radius: 999px; margin-left: 10px; vertical-align: 4px; letter-spacing: .04em; }
+.chat { position: absolute; top: 70px; left: 0; right: 0; bottom: 0; background: #fbfbfe; }
+#aiEmpty { position: absolute; left: 0; right: 0; top: 150px; text-align: center; }
+#aiEmpty .sp { width: 128px; height: 128px; border-radius: 36px; margin: 0 auto 30px; background: linear-gradient(135deg, #8b7cff, #3fb8ff); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px rgba(109,93,252,0.35); }
+#aiEmpty b { display: block; font-size: 44px; letter-spacing: -0.025em; }
+#aiEmpty small { display: block; font-size: 25px; color: #64748b; margin-top: 12px; }
+#aiEmpty .sg { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 34px 60px 0; }
+#aiEmpty .sg span { font-size: 22px; padding: 12px 20px; border-radius: 999px; border: 2px solid #e2e8f0; color: #334155; background: #fff; }
+#ub { position: absolute; right: 30px; top: 34px; max-width: 640px; background: #4f46e5; color: #fff; font-size: 28px; line-height: 1.35; padding: 20px 26px; border-radius: 28px 28px 8px 28px; opacity: 0; }
+#dots { position: absolute; left: 30px; top: 210px; display: flex; gap: 10px; padding: 24px 26px; background: #eef0f6; border-radius: 8px 28px 28px 28px; opacity: 0; }
+#dots i { width: 14px; height: 14px; border-radius: 50%; background: #94a3b8; }
+#ans { position: absolute; left: 30px; right: 90px; top: 210px; background: #eef0f6; border-radius: 8px 28px 28px 28px; padding: 22px 24px 24px; opacity: 0; }
+#ans .lead { font-size: 27px; color: #0f172a; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+#ans .lead i { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #8b7cff, #3fb8ff); flex: none; }
+#fc { display: flex; align-items: center; gap: 20px; background: #fff; border-radius: 20px; padding: 20px; border: 2px solid #e2e8f0; opacity: 0; }
+#fc.on { border-color: #22c55e; box-shadow: 0 0 0 6px rgba(34,197,94,0.18); }
+#fc .pdf { width: 62px; height: 76px; font-size: 15px; border-radius: 9px; }
+#fc b { display: block; font-size: 27px; letter-spacing: -0.015em; } #fc small { display: block; font-size: 21px; color: #64748b; margin-top: 4px; }
+#fc .op { margin-left: auto; background: #4f46e5; color: #fff; font-size: 24px; font-weight: 700; padding: 16px 26px; border-radius: 14px; flex: none; }
+#ans .rl { font-family: 'Martian Mono', monospace; font-size: 15px; letter-spacing: .12em; color: #94a3b8; text-transform: uppercase; margin: 22px 0 10px; opacity: 0; }
+.rel { display: flex; align-items: center; gap: 16px; background: #fff; border-radius: 16px; padding: 14px 18px; margin-top: 10px; font-size: 23px; border: 1.5px solid #e9ecf2; opacity: 0; }
+.rel i { width: 40px; height: 48px; border-radius: 6px; flex: none; color: #fff; font-style: normal; font-size: 11px; font-weight: 800; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; }
+.rel small { color: #64748b; font-size: 19px; margin-left: auto; }
+.inp { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 24px 24px; background: #fff; border-top: 1px solid #eef0f3; display: flex; align-items: flex-end; gap: 16px; }
+.inp .fld { flex: 1; min-height: 78px; border-radius: 26px; background: #f1f5f9; border: 2px solid #e2e8f0; padding: 20px 24px; font-size: 26px; line-height: 1.3; color: #94a3b8; }
+.inp .fld.on { border-color: #8b7cff; background: #fff; color: #0f172a; box-shadow: 0 0 0 5px rgba(139,124,255,0.18); }
+.inp .fld .cr { display: inline-block; width: 3px; height: 30px; background: #6d5dfc; vertical-align: -5px; margin-left: 2px; }
+.inp .send { width: 78px; height: 78px; border-radius: 50%; background: #c7d2fe; display: flex; align-items: center; justify-content: center; flex: none; }
+.inp .send.on { background: #4f46e5; }
+
+/* puntatore e clic */
+#cur { position: absolute; left: 0; top: 0; width: 58px; height: 58px; z-index: 90; opacity: 0; transform-origin: 6px 4px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+.clk { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; border: 6px solid rgba(0,229,255,0.95); box-shadow: 0 0 0 16px rgba(0,229,255,0.2); z-index: 89; opacity: 0; }
+
+/* chiusura */
+#cta { position: absolute; left: 80px; right: 130px; top: 470px; opacity: 0; }
+#cta .brand { display: flex; align-items: center; gap: 26px; font-size: 52px; font-weight: 500; letter-spacing: -0.01em; }
+#cta .brand img { height: 84px; }
+#cta h2 { margin-top: 90px; font-size: 86px; font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; }
+#cta .sub { margin-top: 34px; font-size: 40px; line-height: 1.35; color: rgba(232,240,255,0.72); }
+#cta .bar { width: 150px; height: 10px; border-radius: 10px; background: linear-gradient(90deg, #5FD98C, #1BC0C9, #0A6CF0); margin: 56px 0 52px; }
+#cta .btn { display: inline-flex; padding: 34px 50px; font-size: 46px; font-weight: 500; background: #00E5FF; color: #050714; }
+#cta .mail { margin-top: 36px; font-family: 'Martian Mono', monospace; font-size: 30px; letter-spacing: 0.04em; color: rgba(232,240,255,0.75); }
+#cover { position: absolute; left: 80px; right: 130px; top: 290px; font-size: 86px; font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; display: none; }
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="glow" id="gB"></div><div class="glow" id="gR"></div><div class="glow" id="gV"></div>
+
+<div class="cap" id="c1">Il cliente è<br><em>in linea…</em></div>
+<div class="cap" id="c2">…e il preventivo<br><em class="red">dov'è finito?</em></div>
+<div class="cap" id="c3">Quale sarà?<br><em class="red">DEF? DEF_2? v3?</em></div>
+<div class="cap" id="c4">Lo cerchi…<br><em class="red">nessun risultato.</em></div>
+<div class="cap" id="c5">«Mi richiami tu<br>quando lo <em class="red">trovi?»</em></div>
+<div class="cap" id="c6">E se bastasse<br><em class="vio">chiederlo?</em></div>
+<div class="cap" id="c7">Lo chiedi<br><em class="vio">come a un collega.</em></div>
+<div class="cap" id="c8">Trovato. Con il<br><em>cliente in linea.</em></div>
+<div id="cover">Il cliente aspetta.<br><em class="red">E il file dov'è?</em></div>
+
+<div id="call"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+  <span class="tx" id="callTx">Cliente · in linea</span><span class="tm" id="callTm">00:41</span></div>
+
+<div class="chip bad" id="kVer"><span>✕</span>6 file quasi uguali</div>
+<div class="chip bad" id="kLost"><span>✕</span>Cliente da richiamare</div>
+<div class="chip good" id="kOk"><span>✓</span>Senza aprire una cartella</div>
+
+<!-- esplora file -->
+<div class="win" id="win">
+  <div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="tt">Documenti</div></div>
+  <div class="tool"><span class="ar">‹</span><span class="ar">›</span><div class="crumb" id="crumb"></div>
+    <div class="sbox" id="sbox"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span id="sq">Cerca</span><span class="cr" id="scr" style="opacity:0"></span></div></div>
+  <div class="fbody">
+    <div class="side"><small>Preferiti</small><div><i></i>Scrivania</div><div class="on"><i></i>Documenti</div><div><i></i>Download</div><div><i></i>Posta</div>
+      <small style="margin-top:22px">Rete</small><div><i></i>Server ufficio</div><div><i></i>Chiavetta</div></div>
+    <div class="lists">
+      <div class="lv" id="lv0"></div><div class="lv" id="lv1"></div><div class="lv" id="lv2"></div><div class="lv" id="lv3"></div>
+      <div class="lv" id="lvS"><div class="spin" id="spin"></div><div class="empty" id="empty">
+        <div class="big"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.4"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 8l5 5M13 8l-5 5"/></svg></div>
+        <b>Nessun risultato</b><small>per «staffe inox» in Inviati</small></div></div>
+    </div>
+  </div>
+  <div id="dim"></div>
+  <div id="endc"><div class="av">C</div><b>Cliente</b><small>Chiamata terminata · 03:12</small><div class="tg">Da richiamare</div></div>
+</div>
+
+<!-- assistente sui documenti -->
+<div class="win" id="ai" style="opacity:0">
+  <div class="tb aitb"><div class="dots"><i></i><i></i><i></i></div><div class="tt">Assistente documenti<span>AI</span></div></div>
+  <div class="chat">
+    <div id="aiEmpty"><div class="sp"><svg width="66" height="66" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6z"/><path d="M19 14l.9 2.4 2.1.6-2.1.7L19 20l-.9-2.3-2.1-.7 2.1-.6z"/></svg></div>
+      <b>Cosa stai cercando?</b><small>Preventivi, ordini, DDT, schede tecniche</small>
+      <div class="sg"><span>Ultimo DDT di…</span><span>Preventivo per…</span><span>Scheda tecnica…</span></div></div>
+    <div id="ub"></div>
+    <div id="dots"><i></i><i></i><i></i></div>
+    <div id="ans"><div class="lead"><i></i>Ecco il preventivo che cerchi:</div>
+      <div id="fc"><span class="pdf">PDF</span><div><b>Preventivo n. 148 · staffe inox</b><small>12 marzo 2025 · cliente di Legnano</small></div><span class="op" id="open">Apri</span></div>
+      <div class="rl" id="rl">Documenti collegati</div>
+      <div class="rel" id="rel1"><i style="background:#0f766e">ORD</i>Ordine del cliente<small>2 aprile 2025</small></div>
+      <div class="rel" id="rel2"><i style="background:#7c3aed">DDT</i>DDT di consegna n. 311<small>18 aprile 2025</small></div>
+    </div>
+    <div class="inp"><div class="fld" id="fld"><span id="ftx">Scrivi una domanda…</span><span class="cr" id="fcr" style="opacity:0"></span></div>
+      <div class="send" id="send"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div></div>
+  </div>
+</div>
+
+<svg id="cur" viewBox="0 0 24 24"><path d="M4 2.5l14.5 10.2-6.6 1.3 3.7 7.4-2.9 1.4-3.6-7.5L4.5 19.5z" fill="#111827" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<div class="clk" id="clk"></div>
+
+<div class="pl" id="pl1" style="top:700px">Cercare file</div>
+<div class="pl" id="pl2" style="top:820px"><em>non è lavoro.</em></div>
+
+<div id="cta">
+  <div class="brand"><img src="{{LOGO}}">Comi Digital</div>
+  <h2>Un assistente AI<br><em>sui tuoi documenti.</em></h2>
+  <div class="sub">Fatto su misura per la tua azienda.</div>
+  <div class="bar"></div>
+  <div class="btn">Scrivici in DM →</div>
+  <div class="mail">info@comidigital.com</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const out3 = x => 1 - Math.pow(1 - clamp(x), 3);
+const io = x => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+function vis(t, a, b, fi = 0.14, fo = 0.1) {
+  if (t < a || t > b) return 0;
+  const i = fi ? clamp((t - a) / fi) : 1, o = fo ? clamp((b - t) / fo) : 1;
+  return Math.min(i, o);
+}
+function show(el, v, dy = 28) { el.style.opacity = v; el.style.transform = `translateY(${(1 - out3(v)) * dy}px)`; }
+
+// cartelle e file
+const FOLD = '<svg class="fo" viewBox="0 0 40 34"><path d="M2 6a3 3 0 0 1 3-3h10l4 4h16a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#f6b73c"/><path d="M2 12h36v17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#fcd06b"/></svg>';
+const LISTS = {
+  lv0: ["Documenti", [["Preventivi", "oggi"], ["Ordini clienti", "ieri"], ["DDT", "ieri"], ["Fatture", "22 dic"], ["Schede tecniche", "3 dic"], ["Varie", "2023"]]],
+  lv1: ["Documenti › <b>Preventivi</b>", [["2023", "2023"], ["2024", "2024"], ["2025", "2025"], ["Vecchi", "2022"], ["Da sistemare", "2021"]]],
+  lv2: ["… › Preventivi › <b>2025</b>", [["Bozze", "nov 2025"], ["Inviati", "dic 2025"], ["Clienti A-L", "ott 2025"], ["Clienti M-Z", "set 2025"], ["Copia di Inviati", "giu 2025"]]],
+  lv3: ["… › 2025 › <b>Inviati</b>", [["preventivo_staffe.pdf", "3 mar"], ["preventivo_staffe_DEF.pdf", "10 mar"], ["preventivo_staffe_DEF_2.pdf", "11 mar"],
+        ["preventivo DEFINITIVO ok_v3.pdf", "12 mar"], ["Copia di preventivo (1).pdf", "12 mar"], ["prev_nuovo_buono.pdf", "14 mar"]], true],
+};
+for (const [id, [crumb, rows, files]] of Object.entries(LISTS)) {
+  $(id).innerHTML = '<div class="lh"><span>Nome</span><span>Modificato</span></div>' +
+    rows.map(([n, d], i) => `<div class="rw" id="${id}r${i}">${files ? '<span class="pdf">PDF</span>' : FOLD}<span class="nm">${n}</span><span class="dt">${d}</span></div>`).join("");
+  $(id).dataset.crumb = crumb;
+}
+const row = (lv, i) => $(lv + "r" + i);
+function center(el, dx = 0) { const r = el.getBoundingClientRect(); return [r.left + Math.min(dx, r.width / 2), r.top + r.height / 2]; }
+const P = (x, y) => () => [x, y];
+const R = (lv, i) => () => { const r = row(lv, i).getBoundingClientRect(); return [r.left + 250, r.top + r.height / 2]; };
+const E = (id, dx = 0, dy = 0) => () => { const r = $(id).getBoundingClientRect(); return [r.left + r.width / 2 + dx, r.top + r.height / 2 + dy]; };
+
+// percorso del puntatore: [tempo, posizione]
+const KEYS = [[-0.4, P(760, 1500)], [0.5, R("lv0", 0)], [0.8, R("lv0", 0)], [1.3, R("lv1", 2)], [1.6, R("lv1", 2)], [2.05, R("lv2", 1)], [2.35, R("lv2", 1)],
+  [3.05, R("lv3", 1)], [3.35, R("lv3", 1)], [3.55, R("lv3", 2)], [3.85, R("lv3", 2)], [4.05, R("lv3", 3)], [4.3, R("lv3", 4)], [4.75, E("sbox", -60)], [6.0, E("sbox", -60)],
+  [8.35, P(760, 1420)], [8.85, E("fld", 0)], [10.3, E("fld", 0)], [10.6, E("send")], [10.9, E("send", -60, -120)], [12.15, E("open")], [12.9, E("open")]];
+const CLICKS = [0.62, 0.74, 1.42, 1.54, 2.17, 2.29, 4.85, 8.9, 10.62, 12.3];
+function curPos(t) {
+  if (t <= KEYS[0][0]) return KEYS[0][1]();
+  for (let i = 1; i < KEYS.length; i++) {
+    if (t <= KEYS[i][0]) {
+      const [t0, a] = KEYS[i - 1], [t1, b] = KEYS[i];
+      const k = io((t - t0) / (t1 - t0)), pa = a(), pb = b();
+      return [pa[0] + (pb[0] - pa[0]) * k, pa[1] + (pb[1] - pa[1]) * k];
+    }
+  }
+  return KEYS[KEYS.length - 1][1]();
+}
+
+// stato della cartella aperta: [inizio, lista]
+const NAV = [[-9, "lv0"], [0.8, "lv1"], [1.6, "lv2"], [2.35, "lv3"], [5.6, "lvS"]];
+const Q = "staffe inox", QT0 = 4.98, QT1 = 5.45;
+const ASK = "Il preventivo delle staffe inox per il cliente di Legnano, quello dell'anno scorso", AT0 = 9.05, AT1 = 10.4;
+const CAPS = [["c1", -1, 1.5, 0, 0.08], ["c2", 1.5, 3.0], ["c3", 3.0, 4.6], ["c4", 4.6, 6.2], ["c5", 6.2, 7.8], ["c6", 7.8, 9.0], ["c7", 9.0, 11.0], ["c8", 11.0, 13.0, 0.14, 0.2]];
+const mmss = s => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+window.SCENES = [[0, 1.5], [1.5, 3.0], [3.0, 4.6], [4.6, 6.2], [6.2, 7.8], [7.8, 9.0], [9.0, 11.0], [11.0, 13.0], [13.0, 15.0], [15.0, 17.6]];
+
+window.setT = function (t) {
+  $("cover").style.display = "none";
+  CAPS.forEach(([id, a, b, fi, fo]) => show($(id), vis(t, a, b, fi === undefined ? 0.14 : fi, fo === undefined ? 0.1 : fo)));
+
+  $("gR").style.opacity = clamp((t - 4.6) / 0.4) * clamp((7.9 - t) / 0.3);
+  $("gV").style.opacity = clamp((t - 7.8) / 0.4) * clamp((13.3 - t) / 0.4);
+  $("gB").style.opacity = clamp((t - 13.0) / 0.5);
+
+  // finestra dei file: entra con uno zoom, esce a sinistra
+  const w = $("win");
+  const z = t < 1.2 ? 1.07 - 0.07 * out3(t / 1.2) : 1;
+  const sh = t > 5.62 && t < 6.05 ? 14 * Math.sin((t - 5.62) * 62) * (1 - (t - 5.62) / 0.43) : 0;
+  const ex = io((t - 7.8) / 0.4);
+  w.style.opacity = t < 8.3 ? 1 : 0;
+  w.style.transform = `translateX(${sh - ex * 1100}px) scale(${z})`;
+
+  let cur = "lv0", since = -9;
+  NAV.forEach(([a, id]) => { if (t >= a) { cur = id; since = a; } });
+  ["lv0", "lv1", "lv2", "lv3", "lvS"].forEach(id => {
+    const el = $(id), on = id === cur, k = clamp((t - since) / 0.18);
+    el.style.opacity = on ? k : 0;
+    el.style.transform = on ? `translateX(${(1 - out3(k)) * 40}px)` : "none";
+  });
+  $("crumb").innerHTML = (cur === "lvS" ? $("lv3") : $(cur)).dataset.crumb;
+  // le righe entrano una dopo l'altra (già in movimento al primo fotogramma)
+  ["lv0", "lv1", "lv2", "lv3"].forEach(id => {
+    const base = id === "lv0" ? -0.26 : NAV.find(n => n[1] === id)[0];
+    $(id).querySelectorAll(".rw").forEach((r, i) => {
+      const k = clamp((t - base - i * 0.05) / 0.2);
+      r.style.opacity = k; r.style.transform = `translateY(${(1 - out3(k)) * 22}px)`;
+      r.classList.remove("sel", "hov");
+    });
+  });
+  const sel = (lv, i, a, b) => { if (t >= a && t < b) row(lv, i).classList.add("sel"); };
+  sel("lv0", 0, 0.62, 0.8); sel("lv1", 2, 1.42, 1.6); sel("lv2", 1, 2.17, 2.35);
+  [[3.05, 3.5, 1], [3.5, 3.95, 2], [3.95, 4.2, 3], [4.2, 4.6, 4]].forEach(([a, b, i]) => { if (t >= a && t < b) row("lv3", i).classList.add("hov"); });
+  show($("kVer"), vis(t, 3.3, 4.5), 20);
+
+  // ricerca: scrive, gira, niente
+  const sb = $("sbox"); sb.classList.toggle("on", t >= 4.85 && t < 6.3);
+  const n = Math.round(clamp((t - QT0) / (QT1 - QT0)) * Q.length);
+  $("sq").textContent = t < 4.85 ? "Cerca" : Q.slice(0, n);
+  $("scr").style.opacity = t >= 4.85 && t < 5.6 && (t < QT1 || Math.floor(t * 4) % 2 === 0) ? 1 : 0;
+  $("spin").style.opacity = t >= 5.5 && t < 5.62 ? 1 : 0;
+  $("spin").style.transform = `rotate(${t * 900}deg)`;
+  $("empty").style.opacity = clamp((t - 5.62) / 0.15);
+  $("empty").style.transform = `scale(${0.9 + 0.1 * out3((t - 5.62) / 0.25)})`;
+
+  // la telefonata finisce
+  $("dim").style.opacity = clamp((t - 6.75) / 0.25) * (t < 7.85 ? 1 : 0);
+  const ec = clamp((t - 6.85) / 0.2);
+  $("endc").style.opacity = t < 7.85 ? ec : 0;
+  $("endc").style.transform = `scale(${0.86 + 0.14 * out3(ec)})`;
+  show($("kLost"), vis(t, 7.0, 7.75), 20);
+
+  // pillola della chiamata: il tempo corre, poi si chiude; nella seconda versione resta in linea
+  const call = $("call");
+  const bad = t >= 6.85 && t < 7.8;
+  call.classList.toggle("end", bad);
+  let secs;
+  if (t < 6.85) secs = 41 + Math.pow(clamp(t / 6.85), 1.4) * 151;
+  else if (t < 7.8) secs = 192;
+  else secs = 41 + (t - 7.8);
+  $("callTm").textContent = mmss(secs);
+  $("callTx").textContent = bad ? "Chiamata terminata" : "Cliente · in linea";
+  const pulse = !bad && t < 13 ? 0.5 + 0.5 * Math.sin(t * 6) : 0;
+  call.style.boxShadow = `0 16px 40px rgba(0,0,0,0.5), 0 0 0 ${8 * pulse}px rgba(52,211,153,${0.22 * pulse})`;
+  const cpv = 1 - clamp((t - 13.0) / 0.35);
+  const cpop = bad ? 1 + 0.08 * Math.sin(clamp((t - 6.85) / 0.25) * Math.PI) : (t >= 7.8 && t < 8.1 ? 1 + 0.08 * Math.sin(((t - 7.8) / 0.3) * Math.PI) : 1);
+  call.style.opacity = cpv;
+  call.style.transform = `translateX(-50%) translateY(${(1 - cpv) * -40}px) scale(${cpop})`;
+
+  // assistente: entra da destra
+  const a = $("ai"), ai = io((t - 7.85) / 0.4), aout = clamp((t - 13.0) / 0.45);
+  a.style.opacity = t < 7.85 ? 0 : 1 - aout;
+  a.style.transform = `translate(${(1 - ai) * 1100}px, ${aout * 140}px) scale(${0.94 + 0.06 * (1 - aout)})`;
+  const fl = $("fld"), typing = t >= 8.9 && t < 10.62;
+  fl.classList.toggle("on", typing);
+  const m = Math.round(clamp((t - AT0) / (AT1 - AT0)) * ASK.length);
+  $("ftx").textContent = t < AT0 || t >= 10.62 ? "Scrivi una domanda…" : ASK.slice(0, m);
+  $("ftx").style.color = t >= AT0 && t < 10.62 ? "#0f172a" : "#94a3b8";
+  $("fcr").style.opacity = typing && (t < AT1 || Math.floor(t * 4) % 2 === 0) ? 1 : 0;
+  $("send").classList.toggle("on", t >= AT0 && t < 10.62);
+  $("aiEmpty").style.opacity = 1 - clamp((t - 10.62) / 0.15);
+  const ub = clamp((t - 10.66) / 0.2);
+  $("ub").textContent = ASK; $("ub").style.opacity = ub; $("ub").style.transform = `translateY(${(1 - out3(ub)) * 60}px)`;
+  const dv = t >= 10.95 && t < 11.35 ? 1 : 0;
+  $("dots").style.opacity = dv;
+  $("dots").querySelectorAll("i").forEach((d, i) => { d.style.transform = `translateY(${-8 * Math.max(0, Math.sin(t * 12 - i * 0.9))}px)`; });
+  const an = clamp((t - 11.35) / 0.2);
+  $("ans").style.opacity = an; $("ans").style.transform = `translateY(${(1 - out3(an)) * 30}px)`;
+  const step = (id, t0) => { const k = clamp((t - t0) / 0.2); $(id).style.opacity = k; $(id).style.transform = `translateY(${(1 - out3(k)) * 20}px)`; };
+  step("fc", 11.55); step("rl", 11.95); step("rel1", 12.05); step("rel2", 12.3);
+  $("fc").classList.toggle("on", t >= 12.3);
+  $("open").style.filter = t >= 12.3 && t < 12.42 ? "brightness(0.8)" : "none";
+  show($("kOk"), vis(t, 11.9, 12.95), 20);
+
+  // puntatore
+  const cv = Math.min(clamp((t + 0.2) / 0.2), clamp((6.4 - t) / 0.2)) + Math.min(clamp((t - 8.3) / 0.2), clamp((12.95 - t) / 0.15));
+  const p = curPos(t), c = $("cur");
+  const pressed = CLICKS.some(x => t >= x && t < x + 0.08);
+  c.style.opacity = clamp(cv);
+  c.style.transform = `translate(${p[0] - 6}px, ${p[1] - 4}px) scale(${pressed ? 0.86 : 1})`;
+  let lc = null; CLICKS.forEach(x => { if (x <= t) lc = x; });
+  const kk = lc === null ? -1 : (t - lc) / 0.35;
+  const cp = lc === null ? p : curPos(lc);
+  const ck = $("clk"); ck.style.left = cp[0] + "px"; ck.style.top = cp[1] + "px";
+  ck.style.opacity = kk >= 0 && kk <= 1 && cv > 0 ? 1 - kk : 0; ck.style.transform = `scale(${0.4 + kk * 0.9})`;
+
+  // frase finale e chiusura
+  show($("pl1"), vis(t, 13.25, 15.05, 0.3, 0.2), 40);
+  show($("pl2"), vis(t, 13.8, 15.05, 0.3, 0.2), 40);
+  show($("cta"), vis(t, 15.2, 99, 0.4, 0), 50);
+};
+
+window.setCover = function () {
+  window.setT(3.7);
+  CAPS.forEach(([id]) => { $(id).style.opacity = 0; });
+  ["kVer", "cur", "clk"].forEach(id => { $(id).style.opacity = 0; });
+  $("cover").style.display = "block";
+};
+window.setT(0);
+</script>
+</body></html>
